@@ -160,25 +160,17 @@ export function DashboardTrendChart({
   };
 
   return (
-    <div className="calendar-container-depth p-6 bg-[#111422] flex flex-col justify-between space-y-5 text-left rounded-3xl border border-indigo-500/30 shadow-[0_0_30px_rgba(92,54,245,0.15)]">
-      {/* MERGED CONTROL HEADER */}
-      <div className="space-y-4 border-b border-white/5 pb-4 select-none">
+    <div className="p-5 sm:p-6 bg-[#111216] border border-white/[0.08] flex flex-col justify-between space-y-5 text-left rounded-2xl">
+      {/* CONTROL HEADER */}
+      <div className="space-y-4 select-none">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 shadow-[0_0_12px_rgba(92,54,245,0.4)]">
-              <BarChart3 className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-black text-white text-glow-purple uppercase tracking-wider">Xu Hướng Thu Nhập & Chi Tiêu Multiline</h3>
-              <p className="text-[10px] text-slate-400 font-semibold">Đối chiếu đường thu chi qua 4 chế độ xem</p>
-            </div>
-          </div>
+          <h3 className="text-sm font-semibold text-zinc-100">Thu nhập & Chi tiêu</h3>
 
           {/* 4 View Modes Animated Sliding Pill Background Switcher */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="relative flex bg-[#090b14] border border-white/10 p-1 rounded-xl w-full sm:w-auto min-w-[320px]">
+            <div className="relative flex bg-[#09090b] border border-white/[0.08] p-1 rounded-xl w-full sm:w-auto min-w-[300px]">
               <div
-                className="absolute top-1 bottom-1 rounded-[10px] bg-gradient-to-r from-indigo-500 to-indigo-600 shadow-[0_0_14px_rgba(92,54,245,0.6)] transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
+                className="absolute top-1 bottom-1 rounded-lg bg-[#27272a] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
                 style={{
                   left: '4px',
                   width: 'calc(25% - 2px)',
@@ -194,18 +186,18 @@ export function DashboardTrendChart({
               />
               {(['days', 'weeks', 'months', 'years'] as const).map(mode => {
                 const labels: Record<string, string> = {
-                  days: 'Theo Ngày',
-                  weeks: 'Theo Tuần',
-                  months: 'Theo Tháng',
-                  years: 'Theo Năm'
+                  days: 'Ngày',
+                  weeks: 'Tuần',
+                  months: 'Tháng',
+                  years: 'Năm'
                 };
                 return (
                   <button
                     key={mode}
                     type="button"
                     onClick={() => setViewMode(mode)}
-                    className={`relative z-10 flex-1 py-1.5 text-[10px] font-black tracking-wider uppercase rounded-lg transition-colors duration-300 cursor-pointer ${
-                      viewMode === mode ? 'text-white' : 'text-slate-400 hover:text-white'
+                    className={`relative z-10 flex-1 py-1.5 text-xs font-medium rounded-lg transition-colors duration-200 cursor-pointer ${
+                      viewMode === mode ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
                     {labels[mode]}
@@ -216,25 +208,25 @@ export function DashboardTrendChart({
 
             {/* Multi-Year Selection Chips */}
             {(viewMode === 'months' || viewMode === 'years') && (
-              <div className="flex items-center gap-1.5 border border-white/10 rounded-xl p-1 bg-[#090b14]">
-                <button 
+              <div className="flex items-center gap-1 border border-white/[0.08] rounded-xl p-1 bg-[#09090b]">
+                <button
                   onClick={() => toggleYearSelection(chartYear - 1)}
-                  className="p-1 rounded-lg hover:bg-white/[0.08] text-slate-400 hover:text-white transition-colors cursor-pointer"
-                  title="Thêm năm trước"
+                  className="p-1 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                  title="Năm trước"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
-                
+
                 {[2024, 2025, 2026, 2027].map(yr => {
                   const isYrActive = selectedYears.includes(yr);
                   return (
                     <button
                       key={yr}
                       onClick={() => toggleYearSelection(yr)}
-                      className={`px-2 py-0.5 rounded-lg text-xs font-black transition-all cursor-pointer ${
-                        isYrActive 
-                          ? 'bg-indigo-500 text-white shadow-[0_0_8px_rgba(92,54,245,0.6)]' 
-                          : 'text-slate-400 hover:text-white'
+                      className={`px-2 py-0.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                        isYrActive
+                          ? 'bg-indigo-600 text-white'
+                          : 'text-zinc-400 hover:text-white'
                       }`}
                     >
                       {yr}
@@ -242,10 +234,10 @@ export function DashboardTrendChart({
                   );
                 })}
 
-                <button 
+                <button
                   onClick={() => toggleYearSelection(chartYear + 1)}
-                  className="p-1 rounded-lg hover:bg-white/[0.08] text-slate-400 hover:text-white transition-colors cursor-pointer"
-                  title="Thêm năm sau"
+                  className="p-1 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                  title="Năm sau"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
@@ -253,27 +245,27 @@ export function DashboardTrendChart({
             )}
 
             {/* Zoom Buttons */}
-            <div className="flex items-center gap-1 bg-[#090b14] border border-white/10 rounded-xl p-1">
+            <div className="flex items-center gap-0.5 bg-[#09090b] border border-white/[0.08] rounded-xl p-1">
               <button
                 onClick={handleZoomIn}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.06] transition-colors cursor-pointer"
                 title="Phóng to"
               >
-                <ZoomIn className="h-4 w-4" />
+                <ZoomIn className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={handleZoomOut}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.06] transition-colors cursor-pointer"
                 title="Thu nhỏ"
               >
-                <ZoomOut className="h-4 w-4" />
+                <ZoomOut className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
         </div>
 
         {/* Integrated 12-Month Selector Buttons */}
-        <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5 pt-1">
+        <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-1.5">
           {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => {
             const mStr = `${chartYear}-${String(m).padStart(2, '0')}`;
             const isSelected = chartSelectedMonths.includes(mStr);
@@ -281,29 +273,31 @@ export function DashboardTrendChart({
               <button
                 key={m}
                 onClick={() => toggleChartMonth(mStr)}
-                className={`py-2 rounded-xl text-xs font-black tracking-wider transition-all cursor-pointer ${
+                className={`py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-gradient-to-b from-[#6440f6] to-[#4b25e3] text-white shadow-[0_0_16px_rgba(92,54,245,0.5)] border border-indigo-400/50 scale-[1.02]'
-                    : 'bg-[#0a0d17] text-slate-400 hover:bg-white/[0.06] hover:text-white border border-white/5'
+                    ? 'bg-indigo-600 text-white font-semibold'
+                    : 'bg-[#17181d] text-zinc-400 hover:bg-[#1f2027] hover:text-zinc-200'
                 }`}
               >
-                T.{m}
+                Tháng {m}
               </button>
             );
           })}
         </div>
 
-        {/* Legend */}
+        {/* Clean Flat Legend */}
         {chartDataModel.series.length > 0 && (
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] font-extrabold border-t border-white/5">
-            <span className="text-slate-400 uppercase tracking-wider text-[10px]">Chú thích:</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-400">
             {chartDataModel.series.map((s, idx) => (
-              <div key={idx} className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#080a14] border border-white/10 shadow-sm">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: s.incomeColor, boxShadow: `0 0 6px ${s.incomeColor}` }}></span>
-                <span className="text-slate-200">{s.title} (Thu)</span>
-                <span className="text-slate-600">|</span>
-                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: s.expenseColor, boxShadow: `0 0 6px ${s.expenseColor}` }}></span>
-                <span className="text-slate-200">(Chi)</span>
+              <div key={idx} className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.incomeColor }} />
+                  <span className="text-zinc-300 font-medium">{s.title} Thu</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.expenseColor }} />
+                  <span className="text-zinc-400 font-medium">Chi</span>
+                </div>
               </div>
             ))}
           </div>
@@ -313,37 +307,23 @@ export function DashboardTrendChart({
       {/* Responsive Full-Width SVG Visual Canvas (560px Height) */}
       <div ref={chartContainerRef} className="w-full overflow-hidden relative py-2">
         {chartDataModel.series.length === 0 ? (
-          <div className="h-[560px] flex items-center justify-center text-xs text-slate-500 font-bold bg-[#0b0e18] rounded-2xl border border-white/5">
-            Vui lòng chọn ít nhất một tháng hoặc năm ở bộ lọc ở trên để hiển thị biểu đồ.
+          <div className="h-[560px] flex items-center justify-center text-xs text-zinc-500 font-medium bg-[#0d0e12] rounded-xl">
+            Chọn ít nhất một tháng để hiển thị biểu đồ.
           </div>
         ) : (
           <div className="relative w-full">
-            <svg 
+            <svg
               ref={svgRef}
-              className="w-full overflow-visible" 
+              className="w-full overflow-visible"
               style={{ height: `${chartHeight}px` }}
               viewBox={`0 0 ${chartWidth} ${chartHeight}`}
               onMouseMove={handleSvgMouseMove}
               onMouseLeave={() => setHoveredNodeInfo(null)}
             >
               <defs>
-                {/* Expanded Filter Bounds (300% width/height to eliminate square edge clipping! Rule 5) */}
+                {/* Expanded Filter Bounds (300% width/height per Rule 5) */}
                 <filter id="glow-dash-emerald" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="6" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-                <filter id="glow-dash-rose" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="6" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-                <filter id="glow-dash-cyan" x="-100%" y="-100%" width="300%" height="300%">
-                  <feGaussianBlur stdDeviation="6" result="blur" />
+                  <feGaussianBlur stdDeviation="4" result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
                     <feMergeNode in="SourceGraphic" />
@@ -353,13 +333,13 @@ export function DashboardTrendChart({
                 {chartDataModel.series.map((s, idx) => (
                   <React.Fragment key={idx}>
                     <linearGradient id={`incGrad-${idx}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={s.incomeColor} stopOpacity="0.35" />
-                      <stop offset="70%" stopColor={s.incomeColor} stopOpacity="0.08" />
+                      <stop offset="0%" stopColor={s.incomeColor} stopOpacity="0.16" />
+                      <stop offset="85%" stopColor={s.incomeColor} stopOpacity="0.02" />
                       <stop offset="100%" stopColor={s.incomeColor} stopOpacity="0.0" />
                     </linearGradient>
                     <linearGradient id={`expGrad-${idx}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={s.expenseColor} stopOpacity="0.35" />
-                      <stop offset="70%" stopColor={s.expenseColor} stopOpacity="0.08" />
+                      <stop offset="0%" stopColor={s.expenseColor} stopOpacity="0.14" />
+                      <stop offset="85%" stopColor={s.expenseColor} stopOpacity="0.02" />
                       <stop offset="100%" stopColor={s.expenseColor} stopOpacity="0.0" />
                     </linearGradient>
                   </React.Fragment>
@@ -377,16 +357,16 @@ export function DashboardTrendChart({
                       y1={y}
                       x2={chartWidth - paddingRight}
                       y2={y}
-                      stroke="rgba(255, 255, 255, 0.08)"
+                      stroke="rgba(255, 255, 255, 0.06)"
                       strokeWidth="1"
-                      strokeDasharray={ratio === 0 ? "0" : "4 4"}
+                      strokeDasharray={ratio === 0 ? "0" : "3 3"}
                     />
                     <text
                       x={paddingLeft - 10}
                       y={y + 4}
-                      fill="#64748b"
+                      fill="#71717a"
                       fontSize="11"
-                      fontWeight="800"
+                      fontWeight="600"
                       textAnchor="end"
                     >
                       {val >= 1000000 ? `${trunc1Dec(val / 1000000)}M` : formatVND(val)}
@@ -402,9 +382,9 @@ export function DashboardTrendChart({
                   y1={TOP_Y}
                   x2={getXCoordinate(hoveredNodeInfo.pointIndex)}
                   y2={BASE_Y}
-                  stroke="rgba(99, 102, 241, 0.8)"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
+                  stroke="rgba(255, 255, 255, 0.2)"
+                  strokeWidth="1"
+                  strokeDasharray="3 3"
                 />
               )}
 
@@ -422,7 +402,6 @@ export function DashboardTrendChart({
 
                 return (
                   <g key={sIdx}>
-                    {/* Area Fill */}
                     {chartDataModel.series.length === 1 && (
                       <>
                         <path d={getAreaPath(incPoints)} fill={`url(#incGrad-${sIdx})`} pointerEvents="none" />
@@ -430,27 +409,25 @@ export function DashboardTrendChart({
                       </>
                     )}
 
-                    {/* Smooth Curves */}
+                    {/* Clean Smooth Curves */}
                     <path
                       d={getCurvyPath(incPoints)}
                       fill="none"
                       stroke={seriesItem.incomeColor}
-                      strokeWidth="3.5"
+                      strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      style={{ filter: `drop-shadow(0 0 10px ${seriesItem.incomeColor})` }}
                     />
                     <path
                       d={getCurvyPath(expPoints)}
                       fill="none"
                       stroke={seriesItem.expenseColor}
-                      strokeWidth="3.5"
+                      strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      style={{ filter: `drop-shadow(0 0 10px ${seriesItem.expenseColor})` }}
                     />
 
-                    {/* Data Points */}
+                    {/* Data Points (Rule 5 center origin) */}
                     {seriesItem.points.map((pt, pIdx) => {
                       const isHovered = hoveredNodeInfo?.pointIndex === pIdx;
                       const incPt = incPoints[pIdx];
@@ -458,35 +435,30 @@ export function DashboardTrendChart({
 
                       return (
                         <g key={pIdx}>
-                          {/* Income Point (Rule 5 center origin) */}
                           <circle
                             cx={incPt.x}
                             cy={incPt.y}
-                            r={isHovered ? "7" : "4.5"}
-                            fill="#0d1018"
+                            r={isHovered ? "6" : "3.5"}
+                            fill="#111216"
                             stroke={seriesItem.incomeColor}
-                            strokeWidth={isHovered ? "3.5" : "2.5"}
-                            className="transition-all duration-200 cursor-pointer"
+                            strokeWidth={isHovered ? "2.5" : "2"}
+                            className="transition-all duration-150 cursor-pointer"
                             style={{
                               transformBox: 'fill-box',
                               transformOrigin: 'center',
-                              filter: `drop-shadow(0 0 8px ${seriesItem.incomeColor})`
                             }}
                           />
-
-                          {/* Expense Point (Rule 5 center origin) */}
                           <circle
                             cx={expPt.x}
                             cy={expPt.y}
-                            r={isHovered ? "7" : "4.5"}
-                            fill="#0d1018"
+                            r={isHovered ? "6" : "3.5"}
+                            fill="#111216"
                             stroke={seriesItem.expenseColor}
-                            strokeWidth={isHovered ? "3.5" : "2.5"}
-                            className="transition-all duration-200 cursor-pointer"
+                            strokeWidth={isHovered ? "2.5" : "2"}
+                            className="transition-all duration-150 cursor-pointer"
                             style={{
                               transformBox: 'fill-box',
                               transformOrigin: 'center',
-                              filter: `drop-shadow(0 0 8px ${seriesItem.expenseColor})`
                             }}
                           />
                         </g>
@@ -497,7 +469,7 @@ export function DashboardTrendChart({
               })}
 
               {/* X-Axis Baseline */}
-              <line x1={paddingLeft} y1={BASE_Y} x2={chartWidth - paddingRight} y2={BASE_Y} stroke="rgba(255, 255, 255, 0.2)" strokeWidth="1" />
+              <line x1={paddingLeft} y1={BASE_Y} x2={chartWidth - paddingRight} y2={BASE_Y} stroke="rgba(255, 255, 255, 0.12)" strokeWidth="1" />
 
               {/* X-Axis Reference Point Labels */}
               {chartDataModel.xLabels.map((lbl, idx) => {
@@ -508,9 +480,9 @@ export function DashboardTrendChart({
                     key={idx}
                     x={x}
                     y={BASE_Y + 24}
-                    fill={isHovered ? "#ffffff" : "#94a3b8"}
+                    fill={isHovered ? "#f4f4f5" : "#71717a"}
                     fontSize={viewMode === 'days' && numXPoints > 20 ? "9" : "11"}
-                    fontWeight={isHovered ? "900" : "800"}
+                    fontWeight={isHovered ? "700" : "500"}
                     textAnchor="middle"
                   >
                     {lbl}
@@ -521,35 +493,37 @@ export function DashboardTrendChart({
 
             {/* Floating Tooltip Card */}
             {hoveredNodeInfo && chartDataModel.series.length > 0 && (
-              <div 
-                className="absolute top-4 bg-[#0c0f1d] border border-indigo-500/40 rounded-2xl p-4 shadow-2xl animate-mac-dropdown text-xs space-y-2 z-30 pointer-events-none min-w-[200px]"
+              <div
+                className="absolute top-4 bg-[#181920] border border-white/10 rounded-xl p-3.5 shadow-2xl animate-mac-dropdown text-xs space-y-2.5 z-30 pointer-events-none min-w-[200px]"
                 style={{
                   left: `${Math.min(Math.max(hoveredNodeInfo.svgX, 100), chartWidth - 220)}px`
                 }}
               >
-                <span className="font-black text-indigo-300 block border-b border-white/10 pb-1.5 uppercase tracking-wider text-[11px]">
+                <span className="font-semibold text-zinc-200 block text-xs">
                   {chartDataModel.xLabels[hoveredNodeInfo.pointIndex]}
                 </span>
 
-                <div className="space-y-2 max-h-56 overflow-y-auto scrollbar-thin pr-1">
+                <div className="space-y-2.5 max-h-56 overflow-y-auto scrollbar-thin pr-1">
                   {chartDataModel.series.map((sItem, sIdx) => {
                     const pt = sItem.points[hoveredNodeInfo.pointIndex];
                     if (!pt) return null;
                     const surplus = pt.income - pt.expense;
                     return (
-                      <div key={sIdx} className="space-y-1 bg-[#080b15] p-2.5 rounded-xl border border-white/10 shadow-inner">
-                        <span className="text-[10px] font-black text-slate-400 block uppercase tracking-wider">{sItem.title}</span>
-                        <div className="flex items-center justify-between gap-4 text-emerald-400 font-black">
-                          <span>Thu nhập:</span>
-                          <span>{formatVND(pt.income)}</span>
+                      <div key={sIdx} className="space-y-1 text-xs">
+                        {chartDataModel.series.length > 1 && (
+                          <span className="text-[11px] font-medium text-zinc-500 block">{sItem.title}</span>
+                        )}
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="text-zinc-400">Thu nhập</span>
+                          <span className="text-emerald-400 font-semibold tabular-nums">{formatVND(pt.income)}</span>
                         </div>
-                        <div className="flex items-center justify-between gap-4 text-rose-400 font-black">
-                          <span>Chi tiêu:</span>
-                          <span>{formatVND(pt.expense)}</span>
+                        <div className="flex items-center justify-between gap-4">
+                          <span className="text-zinc-400">Chi tiêu</span>
+                          <span className="text-rose-400 font-semibold tabular-nums">{formatVND(pt.expense)}</span>
                         </div>
-                        <div className="flex items-center justify-between gap-4 text-cyan-400 font-black border-t border-white/5 pt-1 mt-1">
-                          <span>Thặng dư:</span>
-                          <span className={surplus >= 0 ? 'text-cyan-400' : 'text-rose-400'}>{formatVND(surplus)}</span>
+                        <div className="flex items-center justify-between gap-4 pt-1 border-t border-white/[0.06]">
+                          <span className="text-zinc-300 font-medium">Thặng dư</span>
+                          <span className={`font-semibold tabular-nums ${surplus >= 0 ? 'text-zinc-100' : 'text-rose-400'}`}>{formatVND(surplus)}</span>
                         </div>
                       </div>
                     );

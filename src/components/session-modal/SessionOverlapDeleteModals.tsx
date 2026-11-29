@@ -44,148 +44,148 @@ export const SessionOverlapDeleteModals: React.FC<SessionOverlapDeleteModalsProp
     <>
       {/* Overlap Warning Custom Modal */}
       {showOverlapModal && (
-        <div className="fixed inset-0 bg-black/80 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
-          <div className="bg-[#121624] border border-amber-500/40 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal">
-            <div className="flex items-center gap-2 text-amber-400 font-black text-base">
-              <AlertTriangle className="h-5 w-5 shrink-0" />
-              <span>Phát Hiện Trùng / Gần Lịch Dạy</span>
-            </div>
-            <pre className="text-xs text-slate-300 bg-slate-900/80 p-3.5 rounded-xl whitespace-pre-wrap font-sans leading-relaxed max-h-[220px] overflow-y-auto border border-white/5">
-              {warningMsg}
-            </pre>
-            <div className="flex justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={onCancelOverlap}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer"
-              >
-                Hủy Bỏ
-              </button>
-              <button
-                type="button"
-                onClick={onConfirmOverlap}
-                className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-xl shadow-[0_0_15px_rgba(245,158,11,0.4)] cursor-pointer"
-              >
-                Vẫn Lưu Ca Dạy
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Delete Sessions Custom Modal with Scope Selection */}
-      {showDeleteConfirmModal && (
         <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
-          <div className="bg-[#121624] border border-rose-500/40 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal">
-            <div className="flex items-center gap-2 text-rose-400 font-black text-base">
-              <Trash2 className="h-5 w-5 shrink-0" />
-              <span>Xác Nhận Xóa Lịch / Ca Dạy</span>
+          <div className="bg-[#111216] border border-white/10 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal">
+            <div className="flex items-center gap-2 text-amber-400 font-semibold text-base">
+              <AlertTriangle className="h-5 w-5 shrink-0" />
+              <span>Trùng / gần lịch dạy</span>
             </div>
+      <pre className="text-xs text-zinc-300 bg-[#09090b] p-3.5 rounded-xl whitespace-pre-wrap font-sans leading-relaxed max-h-[220px] overflow-y-auto border border-white/[0.08]">
+        {warningMsg}
+      </pre>
+      <div className="flex justify-end gap-2 pt-2">
+        <button
+          type="button"
+          onClick={onCancelOverlap}
+          className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 text-xs font-medium rounded-xl cursor-pointer transition-colors"
+        >
+          Hủy
+        </button>
+        <button
+          type="button"
+          onClick={onConfirmOverlap}
+          className="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl cursor-pointer transition-colors"
+        >
+          Vẫn lưu
+        </button>
+      </div>
+    </div>
+  </div>
+)}
 
-            <p className="text-xs text-slate-300 font-medium leading-relaxed">
-              Bạn đang thao tác với ca dạy của <strong className="text-white">"{session.job_name || session.student_name}"</strong>. Vui lòng chọn phạm vi xóa:
-            </p>
+{/* Delete Sessions Custom Modal with Scope Selection */}
+{showDeleteConfirmModal && (
+  <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
+    <div className="bg-[#111216] border border-white/10 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal">
+      <div className="flex items-center gap-2 text-rose-400 font-semibold text-base">
+        <Trash2 className="h-5 w-5 shrink-0" />
+        <span>Xóa ca dạy</span>
+      </div>
 
-            {/* Scope Selection Options */}
-            <div className="space-y-2.5">
-              <label
-                onClick={() => setDeleteScope('single')}
-                className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
-                  deleteScope === 'single'
-                    ? 'bg-rose-500/15 border-rose-500/40 text-white'
-                    : 'bg-[#0d1018] border-white/5 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="editDeleteScope"
-                  checked={deleteScope === 'single'}
-                  onChange={() => setDeleteScope('single')}
-                  className="mt-0.5 accent-rose-500 cursor-pointer"
-                />
-                <div className="text-xs">
-                  <span className="font-black block text-white">
-                    Chỉ xóa ca này (ngày {formatDateVN(session.date)})
-                  </span>
-                  <span className="text-[11px] text-slate-400 mt-0.5 block leading-normal">
-                    Chỉ xóa buổi học vào ngày {formatDateVN(session.date)}, các buổi học khác trong tháng vẫn giữ nguyên.
-                  </span>
-                </div>
-              </label>
+      <p className="text-xs text-zinc-300 leading-relaxed">
+        Chọn phạm vi xóa cho <strong className="text-white">{session.job_name || session.student_name}</strong>:
+      </p>
 
-              <label
-                onClick={() => setDeleteScope('month')}
-                className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
-                  deleteScope === 'month'
-                    ? 'bg-rose-500/15 border-rose-500/40 text-white'
-                    : 'bg-[#0d1018] border-white/5 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="editDeleteScope"
-                  checked={deleteScope === 'month'}
-                  onChange={() => setDeleteScope('month')}
-                  className="mt-0.5 accent-rose-500 cursor-pointer"
-                />
-                <div className="text-xs">
-                  <span className="font-black block text-white">
-                    Xóa tất cả ca trong tháng {session.month_year} ({siblings.filter((s) => s.id).length || 1} ca)
-                  </span>
-                  <span className="text-[11px] text-slate-400 mt-0.5 block leading-normal">
-                    Hủy toàn bộ lịch này trong tháng {session.month_year} và không tự động khôi phục lại.
-                  </span>
-                </div>
-              </label>
-
-              <label
-                onClick={() => setDeleteScope('all')}
-                className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
-                  deleteScope === 'all'
-                    ? 'bg-rose-500/15 border-rose-500/40 text-white'
-                    : 'bg-[#0d1018] border-white/5 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="editDeleteScope"
-                  checked={deleteScope === 'all'}
-                  onChange={() => setDeleteScope('all')}
-                  className="mt-0.5 accent-rose-500 cursor-pointer"
-                />
-                <div className="text-xs">
-                  <span className="font-black block text-white">
-                    Xóa vĩnh viễn lịch làm này (tất cả các tháng)
-                  </span>
-                  <span className="text-[11px] text-slate-400 mt-0.5 block leading-normal">
-                    Xóa hoàn toàn lịch này trên toàn bộ hệ thống từ trước đến nay và không bao giờ tự động tạo lại.
-                  </span>
-                </div>
-              </label>
-            </div>
-
-            <div className="flex justify-end gap-3 pt-2 border-t border-white/10">
-              <button
-                type="button"
-                disabled={loading}
-                onClick={onCancelDelete}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer disabled:opacity-50"
-              >
-                Hủy Bỏ
-              </button>
-              <button
-                type="button"
-                disabled={loading}
-                onClick={onConfirmDelete}
-                className="flex items-center gap-1.5 px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black rounded-xl shadow-[0_0_15px_rgba(244,63,94,0.4)] cursor-pointer disabled:opacity-50"
-              >
-                {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                <span>{loading ? 'Đang xóa...' : 'Đồng Ý Xóa'}</span>
-              </button>
-            </div>
+      {/* Scope Selection Options */}
+      <div className="space-y-2">
+        <label
+          onClick={() => setDeleteScope('single')}
+          className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
+            deleteScope === 'single'
+              ? 'bg-rose-500/10 border-rose-500/40 text-white'
+              : 'bg-white/[0.02] border-white/[0.06] text-zinc-400 hover:text-zinc-200'
+          }`}
+        >
+          <input
+            type="radio"
+            name="editDeleteScope"
+            checked={deleteScope === 'single'}
+            onChange={() => setDeleteScope('single')}
+            className="mt-0.5 accent-rose-500 cursor-pointer"
+          />
+          <div className="text-xs">
+            <span className="font-semibold block text-white">
+              Chỉ ca này ({formatDateVN(session.date)})
+            </span>
+            <span className="text-[11px] text-zinc-400 mt-0.5 block">
+              Các buổi khác trong tháng giữ nguyên.
+            </span>
           </div>
-        </div>
-      )}
+        </label>
+
+        <label
+          onClick={() => setDeleteScope('month')}
+          className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
+            deleteScope === 'month'
+              ? 'bg-rose-500/10 border-rose-500/40 text-white'
+              : 'bg-white/[0.02] border-white/[0.06] text-zinc-400 hover:text-zinc-200'
+          }`}
+        >
+          <input
+            type="radio"
+            name="editDeleteScope"
+            checked={deleteScope === 'month'}
+            onChange={() => setDeleteScope('month')}
+            className="mt-0.5 accent-rose-500 cursor-pointer"
+          />
+          <div className="text-xs">
+            <span className="font-semibold block text-white">
+              Tất cả ca trong tháng {session.month_year} ({siblings.filter((s) => s.id).length || 1} ca)
+            </span>
+            <span className="text-[11px] text-zinc-400 mt-0.5 block">
+              Xóa trong tháng {session.month_year} và không tự động khôi phục lại.
+            </span>
+          </div>
+        </label>
+
+        <label
+          onClick={() => setDeleteScope('all')}
+          className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
+            deleteScope === 'all'
+              ? 'bg-rose-500/10 border-rose-500/40 text-white'
+              : 'bg-white/[0.02] border-white/[0.06] text-zinc-400 hover:text-zinc-200'
+          }`}
+        >
+          <input
+            type="radio"
+            name="editDeleteScope"
+            checked={deleteScope === 'all'}
+            onChange={() => setDeleteScope('all')}
+            className="mt-0.5 accent-rose-500 cursor-pointer"
+          />
+          <div className="text-xs">
+            <span className="font-semibold block text-white">
+              Xóa vĩnh viễn (tất cả các tháng)
+            </span>
+            <span className="text-[11px] text-zinc-400 mt-0.5 block">
+              Xóa hoàn toàn lịch này trên toàn hệ thống.
+            </span>
+          </div>
+        </label>
+      </div>
+
+      <div className="flex justify-end gap-2 pt-2">
+        <button
+          type="button"
+          disabled={loading}
+          onClick={onCancelDelete}
+          className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 text-xs font-medium rounded-xl cursor-pointer disabled:opacity-50 transition-colors"
+        >
+          Hủy
+        </button>
+        <button
+          type="button"
+          disabled={loading}
+          onClick={onConfirmDelete}
+          className="flex items-center gap-1.5 px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold rounded-xl cursor-pointer disabled:opacity-50 transition-colors"
+        >
+          {loading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+          <span>{loading ? 'Đang xóa...' : 'Xóa'}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+)}
     </>
   );
 };

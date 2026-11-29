@@ -23,36 +23,38 @@ export function RecentActivityFeed({
   if (recentTransactions.length === 0) return null;
 
   return (
-    <div className="calendar-container-depth p-5 bg-[#111422] space-y-3 text-left rounded-3xl border border-white/10">
-      <div className="flex items-center justify-between border-b border-white/5 pb-2">
-        <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 shadow-[0_0_10px_rgba(92,54,245,0.3)]">
-            <Clock className="h-4 w-4" />
-          </div>
-          <h3 className="text-xs font-black text-white text-glow-purple uppercase tracking-wider">Giao Dịch Gần Đây</h3>
-        </div>
-        <button 
+    <div className="p-5 bg-[#111216] border border-white/[0.08] space-y-3 text-left rounded-2xl">
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-semibold text-zinc-100">Giao dịch gần đây</h3>
+        <button
           onClick={() => setActiveTab('flow')}
-          className="text-[10px] font-extrabold text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
+          className="text-xs font-medium text-indigo-400 hover:text-indigo-300 flex items-center gap-1 cursor-pointer transition-colors"
         >
-          <span>Xem tất cả giao dịch</span>
-          <ArrowUpRight className="h-3 w-3" />
+          <span>Xem tất cả</span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="divide-y divide-white/[0.06]">
         {recentTransactions.map(t => {
           const isInc = t.type === 'income';
           const isExchange = t.type === 'exchange';
           return (
-            <div key={t.id} className="p-3 bg-[#0b0e18] border border-white/5 hover:border-white/15 rounded-2xl flex items-center justify-between text-xs transition-all">
-              <div className="min-w-0 pr-2 space-y-0.5">
-                <span className="font-extrabold text-white truncate block">{t.desc}</span>
-                <span className="text-[9px] font-bold text-slate-500 block">{formatDateVN(t.date)} | {t.category}</span>
+            <div key={t.id} className="py-2.5 first:pt-1 last:pb-0 flex items-center justify-between gap-4 text-xs">
+              <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center sm:gap-3">
+                <span className="font-medium text-zinc-100 truncate">{t.desc}</span>
+                <span className="text-[11px] text-zinc-500 shrink-0">
+                  {t.category}
+                </span>
               </div>
-              <span className={`font-black shrink-0 ${isInc ? 'text-emerald-400' : isExchange ? 'text-cyan-400' : 'text-rose-400'}`}>
-                {isInc ? '+' : isExchange ? '' : '-'}{formatVND(t.amount)}
-              </span>
+              <div className="flex items-center gap-4 shrink-0 tabular-nums">
+                <span className="hidden sm:inline text-[11px] text-zinc-500">
+                  {formatDateVN(t.date)}
+                </span>
+                <span className={`font-semibold ${isInc ? 'text-emerald-400' : isExchange ? 'text-sky-400' : 'text-rose-400'}`}>
+                  {isInc ? '+' : isExchange ? '' : '-'}{formatVND(t.amount)}
+                </span>
+              </div>
             </div>
           );
         })}

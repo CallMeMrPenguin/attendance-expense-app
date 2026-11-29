@@ -87,36 +87,34 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
         const item = row.original;
         const isIncome = item.type === 'income';
         return (
-          <div className="flex items-center gap-3 text-left">
-            <span className={`inline-flex p-2.5 rounded-full border shrink-0 transition-all ${
-              isIncome 
-                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 shadow-[0_0_10px_rgba(16,185,129,0.3)]' 
-                : 'bg-red-500/10 text-red-500 border-red-500/30 shadow-[0_0_10px_rgba(239,68,68,0.3)]'
+          <div className="flex items-center gap-2.5 text-left">
+            <span className={`inline-flex p-2 rounded-lg shrink-0 ${
+              isIncome
+                ? 'bg-emerald-500/10 text-emerald-400'
+                : 'bg-rose-500/10 text-rose-400'
             }`}>
-              <CategoryIcon iconName={item.iconName} className="h-4 w-4" />
+              <CategoryIcon iconName={item.iconName} className="h-3.5 w-3.5" />
             </span>
-            <div className="flex flex-col justify-center text-left min-w-0">
-              <span className={`font-black text-xs truncate ${isIncome ? 'text-emerald-400 text-glow-green' : 'text-red-500 text-glow-red'}`}>
-                {item.name}
-              </span>
-            </div>
+            <span className="font-semibold text-xs text-zinc-100 truncate">
+              {item.name}
+            </span>
           </div>
         );
       }
     },
     {
       id: 'amount_info',
-      header: 'Số Tiền / Hạn Mức',
+      header: 'Thực tế / Hạn mức',
       accessorKey: 'actual',
       cell: ({ row }) => {
         const item = row.original;
         return (
-          <div className="flex flex-col justify-center text-left sm:text-center">
-            <span className="text-xs font-black text-white leading-none">
+          <div className="flex flex-col justify-center text-left sm:text-center tabular-nums">
+            <span className="text-xs font-semibold text-zinc-100 leading-none">
               {formatVND(item.actual)}
             </span>
-            <span className="text-[10px] font-bold text-slate-400 leading-none mt-1">
-              / {formatVND(item.budgetVal)}
+            <span className="text-[11px] font-medium text-zinc-500 leading-none mt-1">
+              {formatVND(item.budgetVal)}
             </span>
           </div>
         );
@@ -124,25 +122,25 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
     },
     {
       id: 'progress',
-      header: 'Tiến Độ & Hạn Mức',
+      header: 'Tiến độ',
       accessorKey: 'pct',
       cell: ({ row }) => {
         const item = row.original;
         const isIncome = item.type === 'income';
         return (
-          <div className="flex items-center gap-2.5 w-full px-1 min-w-[140px]">
-            <span className="text-[10px] font-black text-slate-300 w-8 shrink-0 text-right">{item.pct}%</span>
-            <div className="h-2.5 bg-[#080c18] rounded-full w-full relative overflow-visible border border-white/10 shadow-[inset_0_1px_3px_rgba(0,0,0,0.8)]">
+          <div className="flex items-center gap-2.5 w-full px-1 min-w-[130px]">
+            <span className="text-[11px] font-medium text-zinc-400 w-8 shrink-0 text-right tabular-nums">{item.pct}%</span>
+            <div className="h-1.5 bg-white/[0.06] rounded-full w-full overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all duration-300 relative ${item.barGradientClass}`}
+                className="h-full rounded-full transition-all duration-300"
                 style={{
                   width: `${item.pct}%`,
-                  boxShadow: `0 0 12px ${item.glowColor}, 0 0 4px ${item.glowColor}`
+                  backgroundColor: item.glowColor
                 }}
               />
             </div>
             {item.rawPct > 100 && (
-              <span className={`${isIncome ? 'text-emerald-400' : 'text-rose-500'} text-[9px] font-black uppercase shrink-0`}>Vượt!</span>
+              <span className={`${isIncome ? 'text-emerald-400' : 'text-rose-400'} text-[10px] font-semibold shrink-0`}>Vượt</span>
             )}
           </div>
         );
@@ -150,8 +148,8 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
     },
     {
       id: 'actions',
-      header: 'Thao Tác',
-      size: 80,
+      header: 'Sửa',
+      size: 64,
       enableResizing: false,
       enableSorting: false,
       enableGlobalFilter: false,
@@ -160,16 +158,16 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
         return (
           <button
             type="button"
-            onClick={() => onEditCategory({ 
-              type: item.type, 
-              index: item.idx, 
-              name: item.name, 
-              icon: item.iconName, 
+            onClick={() => onEditCategory({
+              type: item.type,
+              index: item.idx,
+              name: item.name,
+              icon: item.iconName,
               note: item.noteText,
               budget: item.budgetVal,
               keywords: item.keywords || ''
             })}
-            className="h-7.5 w-7.5 bg-white/[0.04] border border-white/10 hover:border-indigo-500/40 hover:bg-indigo-500/15 rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-all shadow-sm cursor-pointer mx-auto"
+            className="h-7 w-7 hover:bg-white/[0.08] rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer mx-auto"
             title="Chỉnh sửa danh mục"
           >
             <Edit2 className="h-3.5 w-3.5" />
@@ -241,34 +239,32 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
     });
 
     return (
-      <div className="space-y-4">
-        <DataTable
-          tableId={`flow_${type}_categories`}
-          userId={currentUser.id}
-          data={rows}
-          columns={categoryColumns}
-          pageSize={20}
-          enableRowReorder={true}
-          onRowReorder={(fromIdx, toIdx) => onReorderCategory(type, fromIdx, toIdx)}
-          exportFilename={`danh_sach_loai_${type}`}
-          searchPlaceholder={`Tìm loại ${isIncome ? 'thu nhập' : 'chi tiêu'}...`}
-          toolbarRight={
-            <button
-              type="button"
-              onClick={() => onAddCategory(type)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 border shadow-sm ${
-                isIncome
-                  ? 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/30 text-emerald-300'
-                  : 'bg-rose-500/15 hover:bg-rose-500/25 border-rose-500/30 text-rose-300'
-              }`}
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span>Thêm</span>
-            </button>
-          }
-          emptyMessage={`Chưa có loại ${isIncome ? 'thu nhập' : 'chi tiêu'} nào.`}
-        />
-      </div>
+      <DataTable
+        tableId={`flow_${type}_categories`}
+        userId={currentUser.id}
+        data={rows}
+        columns={categoryColumns}
+        pageSize={20}
+        enableRowReorder={true}
+        onRowReorder={(fromIdx, toIdx) => onReorderCategory(type, fromIdx, toIdx)}
+        exportFilename={`danh_sach_loai_${type}`}
+        searchPlaceholder={`Tìm loại ${isIncome ? 'thu nhập' : 'chi tiêu'}...`}
+        toolbarRight={
+          <button
+            type="button"
+            onClick={() => onAddCategory(type)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
+              isIncome
+                ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400'
+                : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-400'
+            }`}
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Thêm</span>
+          </button>
+        }
+        emptyMessage={`Chưa có loại ${isIncome ? 'thu nhập' : 'chi tiêu'} nào.`}
+      />
     );
   };
 
@@ -276,23 +272,9 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       {/* Left Column: Income budget block + Trang Account */}
       <div className="space-y-6">
-        <div className="calendar-container-depth p-5 bg-[#06080e] rounded-3xl space-y-4 border-2 border-transparent [background:linear-gradient(#06080e,#06080e)_padding-box,linear-gradient(135deg,#10b981,#34d399,#059669)_border-box] shadow-[0_0_25px_rgba(16,185,129,0.35)]">
-          <div className="flex items-center justify-between border-b border-white/5 pb-3">
-            <div className="flex items-center gap-2">
-              <div className="p-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-lg shadow-[0_0_8px_rgba(16,185,129,0.35)] shrink-0">
-                <TrendingUp className="h-4 w-4" />
-              </div>
-              <h3 className="text-[15px] font-black text-emerald-400 text-glow-green uppercase tracking-wider">Loại thu nhập</h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => onAddCategory('income')}
-              className="flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-black transition-all cursor-pointer shadow-[0_0_10px_rgba(16,185,129,0.2)] hover:scale-[1.02]"
-              title="Thêm danh mục thu nhập mới"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span>Thêm</span>
-            </button>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between px-1">
+            <h3 className="text-sm font-semibold text-zinc-100">Danh mục thu nhập</h3>
           </div>
           {renderCategoryTable('income')}
         </div>
@@ -308,23 +290,9 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
       </div>
 
       {/* Right Column: Expense budget block */}
-      <div className="calendar-container-depth p-5 bg-[#06080e] rounded-3xl space-y-4 border-2 border-transparent [background:linear-gradient(#06080e,#06080e)_padding-box,linear-gradient(135deg,#f43f5e,#fb7185,#e11d48)_border-box] shadow-[0_0_25px_rgba(244,63,94,0.35)]">
-        <div className="flex items-center justify-between border-b border-white/5 pb-3">
-          <div className="flex items-center gap-2">
-            <div className="p-1 bg-red-500/10 text-red-500 border border-red-500/30 rounded-lg shadow-[0_0_8px_rgba(239,68,68,0.35)] shrink-0">
-              <TrendingDown className="h-4 w-4" />
-            </div>
-            <h3 className="text-[15px] font-black text-red-500 text-glow-red uppercase tracking-wider">Loại chi tiêu</h3>
-          </div>
-          <button
-            type="button"
-            onClick={() => onAddCategory('expense')}
-            className="flex items-center gap-1.5 px-3 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-xl text-xs font-black transition-all cursor-pointer shadow-[0_0_10px_rgba(239,68,68,0.2)] hover:scale-[1.02]"
-            title="Thêm danh mục chi tiêu mới"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Thêm</span>
-          </button>
+      <div className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <h3 className="text-sm font-semibold text-zinc-100">Danh mục chi tiêu</h3>
         </div>
         {renderCategoryTable('expense')}
       </div>

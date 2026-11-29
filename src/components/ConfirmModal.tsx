@@ -35,49 +35,44 @@ export default function ConfirmModal({
   const isWarning = variant === 'warning';
 
   return createPortal(
-    <div className="fixed inset-0 bg-black/85 z-[999999] flex items-center justify-center p-4 overflow-hidden pointer-events-auto animate-mac-backdrop text-slate-100 select-none">
+    <div className="fixed inset-0 bg-black/85 z-[999999] flex items-center justify-center p-4 overflow-hidden pointer-events-auto animate-mac-backdrop text-zinc-100 select-none">
       <div 
-        className="bg-[#0f1320] border border-white/15 rounded-2xl w-full max-w-sm p-6 relative shadow-[0_25px_60px_rgba(0,0,0,0.9)] animate-mac-modal text-center space-y-4"
+        className="bg-[#111216] border border-white/10 rounded-2xl w-full max-w-sm p-6 relative shadow-2xl animate-mac-modal text-center space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
 
-        {/* Warning Icon Badge */}
-        <div className="flex justify-center pt-2">
-          <div className={`p-3.5 rounded-2xl border flex items-center justify-center ${
-            isDanger 
-              ? 'bg-rose-500/15 border-rose-500/30 text-rose-400 shadow-[0_0_20px_rgba(239,68,68,0.35)]'
-              : isWarning
-              ? 'bg-amber-500/15 border-amber-500/30 text-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.35)]'
-              : 'bg-indigo-500/15 border-indigo-500/30 text-indigo-400 shadow-[0_0_20px_rgba(92,54,245,0.35)]'
-          }`}>
-            {isDanger ? <Trash2 className="h-7 w-7" /> : <AlertTriangle className="h-7 w-7" />}
-          </div>
+        <div className="flex justify-center pt-1">
+          {isDanger ? (
+            <Trash2 className="h-7 w-7 text-rose-400" />
+          ) : (
+            <AlertTriangle className={`h-7 w-7 ${isWarning ? 'text-amber-400' : 'text-indigo-400'}`} />
+          )}
         </div>
 
         {/* Title & Message */}
         <div className="space-y-1.5">
-          <h3 className={`text-sm font-black uppercase tracking-wider ${
-            isDanger ? 'text-rose-400 text-glow-red' : isWarning ? 'text-amber-400' : 'text-indigo-400 text-glow-purple'
+          <h3 className={`text-sm font-semibold ${
+            isDanger ? 'text-rose-400' : isWarning ? 'text-amber-400' : 'text-white'
           }`}>
             {title}
           </h3>
-          <p className="text-xs font-semibold text-slate-300 leading-relaxed px-2">
+          <p className="text-xs text-zinc-400 leading-relaxed px-2">
             {message}
           </p>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-3 pt-2">
+        <div className="flex items-center gap-2.5 pt-2">
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 px-4 bg-[#181d2f] hover:bg-[#22283f] text-slate-300 font-bold text-xs uppercase tracking-wider rounded-xl border border-white/5 transition-all cursor-pointer active:scale-95"
+            className="flex-1 py-2.5 px-4 bg-white/[0.05] hover:bg-white/[0.08] text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -87,12 +82,12 @@ export default function ConfirmModal({
               onConfirm();
               onClose();
             }}
-            className={`flex-1 py-2.5 px-4 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${
+            className={`flex-1 py-2.5 px-4 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               isDanger
-                ? 'bg-rose-500 hover:bg-rose-600 text-white shadow-[0_0_15px_rgba(239,68,68,0.4)] border border-rose-400/30'
+                ? 'bg-rose-600 hover:bg-rose-500 text-white'
                 : isWarning
-                ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-[0_0_15px_rgba(245,158,11,0.4)] border border-amber-400/30'
-                : 'bg-indigo-500 hover:bg-indigo-600 text-white shadow-[0_0_15px_rgba(92,54,245,0.4)] border border-indigo-400/30'
+                ? 'bg-amber-600 hover:bg-amber-500 text-white'
+                : 'bg-indigo-600 hover:bg-indigo-500 text-white'
             }`}
           >
             {confirmLabel}

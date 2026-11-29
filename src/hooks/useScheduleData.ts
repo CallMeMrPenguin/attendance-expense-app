@@ -434,7 +434,7 @@ export function useScheduleData({
         .ilike('user_name', teacherName)
         .lt('month_year', targetMonth);
 
-      const coDinhItems = (!priorErr && priorSessions ? priorSessions : []).filter((s: any) => 
+      const coDinhItems = (!priorErr && priorSessions ? priorSessions : []).filter((s: any) =>
         (s.loai_hinh || s.loai_hinh_lich) !== 'tam_thoi'
       );
 
@@ -475,7 +475,7 @@ export function useScheduleData({
       }
       if (staleAllExclusions.length > 0 && Array.isArray(exclusions['all'])) {
         exclusions['all'] = exclusions['all'].filter(x => !staleAllExclusions.includes(x.toLowerCase().trim()));
-        saveScheduleExclusions(teacherName, exclusions).catch(() => {});
+        saveScheduleExclusions(teacherName, exclusions).catch(() => { });
       }
 
       // Extract true weekly recurring templates per student from their most recent prior month
@@ -633,7 +633,7 @@ export function useScheduleData({
         cleanedCurrentMonthData = currentMonthData.filter((s: any) => !staleAutoIdsToDelete.includes(String(s.id || '')));
         try {
           await supabase.from('sessions').delete().in('id', staleAutoIdsToDelete);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       // Only treat existing co_dinh sessions as "already generated" so a standalone makeup (tam_thoi) session won't suppress fixed schedules
@@ -773,7 +773,7 @@ export function useScheduleData({
 
   const fetchSessions = useCallback(async (isSilent = false) => {
     if (!selectedMonth) return;
-    
+
     // Only show full loading spinner on initial load when there is no data in memory
     if (!isSilent && sessionsRef.current.length === 0) {
       setScheduleLoading(true);
@@ -1001,7 +1001,7 @@ export function useScheduleData({
         expires_at: expires.toISOString(),
         updated_at: now.toISOString()
       };
-      (supabase.from('trash_items') as any).upsert([trashRecord], { onConflict: 'id' }).catch(() => {});
+      (supabase.from('trash_items') as any).upsert([trashRecord], { onConflict: 'id' }).catch(() => { });
     }
 
     try {
@@ -1136,22 +1136,20 @@ export function useScheduleData({
 
       // 4. Update scheduleTemplates so prior months never re-spawn the old name
       const curTemplates = { ...(scheduleTemplatesRef.current || (await fetchScheduleTemplates(activeTeacherName))) };
-      const oldRawKey = cleanString(cleanOld);
-      const oldPrefixedKey = `tpl_${oldRawKey}`;
-      const newPrefixedKey = `tpl_${cleanString(cleanNew)}`;
-      const newRawKey = cleanString(cleanNew);
-      const existingTpl = curTemplates[oldPrefixedKey] || curTemplates[oldRawKey] || curTemplates[newPrefixedKey] || curTemplates[newRawKey] || {};
+      const oldTplKey = cleanString(cleanOld);
+      const newTplKey = cleanString(cleanNew);
+      const existingTpl = curTemplates[oldTplKey] || curTemplates[newTplKey] || {};
       const prevNames = Array.from(new Set([...(existingTpl.previous_names || []), oldLower])).filter(n => n !== cleanNew.toLowerCase());
-      curTemplates[newPrefixedKey] = {
+      curTemplates[newTplKey] = {
         ...existingTpl,
         job_name: cleanNew,
         teacher_name: activeTeacherName,
         previous_names: prevNames,
         updated_at: new Date().toISOString()
       };
-      if (oldPrefixedKey !== newPrefixedKey) delete curTemplates[oldPrefixedKey];
-      if (oldRawKey !== newPrefixedKey) delete curTemplates[oldRawKey];
-      if (newRawKey !== newPrefixedKey) delete curTemplates[newRawKey];
+      if (oldTplKey !== newTplKey) {
+        delete curTemplates[oldTplKey];
+      }
       await saveScheduleTemplates(activeTeacherName, curTemplates, currentUser?.id);
 
       // 5. Clear any exclusion on the new name

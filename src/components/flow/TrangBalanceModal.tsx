@@ -29,41 +29,41 @@ export const TrangBalanceModal: React.FC<TrangBalanceModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
-      <div className="bg-[#0c0f1e] border border-purple-500/30 rounded-2xl p-6 w-full max-w-md space-y-4 shadow-[0_0_30px_rgba(168,85,247,0.3)] animate-mac-modal">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+      <div className="bg-[#111216] border border-white/10 rounded-2xl p-6 w-full max-w-md space-y-4 shadow-2xl animate-mac-modal">
+        <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Wallet className="h-5 w-5 text-purple-400" />
-            <h3 className="text-base font-black text-white">Thiết Lập Số Dư Ban Đầu - Tài Khoản Trang</h3>
+            <Wallet className="h-5 w-5 text-indigo-400" />
+            <h3 className="text-base font-semibold text-white">Số dư ban đầu — Tài khoản Trang</h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 cursor-pointer"
+            className="p-1 text-zinc-400 hover:text-white rounded-lg hover:bg-white/[0.06] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="space-y-3 text-left">
-          <p className="text-xs text-slate-300">
-            Nhập số tiền ban đầu trong tài khoản của Trang (STK: 9981397845). Mọi giao dịch chi trả do Trang thực hiện sẽ tự động trừ vào số dư này.
+        <div className="space-y-2.5 text-left">
+          <p className="text-xs text-zinc-400">
+            STK 9981397845
           </p>
-          <div className="space-y-1">
-            <label className="text-[10px] font-black text-purple-400 uppercase">Số dư ban đầu (VNĐ)</label>
+          <div className="space-y-1.5">
+            <label className="text-xs font-medium text-zinc-400">Số dư ban đầu (VNĐ)</label>
             <input
               type="text"
               value={trangInputVal}
               onChange={(e) => setTrangInputVal(formatNumberDots(parseNumberDots(e.target.value)))}
               placeholder="Ví dụ: 5.000.000"
-              className="w-full bg-[#0d1018] border border-purple-500/30 text-base font-black text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-purple-400"
+              className="w-full bg-[#09090b] border border-white/10 text-base font-semibold text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
             />
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 pt-2 border-t border-white/10">
+        <div className="flex justify-end gap-2 pt-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 text-slate-300 font-bold text-xs rounded-xl cursor-pointer"
+            className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.08] text-zinc-300 font-medium text-xs rounded-xl cursor-pointer transition-colors"
           >
             Hủy
           </button>
@@ -77,9 +77,9 @@ export const TrangBalanceModal: React.FC<TrangBalanceModalProps> = ({
               }
               onClose();
             }}
-            className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs rounded-xl cursor-pointer shadow-[0_0_12px_rgba(168,85,247,0.4)]"
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl cursor-pointer transition-colors"
           >
-            Lưu Thay Đổi
+            Lưu thay đổi
           </button>
         </div>
       </div>

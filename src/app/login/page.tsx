@@ -184,49 +184,33 @@ export default function LoginPage() {
 
 
   return (
-    <main className="min-h-screen flex items-center justify-center ambient-bg-dark p-4 select-none relative overflow-hidden">
-      {/* Background ambient lighting halos */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[radial-gradient(circle,rgba(79,70,229,0.2)_0%,transparent_70%)] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[radial-gradient(circle,rgba(147,51,234,0.15)_0%,transparent_70%)] pointer-events-none"></div>
-
-      <div className="w-full max-w-md bg-[#0a0d18] border border-white/10 rounded-3xl shadow-[0_24px_70px_rgba(0,0,0,0.85),0_0_30px_rgba(92,54,245,0.2)] p-8 sm:p-9 animate-mac-dropdown text-white relative z-10">
-        
+    <main className="min-h-screen flex items-center justify-center bg-[#09090b] p-4 select-none relative overflow-hidden">
+      <div className="w-full max-w-sm bg-[#111216] border border-white/[0.08] rounded-2xl shadow-2xl p-7 animate-mac-dropdown text-zinc-100 relative z-10">
         {/* Header/Logo */}
-        <div className="flex flex-col items-center mb-8 text-center">
-          <div className="bg-indigo-500/25 border-2 border-indigo-400/80 rounded-3xl flex items-center justify-center text-white shadow-[0_0_30px_rgba(92,54,245,0.8),0_0_15px_rgba(129,140,248,0.6),inset_0_0_12px_rgba(92,54,245,0.4)] h-16 w-16 mb-4">
-            <Wallet className="h-8 w-8 text-white drop-shadow-[0_0_12px_rgba(255,255,255,1)]" />
+        <div className="flex flex-col items-center mb-7 text-center">
+          <div className="bg-[#181920] border border-white/10 rounded-xl flex items-center justify-center text-indigo-400 h-12 w-12 mb-3">
+            <Wallet className="h-6 w-6" />
           </div>
-          
-          <div className="flex flex-col items-center">
-            <span className="font-black text-2xl tracking-wide text-white uppercase leading-none text-glow-white drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]">
-              Finance
-            </span>
-            <span className="font-black text-xs tracking-[0.25em] text-indigo-400 uppercase text-glow-purple drop-shadow-[0_0_15px_rgba(129,140,248,0.9)] mt-1">
-              Dashboard
-            </span>
-          </div>
-
-          <p className="text-slate-400 text-xs font-semibold mt-2.5">
-            Quản Lý Lịch Dạy & Tài Chính Cá Nhân
-          </p>
+          <h1 className="font-bold text-lg text-zinc-100 leading-tight">Finance Dashboard</h1>
+          <p className="text-zinc-500 text-xs mt-1">Đăng nhập hệ thống</p>
         </div>
 
         {/* Error message */}
         {error && (
-          <div className="flex items-center gap-2.5 bg-rose-500/15 border border-rose-500/30 rounded-2xl p-3.5 text-rose-300 text-xs font-extrabold mb-6 animate-mac-dropdown shadow-[0_0_15px_rgba(239,68,68,0.2)]">
-            <AlertCircle className="h-4.5 w-4.5 shrink-0 text-rose-400" />
+          <div className="flex items-center gap-2 bg-rose-500/10 border border-rose-500/20 rounded-xl p-3 text-rose-400 text-xs font-medium mb-5 animate-mac-dropdown">
+            <AlertCircle className="h-4 w-4 shrink-0" />
             <p>{error}</p>
           </div>
         )}
 
         {/* Login Form */}
-        <form onSubmit={handleLogin} className="space-y-5">
+        <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1.5 text-left">
-            <label htmlFor="username" className="text-slate-300 font-extrabold text-[10px] tracking-wider uppercase">
-              Tên Đăng Nhập *
+            <label htmlFor="username" className="text-zinc-400 font-medium text-xs block">
+              Tên đăng nhập
             </label>
             <div className="relative">
-              <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-indigo-400" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
               <input
                 id="username"
                 type="text"
@@ -235,17 +219,17 @@ export default function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Nhập tên đăng nhập..."
-                className="w-full pl-11 pr-4 py-3 bg-[#101424] border border-white/10 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 transition-all disabled:opacity-50 text-xs font-bold shadow-inner"
+                className="w-full pl-9 pr-4 py-2.5 bg-[#0d0e12] border border-white/10 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
               />
             </div>
           </div>
 
           <div className="space-y-1.5 text-left">
-            <label htmlFor="password" className="text-slate-300 font-extrabold text-[10px] tracking-wider uppercase">
-              Mật Khẩu *
+            <label htmlFor="password" className="text-zinc-400 font-medium text-xs block">
+              Mật khẩu
             </label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-indigo-400" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
               <input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
@@ -254,27 +238,27 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Nhập mật khẩu..."
-                className="w-full pl-11 pr-11 py-3 bg-[#101424] border border-white/10 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 transition-all disabled:opacity-50 text-xs font-bold shadow-inner"
+                className="w-full pl-9 pr-10 py-2.5 bg-[#0d0e12] border border-white/10 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 hover:bg-white/5 rounded-lg text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-white/5 rounded-lg text-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer"
                 title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
               >
-                {showPassword ? <EyeOff className="h-4.5 w-4.5 text-slate-400" /> : <Eye className="h-4.5 w-4.5 text-slate-400" />}
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
           </div>
 
           {/* Remember me checkbox row */}
-          <div className="flex items-center justify-between py-1 select-none">
-            <label className="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white text-xs font-bold">
+          <div className="flex items-center justify-between pt-0.5 select-none">
+            <label className="flex items-center gap-2 cursor-pointer text-zinc-400 hover:text-zinc-200 text-xs font-medium">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-4 w-4 rounded-md border-white/10 bg-[#101424] text-indigo-500 focus:ring-indigo-500 cursor-pointer"
+                className="h-3.5 w-3.5 rounded border-white/10 bg-[#0d0e12] accent-indigo-500 cursor-pointer"
               />
               <span>Ghi nhớ đăng nhập</span>
             </label>
@@ -283,23 +267,18 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-gradient-to-r from-[#5c36f5] to-[#7351f7] hover:from-[#6b47ff] hover:to-[#8363ff] disabled:opacity-50 text-white font-black text-xs uppercase tracking-wider rounded-2xl transition-all shadow-[0_4px_20px_rgba(92,54,245,0.4)] hover:shadow-[0_0_25px_rgba(92,54,245,0.6)] flex items-center justify-center gap-2 cursor-pointer border border-white/10 active:scale-[0.99]"
+            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer mt-2"
           >
             {loading ? (
               <>
-                <Loader2 className="h-4.5 w-4.5 animate-spin" />
-                <span>Đang Đăng Nhập...</span>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span>Đang đăng nhập...</span>
               </>
             ) : (
-              <span>Đăng Nhập</span>
+              <span>Đăng nhập</span>
             )}
           </button>
         </form>
-
-        {/* Demo/Instructions Info */}
-        <div className="mt-8 text-center text-[11px] font-bold text-slate-500 border-t border-white/5 pt-4">
-          <p>Dùng tài khoản do quản trị viên cấp để đăng nhập.</p>
-        </div>
       </div>
     </main>
   );

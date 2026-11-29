@@ -35,42 +35,42 @@ export const MonthPickerDropdown: React.FC<MonthPickerDropdownProps> = ({
       <button
         type="button"
         onClick={() => setMonthPickerOpen(o => !o)}
-        className="flex items-center gap-2 bg-[#121624] border border-white/10 hover:border-indigo-500/40 text-white text-xs font-bold rounded-xl px-3.5 py-2 cursor-pointer transition-all shadow-lg"
+        className="flex items-center gap-2 bg-[#111216] border border-white/[0.08] hover:border-white/20 text-zinc-200 text-xs font-medium rounded-xl px-3.5 py-2 cursor-pointer transition-colors"
       >
-        <CalendarIcon className="h-3.5 w-3.5 text-indigo-400 shrink-0" />
+        <CalendarIcon className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
         <span>
           {chartSelectedMonths.length === 1 
             ? `Tháng ${chartSelectedMonths[0].split('-')[1]}/${chartSelectedMonths[0].split('-')[0]}` 
-            : `${chartSelectedMonths.length} tháng được chọn`
+            : `${chartSelectedMonths.length} tháng`
           }
         </span>
-        <ChevronDown className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-200 ${monthPickerOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`h-3.5 w-3.5 text-zinc-500 transition-transform duration-200 ${monthPickerOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {monthPickerOpen && (
-        <div className="absolute top-full mt-2 right-0 z-50 bg-[#0d1018] border border-white/10 rounded-2xl p-3 shadow-[0_20px_60px_rgba(0,0,0,0.9)] w-64 animate-mac-dropdown">
-          <div className="flex items-center justify-between border-b border-white/5 pb-2 mb-2">
-            <span className="text-xs font-black text-slate-300">Chọn Tháng So Sánh</span>
+        <div className="absolute top-full mt-2 right-0 z-50 bg-[#14151a] border border-white/10 rounded-xl p-3 shadow-2xl w-64 animate-mac-dropdown">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-medium text-zinc-400">Chọn tháng</span>
             <div className="flex items-center gap-1">
               <button 
                 type="button"
                 onClick={() => setPickerYear(y => y - 1)}
-                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
-              <span className="text-xs font-bold text-indigo-400">{pickerYear}</span>
+              <span className="text-xs font-semibold text-zinc-100 px-1">{pickerYear}</span>
               <button 
                 type="button"
                 onClick={() => setPickerYear(y => y + 1)}
-                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="grid grid-cols-3 gap-1">
             {['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'].map((mn, i) => {
               const mNum = String(i + 1).padStart(2, '0');
               const val = `${pickerYear}-${mNum}`;
@@ -86,12 +86,12 @@ export const MonthPickerDropdown: React.FC<MonthPickerDropdownProps> = ({
                   type="button"
                   disabled={isFuture}
                   onClick={() => toggleChartMonth?.(val)}
-                  className={`py-1.5 text-xs font-bold rounded-xl transition-all ${
+                  className={`py-1.5 text-xs font-medium rounded-lg transition-colors ${
                     isFuture
-                      ? 'text-slate-700 bg-transparent cursor-not-allowed opacity-30'
+                      ? 'text-zinc-700 bg-transparent cursor-not-allowed'
                       : isActive
-                        ? 'bg-[#5c36f5] text-white shadow-[0_0_12px_rgba(92,54,245,0.5)] cursor-pointer'
-                        : 'text-slate-400 hover:bg-white/[0.06] hover:text-white cursor-pointer'
+                        ? 'bg-indigo-600 text-white font-semibold cursor-pointer'
+                        : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white cursor-pointer'
                   }`}
                 >
                   {mn}

@@ -163,128 +163,120 @@ export function SyncModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
-      <div className="relative w-full max-w-2xl bg-[#0c0f1d] border border-[#212c4b] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl bg-[#111216] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#212c4b] bg-[#121626]">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#111216]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#5c36f5]/20 border border-[#5c36f5]/40 flex items-center justify-center text-[#8e74ff]">
-              <ArrowLeftRight className="w-5 h-5" />
-            </div>
+            <ArrowLeftRight className="w-5 h-5 text-indigo-400" />
             <div>
-              <h2 className="text-base font-bold text-white tracking-wide">Trung Tâm Đồng Bộ Hai Chiều</h2>
-              <p className="text-xs text-slate-400">Local (Máy tính) | Web Server (24/7 VPS)</p>
+              <h2 className="text-base font-semibold text-white">Đồng bộ hai chiều</h2>
+              <p className="text-xs text-zinc-400">Local — Web Server (VPS)</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+            className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-6 space-y-6 overflow-y-auto">
+        <div className="p-6 pt-2 space-y-5 overflow-y-auto">
           {/* Status Banner */}
-          <div className={`p-4 rounded-xl border flex items-start gap-4 ${
+          <div className={`p-4 rounded-xl border flex items-start gap-3 ${
             status === 'synced'
-              ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-300'
+              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'
               : status === 'syncing'
-              ? 'bg-indigo-950/30 border-indigo-500/30 text-indigo-300'
+              ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-300'
               : status === 'offline'
-              ? 'bg-amber-950/30 border-amber-500/30 text-amber-300'
-              : 'bg-rose-950/30 border-rose-500/30 text-rose-300'
+              ? 'bg-amber-500/10 border-amber-500/20 text-amber-300'
+              : 'bg-rose-500/10 border-rose-500/20 text-rose-300'
           }`}>
             <div className="mt-0.5 shrink-0">
-              {status === 'synced' && <CheckCircle2 className="w-6 h-6 text-emerald-400" />}
-              {status === 'syncing' && <RefreshCw className="w-6 h-6 text-indigo-400 animate-spin" />}
-              {status === 'offline' && <CloudOff className="w-6 h-6 text-amber-400" />}
-              {status === 'error' && <AlertCircle className="w-6 h-6 text-rose-400" />}
-              {status === 'idle' && <Cloud className="w-6 h-6 text-slate-400" />}
+              {status === 'synced' && <CheckCircle2 className="w-5 h-5 text-emerald-400" />}
+              {status === 'syncing' && <RefreshCw className="w-5 h-5 text-indigo-400 animate-spin" />}
+              {status === 'offline' && <CloudOff className="w-5 h-5 text-amber-400" />}
+              {status === 'error' && <AlertCircle className="w-5 h-5 text-rose-400" />}
+              {status === 'idle' && <Cloud className="w-5 h-5 text-zinc-400" />}
             </div>
             <div className="flex-1">
               <div className="flex items-center justify-between mb-1">
-                <span className="font-bold text-sm tracking-wide">
-                  {status === 'synced' && 'ĐÃ ĐỒNG BỘ HAI CHIỀU THÀNH CÔNG'}
-                  {status === 'syncing' && 'ĐANG TIẾN HÀNH ĐỒNG BỘ DỮ LIỆU...'}
-                  {status === 'offline' && 'WEB SERVER ĐANG NGOẠI TUYẾN / SẬP (AN TOÀN CỤC BỘ)'}
-                  {status === 'error' && 'GẶP SỰ CỐ KHI ĐỒNG BỘ'}
-                  {status === 'idle' && 'TRẠNG THÁI CHỜ ĐỒNG BỘ'}
+                <span className="font-semibold text-sm">
+                  {status === 'synced' && 'Đã đồng bộ'}
+                  {status === 'syncing' && 'Đang đồng bộ...'}
+                  {status === 'offline' && 'Máy chủ ngoại tuyến'}
+                  {status === 'error' && 'Lỗi đồng bộ'}
+                  {status === 'idle' && 'Chờ đồng bộ'}
                 </span>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-zinc-400 font-mono">
                   {formatTime(lastSyncTime)}
                 </span>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{message}</p>
-              {status === 'offline' && (
-                <p className="text-xs text-amber-200/90 mt-2 font-medium bg-amber-500/10 p-2 rounded-lg border border-amber-500/20">
-                  Lưu ý: Mọi thao tác thêm/sửa/xóa bạn thực hiện trên bản Local lúc này đều được bảo toàn 100% trong máy. Ngay khi Web mở lại hoặc có mạng, hệ thống sẽ tự động đồng bộ bù mà không gây mất hay xung đột dữ liệu.
-                </p>
-              )}
+              <p className="text-xs text-zinc-300 leading-relaxed">{message}</p>
             </div>
           </div>
 
           {/* Architecture Nodes: Local vs Web */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-[#121626] border border-[#212c4b]">
-              <div className="flex items-center gap-2 mb-3 text-slate-200 font-bold text-xs uppercase tracking-wider">
+            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+              <div className="flex items-center gap-2 mb-3 text-zinc-200 font-semibold text-xs">
                 <HardDrive className="w-4 h-4 text-sky-400" />
-                <span>Bản Cục Bộ (Local Machine)</span>
+                <span>Cục bộ (Local)</span>
               </div>
-              <div className="space-y-1 text-xs text-slate-400">
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span>Địa chỉ máy:</span>
-                  <span className="text-white font-mono">http://localhost:9000</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span>Cơ sở dữ liệu:</span>
-                  <span className="text-white font-mono">SQLite (data/local.db)</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span>Buổi dạy (Sessions):</span>
-                  <span className="text-white font-bold">{tableCounts.sessions || 0}</span>
+              <div className="space-y-1 text-xs text-zinc-400">
+                <div className="flex justify-between py-1">
+                  <span>Địa chỉ</span>
+                  <span className="text-zinc-200 font-mono">http://localhost:9000</span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span>Giao dịch (Transactions):</span>
-                  <span className="text-white font-bold">{tableCounts.manual_transactions || 0}</span>
+                  <span>CSDL</span>
+                  <span className="text-zinc-200 font-mono">SQLite (local.db)</span>
+                </div>
+                <div className="flex justify-between py-1 tabular-nums">
+                  <span>Buổi dạy</span>
+                  <span className="text-white font-semibold">{tableCounts.sessions || 0}</span>
+                </div>
+                <div className="flex justify-between py-1 tabular-nums">
+                  <span>Giao dịch</span>
+                  <span className="text-white font-semibold">{tableCounts.manual_transactions || 0}</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#121626] border border-[#212c4b]">
-              <div className="flex items-center gap-2 mb-3 text-slate-200 font-bold text-xs uppercase tracking-wider">
-                <Server className="w-4 h-4 text-purple-400" />
-                <span>Bản Đám Mây / Web (24/7 VPS)</span>
+            <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+              <div className="flex items-center gap-2 mb-3 text-zinc-200 font-semibold text-xs">
+                <Server className="w-4 h-4 text-indigo-400" />
+                <span>Đám mây (VPS)</span>
               </div>
-              <div className="space-y-1 text-xs text-slate-400">
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span>Cổng kết nối:</span>
-                  <span className="text-white font-mono truncate max-w-[200px]">{remoteUrl}</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span>Chế độ xung đột:</span>
-                  <span className="text-emerald-400 font-medium">Last-Write-Wins + Tombstone</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-white/5">
-                  <span>Hóa đơn ngân hàng:</span>
-                  <span className="text-white font-bold">{tableCounts.bank_receipts || 0}</span>
+              <div className="space-y-1 text-xs text-zinc-400">
+                <div className="flex justify-between py-1">
+                  <span>Máy chủ</span>
+                  <span className="text-zinc-200 font-mono truncate max-w-[180px]">{remoteUrl}</span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span>Chu kỳ tự động:</span>
-                  <span className="text-white">Mỗi 45 giây</span>
+                  <span>Cơ chế</span>
+                  <span className="text-emerald-400 font-medium">LWW + Tombstone</span>
+                </div>
+                <div className="flex justify-between py-1 tabular-nums">
+                  <span>Biên lai</span>
+                  <span className="text-white font-semibold">{tableCounts.bank_receipts || 0}</span>
+                </div>
+                <div className="flex justify-between py-1">
+                  <span>Chu kỳ</span>
+                  <span className="text-zinc-200">45s</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Configuration Input for Remote Web URL */}
-          <div className="p-4 rounded-xl bg-[#121626] border border-[#212c4b] space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-300 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#5c36f5]" />
-                Đường Dẫn Web Server (Remote URL)
+          <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-medium text-zinc-300 flex items-center gap-2">
+                <Globe className="w-4 h-4 text-indigo-400" />
+                Remote URL
               </label>
-              <span className="text-[11px] text-slate-500">Mặc định: https://chamcong.upkidscentermanager.io.vn</span>
             </div>
             <div className="flex gap-2">
               <input
@@ -292,29 +284,29 @@ export function SyncModal({
                 value={editingUrl}
                 onChange={(e) => setEditingUrl(e.target.value)}
                 placeholder="https://chamcong.upkidscentermanager.io.vn"
-                className="flex-1 px-3 py-2 bg-[#0c0f1d] border border-[#212c4b] rounded-xl text-white text-xs font-mono focus:outline-none focus:border-[#5c36f5]"
+                className="flex-1 px-3 py-2 bg-[#09090b] border border-white/10 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-indigo-500"
               />
               <button
                 onClick={handleSaveUrl}
                 disabled={isSavingUrl}
-                className="px-4 py-2 bg-[#5c36f5] hover:bg-[#6c48f7] text-white text-xs font-bold rounded-xl transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
               >
-                {isSavingUrl ? 'Đang lưu...' : 'Lưu URL'}
+                {isSavingUrl ? 'Đang lưu...' : 'Lưu'}
               </button>
               <button
                 onClick={handleTest}
                 disabled={isTesting}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-white/10 transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium rounded-xl border border-white/10 transition-colors disabled:opacity-50 cursor-pointer"
               >
-                {isTesting ? 'Đang kiểm tra...' : 'Kiểm Tra'}
+                {isTesting ? 'Đang kiểm...' : 'Kiểm tra'}
               </button>
             </div>
 
             {testResult && (
-              <div className={`p-3 rounded-lg text-xs border ${
+              <div className={`p-2.5 rounded-lg text-xs border ${
                 testResult.isOnline 
-                  ? 'bg-emerald-950/20 border-emerald-500/20 text-emerald-300' 
-                  : 'bg-rose-950/20 border-rose-500/20 text-rose-300'
+                  ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300' 
+                  : 'bg-rose-500/10 border-rose-500/20 text-rose-300'
               }`}>
                 {testResult.message}
               </div>
@@ -323,52 +315,43 @@ export function SyncModal({
 
           {/* Sync Stats Summary if available */}
           {stats && (
-            <div className="p-4 rounded-xl bg-[#121626] border border-[#212c4b]">
-              <div className="flex items-center gap-2 mb-3 text-slate-200 font-bold text-xs uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Kết Quả Lần Đồng Bộ Gần Nhất</span>
+            <div className="grid grid-cols-4 divide-x divide-white/[0.06] rounded-xl bg-white/[0.02] border border-white/[0.06] py-3 text-center tabular-nums">
+              <div>
+                <div className="text-zinc-400 text-[11px]">Nhận về</div>
+                <div className="text-emerald-400 font-semibold text-sm mt-0.5">+{stats.appliedRecords}</div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                <div className="p-2 rounded-lg bg-[#0c0f1d] border border-white/5">
-                  <div className="text-slate-400 text-[11px]">Nhận về</div>
-                  <div className="text-emerald-400 font-bold text-sm">+{stats.appliedRecords}</div>
-                </div>
-                <div className="p-2 rounded-lg bg-[#0c0f1d] border border-white/5">
-                  <div className="text-slate-400 text-[11px]">Đẩy lên</div>
-                  <div className="text-sky-400 font-bold text-sm">+{stats.outgoingRecords}</div>
-                </div>
-                <div className="p-2 rounded-lg bg-[#0c0f1d] border border-white/5">
-                  <div className="text-slate-400 text-[11px]">Xóa đồng bộ</div>
-                  <div className="text-amber-400 font-bold text-sm">{stats.appliedDeletions}</div>
-                </div>
-                <div className="p-2 rounded-lg bg-[#0c0f1d] border border-white/5">
-                  <div className="text-slate-400 text-[11px]">Khử xung đột</div>
-                  <div className="text-purple-400 font-bold text-sm">{stats.conflictsResolved}</div>
-                </div>
+              <div>
+                <div className="text-zinc-400 text-[11px]">Đẩy lên</div>
+                <div className="text-sky-400 font-semibold text-sm mt-0.5">+{stats.outgoingRecords}</div>
+              </div>
+              <div>
+                <div className="text-zinc-400 text-[11px]">Đã xóa</div>
+                <div className="text-amber-400 font-semibold text-sm mt-0.5">{stats.appliedDeletions}</div>
+              </div>
+              <div>
+                <div className="text-zinc-400 text-[11px]">Xung đột</div>
+                <div className="text-zinc-200 font-semibold text-sm mt-0.5">{stats.conflictsResolved}</div>
               </div>
             </div>
           )}
           {/* JSON Backup Export & Import */}
-          <div className="p-4 rounded-xl bg-[#121626] border border-[#212c4b] space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-300 flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-emerald-400" />
-                Sao Lưu & Khôi Phục Dữ Liệu Nhanh (File JSON)
-              </label>
-              <span className="text-[11px] text-slate-500">Toàn bộ 10 bảng dữ liệu</span>
-            </div>
+          <div className="space-y-2.5">
+            <label className="text-xs font-medium text-zinc-300 flex items-center gap-2">
+              <HardDrive className="w-4 h-4 text-emerald-400" />
+              Sao lưu & Khôi phục JSON
+            </label>
             <div className="flex items-center gap-3">
               <button
                 onClick={handleExportBackup}
                 disabled={isExporting}
-                className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-emerald-950/40 hover:bg-emerald-900/40 border border-emerald-500/30 text-emerald-300 rounded-xl text-xs font-bold transition-colors disabled:opacity-50"
+                className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-emerald-300 rounded-xl text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>{isExporting ? 'Đang xuất...' : 'Tải File Sao Lưu (.json)'}</span>
+                <span>{isExporting ? 'Đang xuất...' : 'Xuất JSON'}</span>
               </button>
-              <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-indigo-950/40 hover:bg-indigo-900/40 border border-indigo-500/30 text-indigo-300 rounded-xl text-xs font-bold cursor-pointer transition-colors">
+              <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-indigo-300 rounded-xl text-xs font-medium cursor-pointer transition-colors">
                 <Upload className="w-3.5 h-3.5" />
-                <span>{isImporting ? 'Đang nạp...' : 'Khôi Phục Từ File (.json)'}</span>
+                <span>{isImporting ? 'Đang nạp...' : 'Nhập JSON'}</span>
                 <input
                   type="file"
                   accept=".json"
@@ -379,7 +362,7 @@ export function SyncModal({
               </label>
             </div>
             {backupMessage && (
-              <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 text-emerald-300 text-xs">
+              <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs">
                 {backupMessage}
               </div>
             )}
@@ -387,28 +370,28 @@ export function SyncModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-[#212c4b] bg-[#121626]">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#111216]">
           <button
             onClick={() => handleTriggerSync(true)}
             disabled={isSyncing}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-white/10 transition-colors disabled:opacity-50"
+            className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 text-xs font-medium rounded-xl border border-white/10 transition-colors disabled:opacity-50 cursor-pointer"
           >
-            Đồng Bộ Toàn Bộ (Full Resync)
+            Đồng bộ lại toàn bộ
           </button>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-slate-400 hover:text-white text-xs font-semibold rounded-xl transition-colors"
+              className="px-4 py-2 text-zinc-400 hover:text-white text-xs font-medium rounded-xl transition-colors cursor-pointer"
             >
               Đóng
             </button>
             <button
               onClick={() => handleTriggerSync(false)}
               disabled={isSyncing}
-              className="flex items-center gap-2 px-5 py-2.5 bg-[#5c36f5] hover:bg-[#6c48f7] text-white text-xs font-bold rounded-xl shadow-[0_0_15px_rgba(92,54,245,0.4)] transition-all disabled:opacity-50"
+              className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
             >
               <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
-              <span>{isSyncing ? 'Đang đồng bộ...' : 'Đồng Bộ Hai Chiều Ngay'}</span>
+              <span>{isSyncing ? 'Đang đồng bộ...' : 'Đồng bộ ngay'}</span>
             </button>
           </div>
         </div>

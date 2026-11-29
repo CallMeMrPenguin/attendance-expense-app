@@ -38,79 +38,67 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
   onStudentCountChange,
 }) => {
   return (
-    <div className="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-      <div className="p-4 bg-slate-100/80 dark:bg-slate-950/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 space-y-4 shadow-sm">
+    <div className="space-y-4 pt-2">
+      <div className="p-4 bg-white/[0.02] rounded-xl border border-white/[0.08] space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-              <Users className="h-4 w-4" />
-            </div>
-            <div>
-              <span className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 block">
-                Sĩ Số Lớp & Học Phí Chi Tiết
-              </span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">
-                Cấu hình danh sách học sinh và điểm danh từng em cho ca này
-              </span>
-            </div>
+            <Users className="h-4 w-4 text-indigo-400" />
+            <span className="text-xs font-semibold text-zinc-200">
+              Sĩ số & Học phí
+            </span>
           </div>
           {studentCount < originalStudentCount && (
-            <span className="text-[10px] font-black px-2 py-0.5 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full animate-pulse">
-              Đang giảm {originalStudentCount - studentCount} HS
+            <span className="text-[11px] font-medium px-2 py-0.5 bg-amber-500/15 text-amber-300 rounded-full">
+              Giảm {originalStudentCount - studentCount} HS
             </span>
           )}
         </div>
 
-        {/* Class base configs: Sĩ số gốc & Giá mỗi học sinh */}
+        {/* Class base configs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Sĩ số lớp (Mặc định)
+            <label className="text-xs font-medium text-zinc-400">
+              Sĩ số lớp
             </label>
             <input
               type="number"
               min={1}
               value={originalStudentCount}
               onChange={(e) => onOriginalCountChange(parseInt(e.target.value) || 1)}
-              className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0d1018] border border-slate-200 dark:border-white/10 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-[#09090b] border border-white/10 rounded-xl text-xs font-medium text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Học phí / 1 học sinh (đ)
+            <label className="text-xs font-medium text-zinc-400">
+              Học phí / 1 HS (đ)
             </label>
             <input
               type="text"
               value={pricePerStudent ? formatNumberDots(pricePerStudent) : ''}
               onChange={(e) => onPricePerStudentChange(e.target.value)}
               placeholder="VD: 100.000"
-              className="w-full px-3 py-2 bg-slate-50 dark:bg-[#0d1018] border border-slate-200 dark:border-white/10 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-[#09090b] border border-white/10 rounded-xl text-xs font-medium text-white focus:outline-none focus:border-indigo-500 tabular-nums"
             />
           </div>
         </div>
 
-        {/* Editable Student Names in Class (Roster) */}
+        {/* Editable Student Names in Class */}
         {originalStudentCount > 1 && (
-          <div className="p-3 bg-indigo-500/10 rounded-xl border border-indigo-500/20 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-black text-indigo-300 uppercase tracking-wider">
-                Tên các học sinh trong lớp ({originalStudentCount} HS)
-              </span>
-              <span className="text-[9.5px] font-bold text-slate-400">
-                Tự động đồng bộ sang bảng tính học phí
-              </span>
-            </div>
+          <div className="space-y-2">
+            <span className="text-xs font-medium text-indigo-300 block">
+              Danh sách học sinh ({originalStudentCount} HS)
+            </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {Array.from({ length: originalStudentCount }).map((_, idx) => (
                 <div key={idx} className="flex items-center gap-1.5">
-                  <span className="text-[10px] font-black text-slate-400 w-5 text-center">#{idx + 1}</span>
+                  <span className="text-[11px] text-zinc-500 w-5 text-center tabular-nums">{idx + 1}</span>
                   <input
                     type="text"
                     value={studentNames[idx] || ''}
                     onChange={(e) => onStudentNameIndexChange(idx, e.target.value)}
                     placeholder={`Học sinh ${idx + 1}`}
-                    className="flex-1 px-2.5 py-1.5 bg-[#0c0f1e] border border-[#212c4b] rounded-lg text-xs text-white focus:outline-none focus:border-indigo-500 font-semibold"
+                    className="flex-1 px-2.5 py-1.5 bg-[#09090b] border border-white/10 rounded-lg text-xs text-white focus:outline-none focus:border-indigo-500 font-medium"
                   />
                 </div>
               ))}
@@ -118,11 +106,11 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
           </div>
         )}
 
-        {/* Specific session student adjuster (Điểm danh ca học hôm nay) */}
-        <div className="p-3 bg-slate-50 dark:bg-[#121626] rounded-xl border border-slate-200 dark:border-white/5 space-y-3">
+        {/* Attendance for this session */}
+        <div className="space-y-3 pt-1">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span className="text-[11px] font-extrabold text-slate-800 dark:text-slate-200">
-              Điểm danh ca này ({formatDateVN(sessionDate)}):
+            <span className="text-xs font-medium text-zinc-300">
+              Điểm danh ({formatDateVN(sessionDate)})
             </span>
             
             <div className="flex items-center gap-1.5">
@@ -130,7 +118,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
                 type="button"
                 onClick={onQuickReduceStudent}
                 disabled={studentCount <= 0}
-                className="px-2 py-1 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-400 hover:text-amber-300 rounded-lg text-[10px] font-black cursor-pointer disabled:opacity-40 transition-colors"
+                className="px-2 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 rounded-lg text-[11px] font-medium cursor-pointer disabled:opacity-40 transition-colors"
                 title="Giảm 1 học sinh vắng mặt"
               >
                 -1 HS (Vắng)
@@ -139,8 +127,8 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
                 <button
                   type="button"
                   onClick={onQuickResetStudent}
-                  className="px-2 py-1 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white rounded-lg text-[10px] font-bold cursor-pointer transition-colors"
-                  title="Khôi phục đầy đủ cả lớp"
+                  className="px-2 py-1 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 hover:text-white rounded-lg text-[11px] font-medium cursor-pointer transition-colors"
+                  title="Khôi phục cả lớp"
                 >
                   Đầy đủ ({originalStudentCount} HS)
                 </button>
@@ -148,83 +136,76 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
             </div>
           </div>
 
-          {/* Interactive Multi-Student Attendance Checkboxes */}
           {originalStudentCount > 1 && studentNames.length > 0 && (
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">
-                Tích chọn học sinh ĐI HỌC hôm nay (Bỏ tích để đánh dấu VẮNG):
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {studentNames.map((sName, idx) => {
-                  const isPresent = presentStudents.includes(sName);
-                  return (
-                    <div
-                      key={idx}
-                      onClick={() => onToggleStudentAttendance(sName)}
-                      className={`p-2.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between select-none ${
-                        isPresent
-                          ? 'bg-emerald-500/10 border-emerald-500/30 text-white shadow-sm'
-                          : 'bg-rose-500/10 border-rose-500/30 text-slate-400 hover:text-slate-200'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <input
-                          type="checkbox"
-                          checked={isPresent}
-                          onChange={() => {}} // Handled by parent div
-                          className="h-4 w-4 rounded border-slate-700 accent-emerald-500 cursor-pointer pointer-events-none"
-                        />
-                        <span className={`text-xs font-black truncate ${isPresent ? 'text-white' : 'text-slate-400 line-through'}`}>
-                          {sName}
-                        </span>
-                      </div>
-                      <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
-                        isPresent
-                          ? 'bg-emerald-500/20 text-emerald-300'
-                          : 'bg-rose-500/20 text-rose-300'
-                      }`}>
-                        {isPresent ? 'Có mặt' : 'Vắng'}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {studentNames.map((sName, idx) => {
+                const isPresent = presentStudents.includes(sName);
+                return (
+                  <div
+                    key={idx}
+                    onClick={() => onToggleStudentAttendance(sName)}
+                    className={`p-2 rounded-lg border cursor-pointer transition-colors flex items-center justify-between select-none ${
+                      isPresent
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-white'
+                        : 'bg-rose-500/10 border-rose-500/30 text-zinc-400'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <input
+                        type="checkbox"
+                        checked={isPresent}
+                        onChange={() => {}}
+                        className="h-4 w-4 rounded accent-emerald-500 cursor-pointer pointer-events-none"
+                      />
+                      <span className={`text-xs font-medium truncate ${isPresent ? 'text-white' : 'text-zinc-400 line-through'}`}>
+                        {sName}
                       </span>
                     </div>
-                  );
-                })}
-              </div>
+                    <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${
+                      isPresent
+                        ? 'bg-emerald-500/15 text-emerald-300'
+                        : 'bg-rose-500/15 text-rose-300'
+                    }`}>
+                      {isPresent ? 'Có mặt' : 'Vắng'}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           )}
 
-          <div className="flex items-center gap-3 pt-1 border-t border-slate-200 dark:border-white/5">
+          <div className="flex items-center gap-3 pt-1">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => onStudentCountChange(studentCount - 1)}
-                className="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-black text-sm flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] font-semibold text-sm flex items-center justify-center cursor-pointer transition-colors text-white"
               >
                 -
               </button>
-              <div className="px-3 py-1.5 min-w-[60px] text-center font-black text-xs bg-white dark:bg-[#0d1018] border border-slate-200 dark:border-white/10 rounded-lg text-slate-900 dark:text-white">
+              <div className="px-3 py-1.5 min-w-[60px] text-center font-semibold text-xs bg-[#09090b] border border-white/10 rounded-lg text-white tabular-nums">
                 {studentCount} HS
               </div>
               <button
                 type="button"
                 onClick={() => onStudentCountChange(studentCount + 1)}
-                className="w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-black text-sm flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] font-semibold text-sm flex items-center justify-center cursor-pointer transition-colors text-white"
               >
                 +
               </button>
             </div>
 
-            <div className="flex-1 text-right">
-              <span className="text-[10px] font-extrabold uppercase text-slate-400 block">Học phí ca này</span>
-              <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">
+            <div className="flex-1 text-right tabular-nums">
+              <span className="text-[11px] text-zinc-400 block">Học phí ca này</span>
+              <span className="text-sm font-semibold text-emerald-400">
                 {formatVND(Number(price) || 0)}
               </span>
             </div>
           </div>
 
-          {/* Calculation feedback notice */}
           {studentCount < originalStudentCount && (
-            <div className="text-[10.5px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 p-2 rounded-lg leading-relaxed">
-              Giảm {originalStudentCount - studentCount} HS tạm thời ({absentStudents.join(', ') || 'Vắng mặt'}): {studentCount} HS × {formatVND(Number(pricePerStudent) || 0)} = {formatVND(Number(price) || 0)} (giảm trừ {formatVND((originalStudentCount - studentCount) * (Number(pricePerStudent) || 0))})
+            <div className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 p-2 rounded-lg tabular-nums">
+              Giảm {originalStudentCount - studentCount} HS ({absentStudents.join(', ') || 'Vắng mặt'}): {studentCount} HS x {formatVND(Number(pricePerStudent) || 0)} = {formatVND(Number(price) || 0)}
             </div>
           )}
         </div>

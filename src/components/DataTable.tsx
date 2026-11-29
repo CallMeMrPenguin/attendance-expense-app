@@ -167,23 +167,23 @@ function DraggableHeader({
     <th
       ref={setNodeRef}
       style={style}
-      className={`select-none relative border-b border-r border-[#212c4b] last:border-r-0 bg-[#111827] ${
-        isPinned ? 'bg-[#111827]' : ''
+      className={`select-none relative border-b border-r border-white/[0.06] last:border-r-0 bg-[#14151a] ${
+        isPinned ? 'bg-[#14151a]' : ''
       }`}
     >
       {/* Draggable Title Area */}
       <div
         {...(enableReorder ? { ...attributes, ...listeners } : {})}
-        className={`flex items-center ${alignClass} gap-1.5 w-full py-3.5 px-3 overflow-hidden text-slate-200 text-xs sm:text-sm font-black uppercase tracking-wider whitespace-nowrap ${
-          enableReorder ? 'cursor-grab active:cursor-grabbing hover:text-white transition-colors' : ''
+        className={`flex items-center ${alignClass} gap-1.5 w-full py-3 px-3 overflow-hidden text-zinc-400 text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap ${
+          enableReorder ? 'cursor-grab active:cursor-grabbing hover:text-zinc-200 transition-colors' : ''
         }`}
         title={enableReorder ? 'Giữ chuột và kéo để thay đổi thứ tự cột' : undefined}
       >
-        {enableReorder && <GripVertical size={12} className="text-slate-500 hover:text-indigo-400 shrink-0" />}
+        {enableReorder && <GripVertical size={12} className="text-zinc-600 hover:text-zinc-400 shrink-0" />}
         {children}
       </div>
 
-      {/* Resize handle with visible vertical border line */}
+      {/* Resize handle with subtle hairline */}
       {enableColumnResizing && header.column.getCanResize() && (
         <div
           onMouseDown={header.getResizeHandler()}
@@ -191,10 +191,10 @@ function DraggableHeader({
           title="Kéo để thay đổi độ rộng cột"
           className="absolute -right-1 top-0 h-full w-2.5 flex items-center justify-center cursor-col-resize select-none touch-none transition-colors z-30 group/resize"
         >
-          <div className={`h-full w-[2px] transition-colors ${
+          <div className={`h-full w-px transition-colors ${
             header.column.getIsResizing() 
-              ? 'bg-indigo-400 shadow-[0_0_8px_rgba(99,102,241,0.8)]' 
-              : 'bg-[#2a365c] group-hover/resize:bg-indigo-400'
+              ? 'bg-indigo-400' 
+              : 'bg-transparent group-hover/resize:bg-indigo-400/70'
           }`} />
         </div>
       )}
@@ -235,53 +235,53 @@ function ColumnVisibilityDropdown<TData>({
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1c243c] hover:bg-[#253050] text-slate-300 hover:text-white border border-[#303d62] text-xs font-bold transition cursor-pointer"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white border border-white/[0.08] text-xs font-medium transition cursor-pointer"
         title="Hiển thị & Căn chỉnh cột"
       >
-        <SlidersHorizontal size={13} className="text-indigo-400" />
+        <SlidersHorizontal size={13} className="text-zinc-400" />
         <span className="hidden sm:inline">Cột</span>
         {open ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 z-[9999] w-80 max-h-[85vh] overflow-y-auto bg-[#131929] border border-[#28334e] rounded-2xl shadow-2xl p-3.5 space-y-2.5 animate-mac-dropdown scrollbar-thin">
+        <div className="absolute right-0 top-full mt-2 z-[9999] w-80 max-h-[85vh] overflow-y-auto bg-[#111216] border border-white/10 rounded-xl shadow-2xl p-3 space-y-2.5 animate-mac-dropdown scrollbar-thin">
           {/* TAB SWITCHER */}
-          <div className="flex bg-[#0b0e19] p-1 rounded-xl border border-white/5 text-xs font-bold">
+          <div className="flex bg-[#09090b] p-1 rounded-lg border border-white/[0.06] text-xs font-medium">
             <button
               type="button"
               onClick={() => setActiveTab('visibility')}
-              className={`flex-1 py-1.5 text-center rounded-lg transition cursor-pointer ${
-                activeTab === 'visibility' ? 'bg-[#5c36f5] text-white font-extrabold shadow-sm' : 'text-slate-400 hover:text-white'
+              className={`flex-1 py-1 text-center rounded-md transition cursor-pointer ${
+                activeTab === 'visibility' ? 'bg-[#27272a] text-white' : 'text-zinc-400 hover:text-white'
               }`}
             >
-              Hiển Thị & Thứ Tự
+              Hiển thị & Thứ tự
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('align')}
-              className={`flex-1 py-1.5 text-center rounded-lg transition cursor-pointer ${
-                activeTab === 'align' ? 'bg-[#5c36f5] text-white font-extrabold shadow-sm' : 'text-slate-400 hover:text-white'
+              className={`flex-1 py-1 text-center rounded-md transition cursor-pointer ${
+                activeTab === 'align' ? 'bg-[#27272a] text-white' : 'text-zinc-400 hover:text-white'
               }`}
             >
-              Căn Chỉnh
+              Căn chỉnh
             </button>
           </div>
 
           {/* TAB 1: VISIBILITY & REORDER */}
           {activeTab === 'visibility' && (
             <div className="space-y-1">
-              <div className="text-[10px] font-black uppercase text-indigo-400 tracking-wider border-b border-white/10 pb-1.5 mb-1 flex items-center justify-between">
-                <span>Cột & Thứ Tự</span>
+              <div className="text-[11px] font-medium text-zinc-400 pb-1.5 mb-1 flex items-center justify-between">
+                <span>Cột hiển thị</span>
                 <div className="flex gap-1">
                   <button type="button" onClick={() => table.toggleAllColumnsVisible(true)}
-                    className="text-[9px] text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-white/5 hover:bg-white/10 transition cursor-pointer">Tất cả</button>
+                    className="text-[10px] text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-white/[0.05] hover:bg-white/[0.1] transition cursor-pointer">Tất cả</button>
                   <button type="button" onClick={() => table.toggleAllColumnsVisible(false)}
-                    className="text-[9px] text-slate-400 hover:text-white px-1.5 py-0.5 rounded bg-white/5 hover:bg-white/10 transition cursor-pointer">Ẩn hết</button>
+                    className="text-[10px] text-zinc-400 hover:text-white px-1.5 py-0.5 rounded bg-white/[0.05] hover:bg-white/[0.1] transition cursor-pointer">Ẩn hết</button>
                 </div>
               </div>
               <div className="max-h-[380px] overflow-y-auto space-y-1 scrollbar-thin pr-1">
                 {allCols.map((col, idx) => (
-                  <div key={col.id} className="flex items-center justify-between gap-1 text-xs text-slate-200 px-1.5 py-1 rounded-lg hover:bg-[#1e2740] transition group">
+                  <div key={col.id} className="flex items-center justify-between gap-1 text-xs text-zinc-200 px-1.5 py-1 rounded-lg hover:bg-white/[0.06] transition group">
                     <label className="flex items-center gap-2 min-w-0 flex-1 cursor-pointer hover:text-white">
                       <input type="checkbox" checked={col.getIsVisible()} onChange={col.getToggleVisibilityHandler()}
                         className="accent-indigo-500 rounded cursor-pointer w-3.5 h-3.5 shrink-0" />
@@ -293,8 +293,8 @@ function ColumnVisibilityDropdown<TData>({
                           type="button"
                           disabled={idx === 0}
                           onClick={() => onMoveColumn(col.id, 'up')}
-                          className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer"
-                          title="Chuyển sang trái (Lên)"
+                          className="p-1 rounded hover:bg-white/10 text-zinc-400 hover:text-white disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer"
+                          title="Chuyển lên"
                         >
                           <ChevronUp size={12} />
                         </button>
@@ -302,8 +302,8 @@ function ColumnVisibilityDropdown<TData>({
                           type="button"
                           disabled={idx === allCols.length - 1}
                           onClick={() => onMoveColumn(col.id, 'down')}
-                          className="p-1 rounded hover:bg-white/10 text-slate-400 hover:text-white disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer"
-                          title="Chuyển sang phải (Xuống)"
+                          className="p-1 rounded hover:bg-white/10 text-zinc-400 hover:text-white disabled:opacity-20 disabled:hover:bg-transparent cursor-pointer"
+                          title="Chuyển xuống"
                         >
                           <ChevronDown size={12} />
                         </button>
@@ -318,15 +318,15 @@ function ColumnVisibilityDropdown<TData>({
           {/* TAB 2: ALIGNMENT */}
           {activeTab === 'align' && (
             <div className="space-y-1">
-              <div className="text-[10px] font-black uppercase text-indigo-400 tracking-wider border-b border-white/10 pb-1.5 mb-1">
-                <span>Tích = Căn Giữa | Bỏ tích = Trái</span>
+              <div className="text-[11px] font-medium text-zinc-400 pb-1.5 mb-1">
+                <span>Tích để căn giữa</span>
               </div>
               <div className="max-h-[380px] overflow-y-auto space-y-0.5 scrollbar-thin pr-1">
                 {allCols.map(col => {
                   const isCentered = columnAlignments[col.id] === 'center';
                   const colName = typeof col.columnDef.header === 'string' ? col.columnDef.header : col.id;
                   return (
-                    <label key={col.id} className="flex items-center justify-between gap-2 text-xs text-slate-200 cursor-pointer hover:text-white px-1.5 py-1 rounded-lg hover:bg-[#1e2740] transition">
+                    <label key={col.id} className="flex items-center justify-between gap-2 text-xs text-zinc-200 cursor-pointer hover:text-white px-1.5 py-1 rounded-lg hover:bg-white/[0.06] transition">
                       <div className="flex items-center gap-2 min-w-0">
                         <input
                           type="checkbox"
@@ -336,8 +336,8 @@ function ColumnVisibilityDropdown<TData>({
                         />
                         <span className="truncate">{colName}</span>
                       </div>
-                      <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded shrink-0 ${
-                        isCentered ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'
+                      <span className={`text-[10px] font-medium px-2 py-0.5 rounded shrink-0 ${
+                        isCentered ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/[0.05] text-zinc-400'
                       }`}>
                         {isCentered ? 'Giữa' : 'Trái'}
                       </span>
@@ -485,7 +485,7 @@ function ExportDropdown<TData>({
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1c243c] hover:bg-[#253050] text-slate-300 hover:text-white border border-[#303d62] text-xs font-bold transition cursor-pointer"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white border border-white/[0.08] text-xs font-medium transition cursor-pointer"
         title="Xuất dữ liệu"
       >
         <Download size={13} className="text-emerald-400" />
@@ -494,11 +494,11 @@ function ExportDropdown<TData>({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 z-[60] w-44 bg-[#131929] border border-[#28334e] rounded-2xl shadow-2xl p-2 space-y-1 animate-mac-dropdown">
+        <div className="absolute right-0 top-full mt-2 z-[60] w-44 bg-[#111216] border border-white/10 rounded-xl shadow-2xl p-1.5 space-y-1 animate-mac-dropdown">
           <button
             type="button"
             onClick={exportExcel}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white hover:bg-emerald-500/10 hover:border hover:border-emerald-500/20 transition cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-200 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
           >
             <FileSpreadsheet size={13} className="text-emerald-400" />
             Excel (.xlsx)
@@ -506,7 +506,7 @@ function ExportDropdown<TData>({
           <button
             type="button"
             onClick={exportPDF}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white hover:bg-rose-500/10 hover:border hover:border-rose-500/20 transition cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-200 hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
           >
             <FileText size={13} className="text-rose-400" />
             PDF (.pdf)
@@ -891,25 +891,25 @@ export function DataTable<TData>({
   const orderedHeaderIds = table.getHeaderGroups()[0]?.headers.map(h => h.id) ?? [];
 
   return (
-    <div className="flex flex-col min-h-0 w-full font-sans border border-[#1e2740] rounded-2xl overflow-hidden bg-[#0d1018]">
+    <div className="flex flex-col min-h-0 w-full font-sans border border-white/[0.08] rounded-2xl overflow-hidden bg-[#111216]">
       {/* ── TOOLBAR ─────────────────────────────────────────────────────────── */}
       {(enableGlobalSearch || enableColumnVisibility || enableExport || toolbarLeft || toolbarRight) && (
-        <div className="flex flex-wrap items-center gap-2 px-3 py-2.5 border-b border-[#1e2740] bg-[#0b0e1a] shrink-0">
+        <div className="flex flex-wrap items-center gap-2 px-3 py-2.5 border-b border-white/[0.06] bg-[#111216] shrink-0">
           {/* Left */}
           <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
             {enableGlobalSearch && (
               <div className="relative flex-1 min-w-[160px] max-w-sm">
-                <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
                 <input
                   type="text"
                   value={globalFilter}
                   onChange={e => setGlobalFilter(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="w-full bg-[#13192c] border border-[#253050] text-white text-xs rounded-xl pl-8 pr-8 py-1.5 focus:outline-none focus:border-indigo-500/60 placeholder:text-slate-600 font-medium transition"
+                  className="w-full bg-[#09090b] border border-white/[0.08] text-white text-xs rounded-lg pl-8 pr-8 py-1.5 focus:outline-none focus:border-indigo-500/50 placeholder:text-zinc-500 font-medium transition"
                 />
                 {globalFilter && (
                   <button type="button" onClick={() => setGlobalFilter('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition cursor-pointer">
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white transition cursor-pointer">
                     <X size={11} />
                   </button>
                 )}
@@ -921,7 +921,7 @@ export function DataTable<TData>({
           {/* Right */}
           <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
             {hasActiveFilter && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-[10px] font-bold">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 text-[11px] font-medium">
                 <span>{totalFiltered.toLocaleString()} kết quả</span>
                 <button type="button" onClick={() => { setGlobalFilter(''); setColumnFilters([]); }}
                   className="text-indigo-400 hover:text-white cursor-pointer"><X size={10} /></button>
@@ -929,14 +929,14 @@ export function DataTable<TData>({
             )}
 
             {useVirt && !loading && (
-              <div className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[10px] font-bold">
+              <div className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/10 text-amber-300 text-[11px] font-medium">
                 <Zap size={10} />
                 <span>Virtual</span>
               </div>
             )}
 
             {enableRowSelection && selectedCount > 0 && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 text-[11px] font-medium">
                 <CheckSquare size={10} />
                 <span>{selectedCount} đã chọn</span>
                 <button type="button" onClick={() => setRowSelection({})}
@@ -998,7 +998,7 @@ export function DataTable<TData>({
                     minWidth: '100%',
                   }}
                 >
-                  <thead className={`bg-[#111827] ${stickyHeader ? 'sticky top-0 z-20' : ''}`}>
+                  <thead className={`bg-[#14151a] ${stickyHeader ? 'sticky top-0 z-20' : ''}`}>
                     {table.getHeaderGroups().map(headerGroup => (
                       <tr key={headerGroup.id}>
                         {headerGroup.headers.map(header => {
@@ -1047,7 +1047,7 @@ export function DataTable<TData>({
                     ))}
                   </thead>
 
-                  <tbody className="bg-[#0d1018]">
+                  <tbody className="bg-[#111216]">
                     {useVirt && paddingTop > 0 && (
                       <tr><td style={{ height: paddingTop }} colSpan={allColumns.length} /></tr>
                     )}
@@ -1086,8 +1086,8 @@ export function DataTable<TData>({
                             ${row.getIsSelected()
                               ? 'bg-indigo-500/10 hover:bg-indigo-500/15'
                               : rowIdx % 2 === 0
-                              ? 'bg-[#0d1018] hover:bg-[#131928]'
-                              : 'bg-[#0b0f1c] hover:bg-[#131928]'}
+                              ? 'bg-[#111216] hover:bg-white/[0.03]'
+                              : 'bg-[#0e0f13] hover:bg-white/[0.03]'}
                           `}
                           onClick={() => onRowClick?.(row.original)}
                           onDoubleClick={() => onRowDoubleClick?.(row.original)}
@@ -1107,8 +1107,8 @@ export function DataTable<TData>({
                               <td
                                 key={cell.id}
                                 className={`
-                                  py-3 ${isSelectCol ? 'px-1' : 'px-3.5'} font-semibold text-slate-200 text-xs sm:text-sm
-                                  border-b border-[#161e30]
+                                  py-3 ${isSelectCol ? 'px-1' : 'px-3.5'} font-medium text-zinc-200 text-xs sm:text-sm
+                                  border-b border-white/[0.05]
                                   ${isCentered ? 'text-center' : 'text-left'}
                                   ${isPinned ? 'bg-inherit' : ''}
                                   ${isLastRow && isFirstCell ? 'rounded-bl-xl' : ''}
@@ -1122,7 +1122,7 @@ export function DataTable<TData>({
                                   ...(isPinned === 'left' ? { position: 'sticky', left: cell.column.getStart('left'), zIndex: 3, boxShadow: '2px 0 6px rgba(0,0,0,0.4)' } : {}),
                                   ...(isPinned === 'right' ? { position: 'sticky', right: cell.column.getAfter('right'), zIndex: 3, boxShadow: '-2px 0 6px rgba(0,0,0,0.4)' } : {}),
                                   backgroundColor: isPinned
-                                    ? (row.getIsSelected() ? 'rgba(99,102,241,0.1)' : rowIdx % 2 === 0 ? '#0d1018' : '#0b0f1c')
+                                    ? (row.getIsSelected() ? 'rgba(99,102,241,0.1)' : rowIdx % 2 === 0 ? '#111216' : '#0e0f13')
                                     : undefined,
                                 }}
                               >
@@ -1135,7 +1135,7 @@ export function DataTable<TData>({
                         </tr>
 
                         {row.getIsExpanded() && renderSubComponent && (
-                          <tr className="bg-[#090c16] border-b border-[#1a2236]">
+                          <tr className="bg-[#0c0d10] border-b border-white/[0.05]">
                             <td colSpan={row.getVisibleCells().length} className="px-5 py-4">
                               {renderSubComponent({ row })}
                             </td>
@@ -1155,21 +1155,21 @@ export function DataTable<TData>({
 
           {/* ── PAGINATION ──────────────────────────────────────────────────── */}
           {showPagination && pageCount > 0 && !useVirt && (
-            <div className="shrink-0 px-4 py-2.5 bg-[#090c16] border-t border-[#1a2236] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 font-bold">
+            <div className="shrink-0 px-4 py-2.5 bg-[#0e0f13] border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400 font-medium">
               <div className="flex items-center gap-3 flex-wrap">
                 <span>
                   Trang <span className="text-white">{pageIndex + 1}</span> / {pageCount}
-                  <span className="text-slate-600 ml-2">({totalFiltered.toLocaleString()} bản ghi)</span>
+                  <span className="text-zinc-500 ml-2">({totalFiltered.toLocaleString()} bản ghi)</span>
                 </span>
               </div>
 
               <div className="flex items-center gap-1">
                 <button type="button" onClick={() => table.setPageIndex(0)} disabled={!table.getCanPreviousPage()}
-                  className="p-1.5 rounded-lg bg-[#141c2e] hover:bg-[#1e2a42] text-slate-300 disabled:opacity-30 border border-white/10 transition cursor-pointer disabled:cursor-not-allowed" title="Trang đầu">
+                  className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 disabled:opacity-30 border border-white/[0.08] transition cursor-pointer disabled:cursor-not-allowed" title="Trang đầu">
                   <ChevronsLeft size={13} />
                 </button>
                 <button type="button" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#141c2e] hover:bg-[#1e2a42] text-slate-300 disabled:opacity-30 border border-white/10 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed">
+                  className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 disabled:opacity-30 border border-white/[0.08] transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed">
                   <ChevronLeft size={13} /><span>Trước</span>
                 </button>
 
@@ -1185,10 +1185,10 @@ export function DataTable<TData>({
                         key={pageNum}
                         type="button"
                         onClick={() => table.setPageIndex(pageNum)}
-                        className={`w-7 h-7 rounded-lg text-[11px] font-extrabold border transition cursor-pointer ${
+                        className={`w-7 h-7 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
                           pageNum === pageIndex
-                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-[0_0_8px_rgba(99,102,241,0.4)]'
-                            : 'bg-[#141c2e] border-white/10 text-slate-400 hover:bg-[#1e2a42] hover:text-white'
+                            ? 'bg-indigo-600 border-indigo-500 text-white'
+                            : 'bg-white/[0.04] border-white/[0.08] text-zinc-400 hover:bg-white/[0.08] hover:text-white'
                         }`}
                       >
                         {pageNum + 1}
@@ -1198,11 +1198,11 @@ export function DataTable<TData>({
                 </div>
 
                 <button type="button" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#141c2e] hover:bg-[#1e2a42] text-slate-300 disabled:opacity-30 border border-white/10 transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed">
+                  className="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 disabled:opacity-30 border border-white/[0.08] transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed">
                   <span>Sau</span><ChevronRight size={13} />
                 </button>
                 <button type="button" onClick={() => table.setPageIndex(pageCount - 1)} disabled={!table.getCanNextPage()}
-                  className="p-1.5 rounded-lg bg-[#141c2e] hover:bg-[#1e2a42] text-slate-300 disabled:opacity-30 border border-white/10 transition cursor-pointer disabled:cursor-not-allowed" title="Trang cuối">
+                  className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 disabled:opacity-30 border border-white/[0.08] transition cursor-pointer disabled:cursor-not-allowed" title="Trang cuối">
                   <ChevronsRight size={13} />
                 </button>
               </div>
@@ -1210,14 +1210,14 @@ export function DataTable<TData>({
           )}
 
           {useVirt && (
-            <div className="shrink-0 px-4 py-2 bg-[#090c16] border-t border-[#1a2236] flex items-center justify-between text-[10px] text-slate-500 font-bold">
+            <div className="shrink-0 px-4 py-2 bg-[#0e0f13] border-t border-white/[0.06] flex items-center justify-between text-[11px] text-zinc-500 font-medium">
               <div className="flex items-center gap-2">
                 <Zap size={10} className="text-amber-400" />
                 <span>Virtual scroll — {allRows.length.toLocaleString()} hàng</span>
                 {hasActiveFilter && <span className="text-indigo-400">({totalFiltered.toLocaleString()} kết quả)</span>}
               </div>
               {enableExport && (
-                <span className="text-slate-600">Xuất để lưu toàn bộ dữ liệu</span>
+                <span className="text-zinc-500">Xuất để lưu toàn bộ dữ liệu</span>
               )}
             </div>
           )}

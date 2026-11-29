@@ -476,12 +476,12 @@ export const FlowTab: React.FC<FlowTabProps> = ({
   return (
     <div className="space-y-6 animate-mac-dropdown">
       {/* Header bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/5 pb-4 select-none">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-1 select-none">
         <div className="flex flex-col text-left">
-          <h2 className="text-2xl font-black text-white text-glow-white tracking-tight">Sổ Nhật Ký Dòng Tiền</h2>
+          <h2 className="text-xl font-bold text-zinc-100 tracking-tight">Dòng tiền</h2>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <MonthPickerDropdown
             chartSelectedMonths={chartSelectedMonths}
             toggleChartMonth={toggleChartMonth}
@@ -490,10 +490,10 @@ export const FlowTab: React.FC<FlowTabProps> = ({
           <button
             type="button"
             onClick={() => handleOpenTxModal('expense')}
-            className="flex items-center gap-2 px-4 py-2 bg-[#5c36f5] hover:bg-[#7351f7] text-white font-extrabold text-xs rounded-xl cursor-pointer transition-all hover:scale-[1.02] shadow-[0_0_12px_rgba(92,54,245,0.45)] hover:shadow-[0_0_18px_rgba(92,54,245,0.65)]"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl cursor-pointer transition-colors"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>Thêm Giao Dịch</span>
+            <span>Thêm giao dịch</span>
           </button>
         </div>
       </div>

@@ -84,13 +84,13 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
         className="fixed inset-0 bg-black/85 transition-opacity cursor-pointer"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-2xl bg-[#0d1018] border border-white/10 rounded-2xl p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col text-left animate-mac-dropdown">
+      <div className="relative w-full max-w-2xl bg-[#111216] border border-white/10 rounded-2xl p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col text-left animate-mac-dropdown">
         {/* Modal Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-white/10 shrink-0 gap-3">
+        <div className="flex items-start justify-between pb-4 shrink-0 gap-3">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <span
-              className="h-4 w-4 rounded-full shrink-0 shadow-[0_0_10px_currentColor]"
-              style={{ backgroundColor: schedule.color, color: schedule.color }}
+              className="h-3 w-3 rounded-full shrink-0"
+              style={{ backgroundColor: schedule.color }}
             />
             <div className="min-w-0 flex-1">
               {isEditingName ? (
@@ -107,14 +107,14 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
                       }
                     }}
                     placeholder="Nhập tên lịch mới..."
-                    className="px-3 py-1 bg-[#141824] border border-indigo-500 rounded-xl text-sm font-black text-white focus:outline-none min-w-[180px]"
+                    className="px-3 py-1 bg-[#09090b] border border-indigo-500 rounded-lg text-sm font-semibold text-white focus:outline-none min-w-[180px]"
                   />
                   <button
                     type="submit"
                     disabled={isSavingName || !draftName.trim()}
-                    className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-black rounded-xl cursor-pointer transition-colors"
+                    className="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold rounded-lg cursor-pointer transition-colors"
                   >
-                    {isSavingName ? 'Đang lưu...' : 'Lưu Tên'}
+                    {isSavingName ? 'Đang lưu...' : 'Lưu'}
                   </button>
                   <button
                     type="button"
@@ -122,14 +122,14 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
                       setIsEditingName(false);
                       setDraftName(schedule.name);
                     }}
-                    className="px-2.5 py-1 bg-white/10 hover:bg-white/15 text-slate-300 text-xs font-bold rounded-xl cursor-pointer transition-colors"
+                    className="px-2.5 py-1 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 text-xs font-medium rounded-lg cursor-pointer transition-colors"
                   >
                     Hủy
                   </button>
                 </form>
               ) : (
                 <div className="flex items-center gap-2 min-w-0">
-                  <h3 className="text-base sm:text-lg font-black text-white truncate">
+                  <h3 className="text-base sm:text-lg font-bold text-zinc-100 truncate">
                     {schedule.name}
                   </h3>
                   {onRenameSchedule && (
@@ -139,7 +139,7 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
                         setDraftName(schedule.name);
                         setIsEditingName(true);
                       }}
-                      className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/5 hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-500/40 text-slate-300 hover:text-indigo-300 text-[10px] font-bold transition-all cursor-pointer shrink-0"
+                      className="flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-white/[0.08] text-zinc-400 hover:text-zinc-100 text-[11px] font-medium transition-colors cursor-pointer shrink-0"
                       title="Đổi tên lịch trình"
                     >
                       <Edit3 className="h-3 w-3" />
@@ -148,35 +148,28 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
                   )}
                 </div>
               )}
-              <div className="flex items-center gap-2 mt-1">
-                <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded border ${
-                  schedule.loai_hinh === 'tam_thoi'
-                    ? 'bg-amber-500/10 text-amber-300 border-amber-500/20'
-                    : 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
-                }`}>
+              <div className="flex items-center gap-3 mt-1 text-xs text-zinc-400">
+                <span className={schedule.loai_hinh === 'tam_thoi' ? 'text-amber-400 font-medium' : 'text-indigo-400 font-medium'}>
                   {schedule.loai_hinh === 'tam_thoi' ? 'Tạm thời' : 'Cố định'}
                 </span>
-                <span className="text-xs font-bold text-slate-400">
-                  | {schedule.income_category}
-                </span>
-                <span className="text-xs font-black text-slate-300">
-                  | {formatVND(schedule.price)} / ca
+                <span>{schedule.income_category}</span>
+                <span className="text-zinc-200 font-semibold tabular-nums">
+                  {formatVND(schedule.price)}/ca
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             {schedule.sessions.length > 0 && (
               <button
                 type="button"
                 onClick={handleOpenPrimaryScheduleEditor}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 hover:text-white text-xs font-black rounded-xl cursor-pointer transition-all active:scale-95 border border-indigo-500/40 select-none"
-                title="Chỉnh sửa lịch định kỳ, giờ học, học phí hoặc đổi lịch từ tuần sau / tháng sau"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-200 text-xs font-medium rounded-xl cursor-pointer transition-colors select-none"
               >
                 <Edit3 className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Sửa Lịch Định Kỳ</span>
-                <span className="sm:hidden">Sửa Lịch</span>
+                <span className="hidden sm:inline">Sửa lịch định kỳ</span>
+                <span className="sm:hidden">Sửa</span>
               </button>
             )}
             {onAddTemporarySession && (
@@ -186,40 +179,39 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
                   onClose();
                   onAddTemporarySession(schedule);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-[#5c36f5] hover:bg-[#7351f7] text-white text-xs font-black rounded-xl shadow-[0_0_14px_rgba(92,54,245,0.4)] cursor-pointer transition-all active:scale-95 border border-white/20 select-none"
-                title="Thêm nhanh 1 buổi tạm thời / học bù cho lịch này"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl cursor-pointer transition-colors select-none"
               >
-                <Plus className="h-3.5 w-3.5 text-white font-black" />
-                <span className="hidden sm:inline">Thêm Buổi Tạm Thời</span>
-                <span className="sm:hidden">+ Buổi Bù</span>
+                <Plus className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Thêm buổi bù</span>
+                <span className="sm:hidden">Buổi bù</span>
               </button>
             )}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0"
+              className="p-1.5 rounded-lg hover:bg-white/10 text-zinc-400 hover:text-white transition-colors cursor-pointer shrink-0"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4.5 w-4.5" />
             </button>
           </div>
         </div>
 
-        {/* Quick Metrics Bar inside Modal */}
-        <div className="grid grid-cols-4 gap-2.5 my-4 shrink-0 select-none">
-          <div className="p-3 rounded-xl bg-[#141824] border border-white/5 text-center">
-            <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider block">Tổng số ca</span>
-            <span className="text-base font-black text-white mt-0.5 block">{schedule.totalShifts} ca</span>
+        {/* Unified 4-metric strip instead of 4 nested bordered boxes */}
+        <div className="grid grid-cols-4 divide-x divide-white/[0.06] bg-[#0d0e12] border border-white/[0.06] rounded-xl my-3 shrink-0 select-none text-center">
+          <div className="py-2.5 px-2">
+            <span className="text-[11px] font-medium text-zinc-500 block">Tổng số ca</span>
+            <span className="text-sm font-bold text-zinc-100 mt-0.5 block tabular-nums">{schedule.totalShifts}</span>
           </div>
-          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center">
-            <span className="text-[9px] font-black text-emerald-400 uppercase tracking-wider block">Đã làm</span>
-            <span className="text-base font-black text-emerald-300 mt-0.5 block">{schedule.completedShifts} ca</span>
+          <div className="py-2.5 px-2">
+            <span className="text-[11px] font-medium text-zinc-500 block">Đã làm</span>
+            <span className="text-sm font-bold text-emerald-400 mt-0.5 block tabular-nums">{schedule.completedShifts}</span>
           </div>
-          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-center">
-            <span className="text-[9px] font-black text-amber-400 uppercase tracking-wider block">Chưa làm</span>
-            <span className="text-base font-black text-amber-300 mt-0.5 block">{schedule.pendingShifts} ca</span>
+          <div className="py-2.5 px-2">
+            <span className="text-[11px] font-medium text-zinc-500 block">Chưa làm</span>
+            <span className="text-sm font-bold text-amber-400 mt-0.5 block tabular-nums">{schedule.pendingShifts}</span>
           </div>
-          <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-center">
-            <span className="text-[9px] font-black text-cyan-400 uppercase tracking-wider block">Thực nhận</span>
-            <span className="text-xs font-black text-cyan-300 mt-1 block">{formatVND(schedule.earnedIncome)}</span>
+          <div className="py-2.5 px-2">
+            <span className="text-[11px] font-medium text-zinc-500 block">Thực nhận</span>
+            <span className="text-xs sm:text-sm font-bold text-zinc-100 mt-0.5 block tabular-nums truncate">{formatVND(schedule.earnedIncome)}</span>
           </div>
         </div>
 
@@ -336,11 +328,7 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
         )}
 
         {/* Sessions List */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar space-y-2 pr-1 my-2">
-          <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider block mb-2">
-            Danh sách chi tiết các buổi ({schedule.sessions.length} ca trong tháng {selectedMonth}):
-          </span>
-
+        <div className="flex-1 overflow-y-auto custom-scrollbar divide-y divide-white/[0.06] pr-1 my-2">
           {schedule.sessions.map((s, idx) => {
             const isDone = s.status === 'Đã làm' || s.status === 'Đã dạy';
             const isCancel = s.status === 'Hủy';
@@ -351,56 +339,45 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
                   onSelectSession(s);
                   onOpenEditModal();
                 }}
-                className={`p-3 rounded-xl bg-[#141824] hover:bg-[#1a2032] border border-white/5 hover:border-indigo-500/40 transition-all cursor-pointer flex items-center justify-between gap-3 shadow-sm group ${
-                  isDone ? 'bg-[#111524] border-white/10' : ''
-                }`}
+                className="py-2.5 px-2 hover:bg-white/[0.04] rounded-lg transition-colors cursor-pointer flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="text-xs font-black text-slate-500 w-5 text-center">
-                    #{idx + 1}
+                  <span className="text-xs font-medium text-zinc-500 w-5 text-center tabular-nums">
+                    {idx + 1}
                   </span>
                   <div className="min-w-0">
-                    <span className={`text-xs font-extrabold block group-hover:text-indigo-300 transition-colors ${isDone ? 'text-slate-200' : 'text-white'}`}>
+                    <span className={`text-xs font-semibold block group-hover:text-indigo-300 transition-colors ${isDone ? 'text-zinc-300' : 'text-zinc-100'}`}>
                       {formatDateVN(s.date)}
                     </span>
-                    <div className="flex items-center gap-2 mt-0.5 text-[10px] text-slate-400 font-bold flex-wrap">
-                      <span>{formatCleanTimeString(s.time)} - {getEndTime(formatCleanTimeString(s.time), s.duration)} ({s.duration}h)</span>
-                      <span>|</span>
-                      <span className={`font-black ${isDone ? 'text-slate-300' : 'text-white'}`}>{formatVND(s.price)}</span>
+                    <div className="flex items-center gap-3 mt-0.5 text-[11px] text-zinc-400 flex-wrap">
+                      <span className="tabular-nums">{formatCleanTimeString(s.time)} - {getEndTime(formatCleanTimeString(s.time), s.duration)} ({s.duration}h)</span>
+                      <span className="font-semibold text-zinc-200 tabular-nums">{formatVND(s.price)}</span>
                       {((s.student_count ?? 1) > 1 || (s.original_student_count ?? 1) > 1) && (
-                        <>
-                          <span>|</span>
-                          <span className={(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? 'text-amber-300 font-black bg-amber-500/15 px-1.5 py-0.5 rounded border border-amber-500/30' : isDone ? 'text-slate-300 font-extrabold' : 'text-indigo-300 font-extrabold'}>
-                            {s.student_count}{(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? `/${s.original_student_count}` : ''} HS ({formatVND(s.price_per_student || 0)}/HS)
-                            {s.absent_students && s.absent_students.length > 0 && ` - Vắng: ${s.absent_students.join(', ')}`}
-                          </span>
-                        </>
+                        <span className={(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? 'text-amber-400 font-medium' : 'text-zinc-400 font-medium'}>
+                          {s.student_count}{(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? `/${s.original_student_count}` : ''} HS
+                          {s.absent_students && s.absent_students.length > 0 && ` (vắng ${s.absent_students.join(', ')})`}
+                        </span>
                       )}
                       {(s.loai_hinh === 'tam_thoi' || s.loai_hinh_lich === 'tam_thoi') && (
-                        <>
-                          <span>|</span>
-                          <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded border bg-amber-500/15 text-amber-300 border-amber-500/30">
-                            Tạm thời
-                          </span>
-                        </>
+                        <span className="text-[10px] font-medium text-amber-400">
+                          Tạm thời
+                        </span>
                       )}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className={`text-[10px] font-black px-2.5 py-1 rounded-lg border ${
+                  <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${
                     isDone
-                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25'
+                      ? 'bg-emerald-500/15 text-emerald-400'
                       : isCancel
-                      ? 'bg-slate-500/20 text-slate-400 border border-slate-500/30 line-through'
-                      : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                      ? 'bg-white/[0.06] text-zinc-500 line-through'
+                      : 'bg-amber-500/15 text-amber-400'
                   }`}>
                     {s.status}
                   </span>
-                  <div className="p-1 rounded-lg text-slate-500 group-hover:text-white transition-colors">
-                    <Edit3 className="h-3.5 w-3.5" />
-                  </div>
+                  <Edit3 className="h-3.5 w-3.5 text-zinc-500 group-hover:text-zinc-200 transition-colors" />
                 </div>
               </div>
             );
@@ -408,45 +385,24 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="pt-4 border-t border-white/10 flex flex-wrap justify-between items-center gap-3 shrink-0">
-          <div className="flex items-center gap-2">
-            {onOpenDeleteScheduleModal && (
-              <button
-                type="button"
-                onClick={onOpenDeleteScheduleModal}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 hover:text-white font-black text-xs transition-all cursor-pointer shadow-sm active:scale-95 shrink-0"
-                title="Xóa lịch trình này"
-              >
-                <Trash2 className="h-4 w-4" />
-                <span>Xóa Lịch Trình Này</span>
-              </button>
-            )}
-            {onAddTemporarySession && (
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onAddTemporarySession(schedule);
-                }}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 hover:text-white font-black text-xs transition-all cursor-pointer shadow-sm active:scale-95 shrink-0"
-              >
-                <Plus className="h-4 w-4 text-white" />
-                <span>+ Thêm Buổi Tạm Thời</span>
-              </button>
-            )}
-          </div>
-
-          <div className="flex items-center gap-3 ml-auto">
-            <span className="hidden sm:inline text-xs font-bold text-slate-400">
-              Nhấp vào từng ca để chỉnh sửa thông tin hoặc trạng thái.
-            </span>
+        <div className="pt-4 border-t border-white/[0.06] flex flex-wrap justify-between items-center gap-3 shrink-0">
+          {onOpenDeleteScheduleModal && (
             <button
-              onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-extrabold text-xs transition-colors cursor-pointer"
+              type="button"
+              onClick={onOpenDeleteScheduleModal}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-rose-500/15 text-rose-400 font-medium text-xs transition-colors cursor-pointer shrink-0"
             >
-              Đóng
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>Xóa lịch trình</span>
             </button>
-          </div>
+          )}
+
+          <button
+            onClick={onClose}
+            className="ml-auto px-4 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] text-zinc-100 font-semibold text-xs transition-colors cursor-pointer"
+          >
+            Đóng
+          </button>
         </div>
       </div>
     </div>

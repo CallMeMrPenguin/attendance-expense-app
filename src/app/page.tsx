@@ -188,15 +188,15 @@ export default function Dashboard() {
   // Loading Screen Guard - only show while auth is actively resolving and currentUser is not yet set
   if (authLoading && !currentUser) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#090b10] gap-4">
-        <div className="h-10 w-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-        <span className="text-slate-400 font-semibold text-sm">Đang tải cấu hình hệ thống...</span>
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#09090b] gap-3">
+        <div className="h-8 w-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        <span className="text-zinc-400 font-medium text-xs">Đang tải...</span>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen transition-colors duration-300 ambient-bg-dark text-slate-100 relative overflow-hidden select-none flex">
+    <div className="min-h-screen transition-colors duration-300 ambient-bg-dark text-zinc-100 relative overflow-hidden select-none flex">
       {/* Desktop Sidebar */}
       <aside 
         onMouseEnter={() => {
@@ -205,7 +205,7 @@ export default function Dashboard() {
         onMouseLeave={() => {
           if (!isSidebarPinned) setSidebarCollapsed(true);
         }}
-        className={`hidden lg:flex flex-col sidebar-glass-glow fixed left-4 top-4 bottom-4 z-50 p-5 rounded-2xl transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'w-[80px]' : 'w-[260px]'}`}
+        className={`hidden lg:flex flex-col sidebar-glass-glow fixed left-3 top-3 bottom-3 z-50 p-4 rounded-2xl transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'w-[74px]' : 'w-[244px]'}`}
       >
         <Sidebar
           activeTab={activeTab}
@@ -222,7 +222,7 @@ export default function Dashboard() {
       </aside>
 
       {/* Main Content Area */}
-      <div className={`flex-1 flex flex-col min-w-0 h-screen overflow-y-auto transition-all duration-300 ${sidebarCollapsed ? 'lg:pl-[112px]' : 'lg:pl-[292px]'}`}>
+      <div className={`flex-1 flex flex-col min-w-0 h-screen overflow-y-auto transition-all duration-300 ${sidebarCollapsed ? 'lg:pl-[98px]' : 'lg:pl-[268px]'}`}>
         
         {/* Floating Mobile Header */}
         <MobileHeader

@@ -16,36 +16,36 @@ export function SyncStatusBadge() {
         return {
           icon: <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />,
           label: 'Đã đồng bộ',
-          pillClass: 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300 hover:bg-emerald-900/40',
-          dotClass: 'bg-emerald-400 shadow-[0_0_8px_#34d399]',
+          pillClass: 'bg-[#15171d] border-white/[0.08] text-zinc-300 hover:bg-[#1c1e26]',
+          dotClass: 'bg-emerald-400',
         };
       case 'syncing':
         return {
           icon: <RefreshCw className="w-3.5 h-3.5 text-indigo-400 animate-spin" />,
           label: 'Đang sync...',
-          pillClass: 'bg-indigo-950/40 border-indigo-500/40 text-indigo-300 hover:bg-indigo-900/40',
-          dotClass: 'bg-indigo-400 animate-pulse shadow-[0_0_8px_#818cf8]',
+          pillClass: 'bg-[#15171d] border-white/[0.08] text-zinc-300 hover:bg-[#1c1e26]',
+          dotClass: 'bg-indigo-400',
         };
       case 'offline':
         return {
           icon: <CloudOff className="w-3.5 h-3.5 text-amber-400" />,
-          label: 'Web sập / Ngoại tuyến',
-          pillClass: 'bg-amber-950/40 border-amber-500/40 text-amber-300 hover:bg-amber-900/40',
-          dotClass: 'bg-amber-400 shadow-[0_0_8px_#fbbf24]',
+          label: 'Ngoại tuyến',
+          pillClass: 'bg-[#15171d] border-amber-500/25 text-amber-300 hover:bg-[#1c1e26]',
+          dotClass: 'bg-amber-400',
         };
       case 'error':
         return {
           icon: <AlertCircle className="w-3.5 h-3.5 text-rose-400" />,
           label: 'Lỗi đồng bộ',
-          pillClass: 'bg-rose-950/40 border-rose-500/40 text-rose-300 hover:bg-rose-900/40',
-          dotClass: 'bg-rose-400 shadow-[0_0_8px_#f43f5e]',
+          pillClass: 'bg-[#15171d] border-rose-500/25 text-rose-300 hover:bg-[#1c1e26]',
+          dotClass: 'bg-rose-400',
         };
       default:
         return {
-          icon: <Cloud className="w-3.5 h-3.5 text-slate-400" />,
+          icon: <Cloud className="w-3.5 h-3.5 text-zinc-400" />,
           label: 'Chờ sync',
-          pillClass: 'bg-slate-900 border-white/10 text-slate-300 hover:bg-slate-800',
-          dotClass: 'bg-slate-400',
+          pillClass: 'bg-[#15171d] border-white/[0.08] text-zinc-400 hover:bg-[#1c1e26]',
+          dotClass: 'bg-zinc-500',
         };
     }
   };
@@ -57,11 +57,11 @@ export function SyncStatusBadge() {
       <div className="flex items-center gap-1.5">
         <button
           onClick={() => setIsModalOpen(true)}
-          title={`Trạng thái đồng bộ: ${message} (Bấm để xem chi tiết hoặc cấu hình)`}
-          className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all duration-200 cursor-pointer ${badge.pillClass}`}
+          title={`Trạng thái đồng bộ: ${message}`}
+          className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${badge.pillClass}`}
         >
-          <span className={`w-2 h-2 rounded-full shrink-0 ${badge.dotClass}`} />
-          <span className="hidden sm:inline font-mono tracking-tight">{badge.label}</span>
+          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${badge.dotClass}`} />
+          <span className="hidden sm:inline">{badge.label}</span>
           {badge.icon}
         </button>
 
@@ -71,8 +71,8 @@ export function SyncStatusBadge() {
             syncNow(false);
           }}
           disabled={status === 'syncing'}
-          title="Bấm để đồng bộ dữ liệu ngay lập tức"
-          className="p-1.5 rounded-xl bg-[#121626] border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 transition-colors disabled:opacity-40"
+          title="Đồng bộ dữ liệu ngay"
+          className="p-1.5 rounded-xl bg-[#15171d] border border-white/[0.08] text-zinc-400 hover:text-white hover:bg-[#1c1e26] transition-colors disabled:opacity-40 cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${status === 'syncing' ? 'animate-spin' : ''}`} />
         </button>

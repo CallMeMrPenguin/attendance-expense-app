@@ -105,15 +105,10 @@ export const SavingTab: React.FC<SavingTabProps> = ({
   return (
     <div className="space-y-6 animate-mac-dropdown text-left select-none">
       {/* Header section */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-4 relative">
-        <div className="flex flex-col space-y-1">
-          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-none">
-            Kế Hoạch Tiết Kiệm
-          </h2>
-          <p className="text-slate-400 text-xs font-semibold pt-0.5">
-            Bảo vệ nguồn tài sản dự trữ và tích lũy thông minh dài hạn.
-          </p>
-        </div>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-1">
+        <h2 className="text-xl font-bold text-zinc-100 tracking-tight leading-none">
+          Tiết kiệm
+        </h2>
       </div>
 
       {/* Top 2 Main Cards - Quỹ Dự Phòng & Quỹ Tích Lũy */}
@@ -129,33 +124,20 @@ export const SavingTab: React.FC<SavingTabProps> = ({
       />
 
       {/* Bottom Split Layout: Left 2/3 (Lịch sử giao dịch) + Right 1/3 (Tổng quan tài sản tiết kiệm) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column (2/3 Width): Lịch sử giao dịch */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
         <SavingsHistorySection
           userId={currentUser.id}
           savingsHistory={savingsHistory}
         />
 
-        {/* Right Column (1/3 Width): Tổng quan tài sản tiết kiệm */}
-        <div className="bg-[#0a0d18] border border-white/10 rounded-3xl p-6 flex flex-col justify-between space-y-5 shadow-xl relative overflow-hidden">
-          <div className="space-y-4">
-            <div>
-              <h3 className="text-xs font-black uppercase tracking-wider text-white">
-                Tổng quan tài sản tiết kiệm
-              </h3>
-            </div>
-
-            <div className="space-y-1">
-              <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">
-                TỔNG SỐ DƯ
-              </span>
-              <p className="text-3xl font-black text-white tracking-tight leading-none">
-                {formatVND(totalSavingsBalance)}
-              </p>
-            </div>
+        <div className="bg-[#111216] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div className="space-y-1">
+            <span className="text-xs font-medium text-zinc-400 block">Tổng số dư tiết kiệm</span>
+            <p className="text-2xl font-bold text-zinc-100 tracking-tight tabular-nums leading-none">
+              {formatVND(totalSavingsBalance)}
+            </p>
           </div>
 
-          {/* Sleek Donut Pie Chart */}
           <SleekDonutChart emergencyAmount={emergencyCurrent} accumulationAmount={accumulationCurrent} />
         </div>
       </div>

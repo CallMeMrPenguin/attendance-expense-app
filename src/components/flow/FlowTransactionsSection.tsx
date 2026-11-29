@@ -96,16 +96,16 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         return (
           <div className="flex items-center gap-1.5 flex-wrap">
             {isClassified ? (
-              <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase border ${badgeStyle}`}>
+              <span className={`px-2 py-0.5 rounded-md text-[11px] font-medium ${badgeStyle}`}>
                 {categoryBadgeText}
               </span>
             ) : isExchange ? (
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-[0_0_8px_rgba(6,182,212,0.2)]">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-500/15 text-sky-400">
                 Trao đổi
               </span>
             ) : (
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                Không xếp loại
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-400">
+                Chưa xếp loại
               </span>
             )}
           </div>
@@ -192,18 +192,18 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const isExchange = t.type === 'exchange';
         const catIcon = isExchange ? 'Coins' : getCategoryIconName(t.category, t.type);
         const badgeColor = isIncome
-          ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 shadow-[0_0_10px_rgba(16,185,129,0.25)]'
+          ? 'bg-emerald-500/10 text-emerald-400'
           : isExchange
-          ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30 shadow-[0_0_10px_rgba(6,182,212,0.25)]'
-          : 'bg-rose-500/10 text-rose-400 border-rose-500/30 shadow-[0_0_10px_rgba(239,68,68,0.25)]';
-        const textColor = isIncome ? 'text-emerald-400' : isExchange ? 'text-cyan-400' : 'text-rose-400';
+          ? 'bg-sky-500/10 text-sky-400'
+          : 'bg-rose-500/10 text-rose-400';
+        const textColor = isIncome ? 'text-emerald-400' : isExchange ? 'text-sky-400' : 'text-rose-400';
 
         return (
           <div className="flex items-center gap-2 shrink-0 justify-center">
-            <span className={`inline-flex p-1.5 rounded-full border shrink-0 ${badgeColor}`}>
+            <span className={`inline-flex p-1.5 rounded-lg shrink-0 ${badgeColor}`}>
               <CategoryIcon iconName={catIcon} className="h-3.5 w-3.5" />
             </span>
-            <span className={`font-black text-xs truncate ${textColor}`}>
+            <span className={`font-semibold text-xs truncate ${textColor}`}>
               {t.category}
             </span>
           </div>
@@ -221,14 +221,14 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const isIncome = t.type === 'income';
         const isExchange = t.type === 'exchange';
         const amountColor = isIncome
-          ? 'text-emerald-400 text-glow-green'
+          ? 'text-emerald-400'
           : isExchange
-          ? 'text-cyan-400 font-black'
-          : 'text-rose-500 text-glow-red';
+          ? 'text-sky-400'
+          : 'text-rose-400';
         const prefix = isIncome ? '+' : isExchange ? '' : '-';
 
         return (
-          <span className={`font-black text-xs sm:text-sm tracking-wide ${amountColor}`}>
+          <span className={`font-semibold text-xs sm:text-sm tabular-nums ${amountColor}`}>
             {prefix}{formatVND(t.amount)}
           </span>
         );
@@ -252,23 +252,13 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
   };
   const activeIdx = tabIndices[filterRecurring] ?? 0;
 
-  const indicatorBg = filterRecurring === 'all'
-    ? 'bg-[#5c36f5] shadow-[0_0_14px_rgba(92,54,245,0.5)]'
-    : filterRecurring === 'co_dinh'
-    ? 'bg-emerald-500 shadow-[0_0_14px_rgba(16,185,129,0.5)]'
-    : filterRecurring === 'tam_thoi'
-    ? 'bg-blue-500 shadow-[0_0_14px_rgba(59,130,246,0.5)]'
-    : filterRecurring === 'trao_doi'
-    ? 'bg-cyan-500 shadow-[0_0_14px_rgba(6,182,212,0.5)]'
-    : filterRecurring === 'khong_xep_loai'
-    ? 'bg-amber-500 shadow-[0_0_14px_rgba(245,158,11,0.5)]'
-    : 'bg-violet-500 shadow-[0_0_14px_rgba(139,92,246,0.5)]';
+  const indicatorBg = 'bg-[#27272a]';
 
   const sectionTitle = filterRecurring === 'bien_lai'
-    ? 'Biên Lai Ngân Hàng'
+    ? 'Biên lai ngân hàng'
     : filterRecurring === 'khong_xep_loai'
-    ? 'Biên Lai Chưa Xếp Loại'
-    : 'Sổ Giao Dịch Chi Tiết';
+    ? 'Biên lai chưa xếp loại'
+    : 'Giao dịch chi tiết';
 
   const gmailSyncButton = (
     <button
@@ -279,74 +269,70 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
           await handleSyncReceipts();
         }
       }}
-      className="px-3 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-black rounded-xl transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+      className="px-3 py-1.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-medium rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
     >
-      <span>{isSyncing ? 'Đang đồng bộ Gmail...' : 'Đồng bộ Gmail'}</span>
+      <span>{isSyncing ? 'Đang đồng bộ...' : 'Đồng bộ Gmail'}</span>
     </button>
   );
 
   return (
-    <div className="calendar-container-depth p-5 bg-[#06080e] rounded-3xl space-y-4 border-2 border-transparent [background:linear-gradient(#06080e,#06080e)_padding-box,linear-gradient(135deg,#3b82f6,#60a5fa,#1d4ed8)_border-box] shadow-[0_0_25px_rgba(59,130,246,0.35)]">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-white/5 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="text-[15px] font-black text-blue-400 text-glow-blue uppercase tracking-wider">
-            {sectionTitle}
-          </span>
-        </div>
+    <div className="space-y-3">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-1">
+        <span className="text-sm font-semibold text-zinc-100">
+          {sectionTitle}
+        </span>
 
-        <div className="flex items-center gap-2 flex-wrap">
-          {/* Segmented Control sliding indicator */}
-          <div className="relative flex bg-[#0d1018] p-1 rounded-xl border border-white/10 text-xs shrink-0 font-bold select-none min-w-[500px]">
-            <div
-              className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${indicatorBg}`}
-              style={{
-                left: activeIdx === 0 ? '4px' : `calc((100% / 6) * ${activeIdx} + 1px)`,
-                width: 'calc((100% / 6) - 2px)',
-              }}
-            />
-            <button
-              type="button"
-              onClick={() => setFilterRecurring('all')}
-              className={`flex-1 relative z-10 py-1 text-center transition-colors cursor-pointer ${filterRecurring === 'all' ? 'text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              Tất cả
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterRecurring('co_dinh')}
-              className={`flex-1 relative z-10 py-1 text-center transition-colors cursor-pointer ${filterRecurring === 'co_dinh' ? 'text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              Cố định
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterRecurring('tam_thoi')}
-              className={`flex-1 relative z-10 py-1 text-center transition-colors cursor-pointer ${filterRecurring === 'tam_thoi' ? 'text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              Tạm thời
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterRecurring('trao_doi')}
-              className={`flex-1 relative z-10 py-1 text-center transition-colors cursor-pointer ${filterRecurring === 'trao_doi' ? 'text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              Trao đổi
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterRecurring('khong_xep_loai')}
-              className={`flex-1 relative z-10 py-1 text-center transition-colors cursor-pointer ${filterRecurring === 'khong_xep_loai' ? 'text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              Không xếp loại
-            </button>
-            <button
-              type="button"
-              onClick={() => setFilterRecurring('bien_lai')}
-              className={`flex-1 relative z-10 py-1 text-center transition-colors cursor-pointer ${filterRecurring === 'bien_lai' ? 'text-white font-black' : 'text-slate-400 hover:text-white'}`}
-            >
-              Biên lai
-            </button>
-          </div>
+        {/* Segmented Control sliding indicator */}
+        <div className="relative flex bg-[#111216] p-1 rounded-xl border border-white/[0.08] text-xs shrink-0 font-medium select-none min-w-[480px] max-w-full overflow-x-auto">
+          <div
+            className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${indicatorBg}`}
+            style={{
+              left: activeIdx === 0 ? '4px' : `calc((100% / 6) * ${activeIdx} + 1px)`,
+              width: 'calc((100% / 6) - 2px)',
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => setFilterRecurring('all')}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'all' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+          >
+            Tất cả
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterRecurring('co_dinh')}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'co_dinh' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+          >
+            Cố định
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterRecurring('tam_thoi')}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'tam_thoi' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+          >
+            Tạm thời
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterRecurring('trao_doi')}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'trao_doi' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+          >
+            Trao đổi
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterRecurring('khong_xep_loai')}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'khong_xep_loai' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+          >
+            Chưa xếp loại
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterRecurring('bien_lai')}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'bien_lai' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+          >
+            Biên lai
+          </button>
         </div>
       </div>
 

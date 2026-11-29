@@ -332,51 +332,51 @@ export default function ManageTeachersModal({
 
   return (
     <div 
-      className="fixed inset-0 bg-[#070911]/90 z-[100] flex items-center justify-center p-4 overflow-hidden pointer-events-auto select-none animate-mac-backdrop"
+      className="fixed inset-0 bg-black/85 z-[100] flex items-center justify-center p-4 overflow-hidden pointer-events-auto select-none animate-mac-backdrop"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Custom Delete Confirmation Modal */}
       {showDeleteConfirmModal && (
-        <div className="fixed inset-0 bg-black/80 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
-          <div className="bg-[#121624] border border-rose-500/40 rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal">
-            <div className="flex items-center gap-2.5 text-rose-400 font-black text-base">
+        <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
+          <div className="bg-[#111216] border border-white/10 rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal">
+            <div className="flex items-center gap-2 text-rose-400 font-semibold text-base">
               <Trash2 className="h-5 w-5 shrink-0" />
-              <span>Xác Nhận Xóa Giáo Viên</span>
+              <span>Xóa giáo viên</span>
             </div>
-            <p className="text-xs text-slate-300 font-medium leading-relaxed bg-slate-900/80 p-3.5 rounded-xl border border-white/5">
-              Xóa giáo viên <strong className="text-white">"{selectedTeacher}"</strong> sẽ xóa toàn bộ lịch dạy và tài khoản đăng nhập của người này vĩnh viễn. Bạn có chắc chắn muốn xóa không?
+            <p className="text-xs text-zinc-300 leading-relaxed">
+              Xóa <strong className="text-white">{selectedTeacher}</strong> sẽ xóa toàn bộ lịch dạy và tài khoản đăng nhập vĩnh viễn.
             </p>
-            <div className="flex justify-end gap-3 pt-1">
+            <div className="flex justify-end gap-2 pt-1">
               <button
                 onClick={() => setShowDeleteConfirmModal(false)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 text-xs font-medium rounded-xl cursor-pointer transition-colors"
               >
-                Hủy Bỏ
+                Hủy
               </button>
               <button
                 onClick={executeDeleteTeacher}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black rounded-xl shadow-[0_0_15px_rgba(244,63,94,0.4)] cursor-pointer"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold rounded-xl cursor-pointer transition-colors"
               >
-                Đồng Ý Xóa
+                Xóa
               </button>
             </div>
           </div>
         </div>
       )}
       <div 
-        className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col max-h-[85vh] pointer-events-auto animate-mac-modal"
+        className="bg-[#111216] text-zinc-100 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden border border-white/10 flex flex-col max-h-[85vh] pointer-events-auto animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-950 shrink-0">
-          <h2 className="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-            <UserCheck className="h-5 w-5 text-indigo-500" />
-            Hồ Sơ Giáo Viên
+        <div className="px-6 py-4 flex justify-between items-center bg-[#111216] shrink-0">
+          <h2 className="text-base font-semibold text-white flex items-center gap-2">
+            <UserCheck className="h-5 w-5 text-indigo-400" />
+            Hồ sơ giáo viên
           </h2>
           <button 
             onClick={onClose}
-            className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+            className="p-1.5 hover:bg-white/[0.06] rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -384,24 +384,24 @@ export default function ManageTeachersModal({
 
         {/* Alerts and errors */}
         {error && (
-          <div className="mx-6 mt-4 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 rounded-xl text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
+          <div className="mx-6 mb-2 p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-400 text-xs flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
         {success && (
-          <div className="mx-6 mt-4 p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 rounded-xl text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+          <div className="mx-6 mb-2 p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-xs font-medium">
             {success}
           </div>
         )}
 
         {/* Modal Main Content Box */}
-        <div className="flex-grow overflow-y-auto flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-slate-800">
+        <div className="flex-grow overflow-y-auto flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-white/[0.06]">
           
           {/* Left Column: Teachers List */}
-          <div className="w-full md:w-1/3 p-4 flex flex-col gap-3 min-h-[220px] md:min-h-0 bg-slate-50/50 dark:bg-slate-950/20 shrink-0">
+          <div className="w-full md:w-1/3 p-4 flex flex-col gap-3 min-h-[220px] md:min-h-0 bg-[#0d0e12] shrink-0">
             <div className="flex justify-between items-center select-none shrink-0">
-              <span className="text-[10px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-medium text-zinc-400">
                 Danh sách ({teachers.length})
               </span>
               <button
@@ -410,10 +410,10 @@ export default function ManageTeachersModal({
                   setError('');
                   setSuccess('');
                 }}
-                className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[10px] rounded-lg shadow-sm transition-all flex items-center gap-0.5 cursor-pointer uppercase tracking-wider"
+                className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs rounded-lg transition-colors flex items-center gap-1 cursor-pointer"
               >
-                <Plus className="h-3 w-3" />
-                Tạo Mới
+                <Plus className="h-3.5 w-3.5" />
+                Tạo mới
               </button>
             </div>
 
@@ -426,19 +426,19 @@ export default function ManageTeachersModal({
                     key={name}
                     type="button"
                     onClick={() => handleSelectTeacher(name)}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-lg border text-xs font-bold transition-all flex items-center justify-between cursor-pointer ${
+                    className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
                       isActive
-                        ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
-                        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-white/[0.03] text-zinc-300 hover:bg-white/[0.06] hover:text-white'
                     }`}
                   >
-                    <span>{name}</span>
-                    <span className={`text-[8px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded ${
+                    <span className="truncate">{name}</span>
+                    <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded shrink-0 ${
                       isActive 
                         ? 'bg-white/20 text-white' 
                         : profile?.role === 'admin'
-                          ? 'bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-500 border border-slate-100 dark:border-slate-700/50'
+                          ? 'bg-rose-500/15 text-rose-400'
+                          : 'bg-white/[0.06] text-zinc-400'
                     }`}>
                       {profile?.role === 'admin' ? 'Admin' : 'User'}
                     </span>
@@ -453,23 +453,23 @@ export default function ManageTeachersModal({
             {showAddForm ? (
               /* Sub-View: Add New Teacher Account Form */
               <form onSubmit={handleAddTeacher} className="space-y-4 animate-fade-in text-left">
-                <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
-                  <h3 className="font-extrabold text-sm text-indigo-600 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <User className="h-4 w-4" />
-                    Tạo Tài Khoản Mới
+                <div className="flex justify-between items-center">
+                  <h3 className="font-semibold text-sm text-white flex items-center gap-1.5">
+                    <User className="h-4 w-4 text-indigo-400" />
+                    Tạo tài khoản mới
                   </h3>
                   <button
                     type="button"
                     onClick={() => setShowAddForm(false)}
-                    className="text-xs text-slate-400 hover:text-slate-600 hover:font-bold cursor-pointer"
+                    className="text-xs text-zinc-400 hover:text-white cursor-pointer"
                   >
                     Hủy
                   </button>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="newNameInput" className="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
-                    Tên hiển thị (Họ & Tên) *
+                  <label htmlFor="newNameInput" className="text-zinc-400 text-xs font-medium">
+                    Họ & Tên *
                   </label>
                   <input
                     id="newNameInput"
@@ -477,31 +477,28 @@ export default function ManageTeachersModal({
                     required
                     value={newTeacherName}
                     onChange={(e) => setNewTeacherName(e.target.value)}
-                    placeholder="VD: Nguyễn Văn A hoặc Phạm Thị Thu Trang..."
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
+                    placeholder="VD: Nguyễn Văn A"
+                    className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="newUsernameInput" className="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
-                    Tên Đăng Nhập / Email (Tùy chọn)
+                  <label htmlFor="newUsernameInput" className="text-zinc-400 text-xs font-medium">
+                    Tên đăng nhập / Email
                   </label>
                   <input
                     id="newUsernameInput"
                     type="text"
                     value={newTeacherUsername}
                     onChange={(e) => setNewTeacherUsername(e.target.value)}
-                    placeholder="VD: phamthithutrang@gmail.com hoặc trang123..."
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
+                    placeholder="Để trống để tự tạo từ họ tên"
+                    className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
                   />
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">
-                    Để trống nếu muốn hệ thống tự sinh tên đăng nhập từ Họ & Tên.
-                  </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="newRoleSelect" className="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider block">
-                    Phân Quyền / Role *
+                  <label htmlFor="newRoleSelect" className="text-zinc-400 text-xs font-medium block">
+                    Phân quyền *
                   </label>
                   <CustomSelect
                     value={newTeacherRole}
@@ -515,8 +512,8 @@ export default function ManageTeachersModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="newPasswordInput" className="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
-                    Mật khẩu đăng nhập *
+                  <label htmlFor="newPasswordInput" className="text-zinc-400 text-xs font-medium">
+                    Mật khẩu *
                   </label>
                   <div className="relative">
                     <input
@@ -525,13 +522,13 @@ export default function ManageTeachersModal({
                       required
                       value={newTeacherPassword}
                       onChange={(e) => setNewTeacherPassword(e.target.value)}
-                      placeholder="VD: 123456..."
-                      className="w-full pl-4 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
+                      placeholder="Tối thiểu 6 ký tự"
+                      className="w-full pl-3.5 pr-10 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
                       onClick={() => setShowNewPassword(!showNewPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 cursor-pointer"
                       title={showNewPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                     >
                       {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -540,7 +537,7 @@ export default function ManageTeachersModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="newConfirmPasswordInput" className="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
+                  <label htmlFor="newConfirmPasswordInput" className="text-zinc-400 text-xs font-medium">
                     Xác nhận mật khẩu *
                   </label>
                   <div className="relative">
@@ -551,12 +548,12 @@ export default function ManageTeachersModal({
                       value={newTeacherConfirmPassword}
                       onChange={(e) => setNewTeacherConfirmPassword(e.target.value)}
                       placeholder="Nhập lại mật khẩu..."
-                      className="w-full pl-4 pr-10 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
+                      className="w-full pl-3.5 pr-10 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
                       onClick={() => setShowNewConfirmPassword(!showNewConfirmPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 cursor-pointer"
                       title={showNewConfirmPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                     >
                       {showNewConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -567,26 +564,24 @@ export default function ManageTeachersModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer uppercase tracking-wider"
+                  className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-                  Tạo Tài Khoản
+                  Tạo tài khoản
                 </button>
               </form>
             ) : (
               /* Sub-View: Selected Teacher details & credentials editor */
               <form onSubmit={handleSaveTeacher} className="space-y-4 animate-fade-in text-left">
-                <div className="border-b border-slate-100 dark:border-slate-800 pb-2">
-                  <h3 className="font-extrabold text-sm text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                    <Briefcase className="h-4 w-4 text-indigo-500" />
-                    Cấu hình tài khoản
-                  </h3>
-                </div>
+                <h3 className="font-semibold text-sm text-white flex items-center gap-1.5">
+                  <Briefcase className="h-4 w-4 text-indigo-400" />
+                  Cấu hình tài khoản
+                </h3>
 
                 {/* Edit Username (Login username) */}
                 <div className="space-y-1.5">
-                  <label htmlFor="editUsernameInput" className="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
-                    Tên Đăng Nhập / Email *
+                  <label htmlFor="editUsernameInput" className="text-zinc-400 text-xs font-medium">
+                    Tên đăng nhập / Email *
                   </label>
                   <input
                     id="editUsernameInput"
@@ -595,21 +590,21 @@ export default function ManageTeachersModal({
                     disabled={selectedTeacher === 'Admin' || selectedTeacher === 'admin'}
                     value={editUsername}
                     onChange={(e) => setEditUsername(e.target.value)}
-                    placeholder="VD: phamthithutrang@gmail.com hoặc nguyenvana..."
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-indigo-500 disabled:opacity-75 disabled:cursor-not-allowed font-semibold text-slate-700 dark:text-slate-300"
+                    placeholder="VD: nguyenvana..."
+                    className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm focus:outline-none focus:border-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-200"
                   />
                   {(selectedTeacher === 'Admin' || selectedTeacher === 'admin') && (
-                    <div className="flex items-center gap-1.5 text-[9px] text-amber-600 dark:text-amber-400 font-bold uppercase tracking-wider">
-                      <ShieldAlert className="h-3 w-3" />
-                      Không thể sửa tên đăng nhập chính của hệ thống.
+                    <div className="flex items-center gap-1.5 text-[11px] text-amber-400">
+                      <ShieldAlert className="h-3.5 w-3.5" />
+                      Không thể đổi tên đăng nhập Admin hệ thống.
                     </div>
                   )}
                 </div>
 
                 {/* Edit Teacher Display Name */}
                 <div className="space-y-1.5">
-                  <label htmlFor="editNameInput" className="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider">
-                    Tên Hiển Thị (Họ & Tên) *
+                  <label htmlFor="editNameInput" className="text-zinc-400 text-xs font-medium">
+                    Tên hiển thị *
                   </label>
                   <input
                     id="editNameInput"
@@ -617,14 +612,14 @@ export default function ManageTeachersModal({
                     required
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
                   />
                 </div>
 
                 {/* Edit Role Select */}
                 <div className="space-y-1.5">
-                  <label htmlFor="editRoleSelect" className="text-slate-700 dark:text-slate-300 text-xs font-bold uppercase tracking-wider block">
-                    Phân Quyền / Role *
+                  <label htmlFor="editRoleSelect" className="text-zinc-400 text-xs font-medium block">
+                    Phân quyền *
                   </label>
                   <CustomSelect
                     value={editRole}
@@ -639,31 +634,26 @@ export default function ManageTeachersModal({
                 </div>
 
                 {/* Reset Password */}
-                <div className="space-y-3 bg-indigo-50/20 dark:bg-indigo-950/10 border border-indigo-100/50 dark:border-indigo-900/30 rounded-xl p-4">
-                  <div>
-                    <h4 className="text-xs font-extrabold text-indigo-900 dark:text-indigo-300 uppercase tracking-wider flex items-center gap-1">
-                      <Unlock className="h-3.5 w-3.5" />
-                      Cấp lại / Thay đổi mật khẩu
-                    </h4>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">
-                      Để trống nếu không muốn thay đổi mật khẩu của tài khoản này:
-                    </p>
-                  </div>
+                <div className="space-y-2.5 pt-2">
+                  <h4 className="text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                    <Unlock className="h-3.5 w-3.5 text-zinc-400" />
+                    Đặt lại mật khẩu (tùy chọn)
+                  </h4>
                   
                   <div className="space-y-2">
                     <div className="relative">
-                      <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                      <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                       <input
                         type={showEditPassword ? 'text' : 'password'}
                         value={editPassword}
                         onChange={(e) => setEditPassword(e.target.value)}
                         placeholder="Mật khẩu mới (tối thiểu 6 ký tự)..."
-                        className="w-full pl-10 pr-10 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
+                        className="w-full pl-10 pr-10 py-2 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
                       />
                       <button
                         type="button"
                         onClick={() => setShowEditPassword(!showEditPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 cursor-pointer"
                         title={showEditPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                       >
                         {showEditPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -672,18 +662,18 @@ export default function ManageTeachersModal({
 
                     {editPassword.length > 0 && (
                       <div className="relative animate-fade-in">
-                        <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                        <Key className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                         <input
                           type={showEditConfirmPassword ? 'text' : 'password'}
                           value={editConfirmPassword}
                           onChange={(e) => setEditConfirmPassword(e.target.value)}
                           placeholder="Xác nhận mật khẩu mới..."
-                          className="w-full pl-10 pr-10 py-2 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
+                          className="w-full pl-10 pr-10 py-2 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
                         />
                         <button
                           type="button"
                           onClick={() => setShowEditConfirmPassword(!showEditConfirmPassword)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 cursor-pointer"
                           title={showEditConfirmPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                         >
                           {showEditConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -694,24 +684,24 @@ export default function ManageTeachersModal({
                 </div>
 
                 {/* Footer buttons row */}
-                <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 pt-2">
                   <button
                     type="button"
                     onClick={handleDeleteTeacher}
                     disabled={loading || selectedTeacher === currentAdminTeacherName || selectedTeacher === 'Admin' || selectedTeacher === 'admin'}
-                    className="px-3.5 py-2.5 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-950 bg-red-50/40 dark:bg-red-950/10 hover:bg-red-100 dark:hover:bg-red-950/25 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all disabled:opacity-40 shrink-0 cursor-pointer"
+                    className="px-3.5 py-2.5 text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition-colors disabled:opacity-40 shrink-0 cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    Xóa Tài Khoản
+                    Xóa tài khoản
                   </button>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
+                    className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
-                    Cập Nhật Hồ Sơ
+                    Cập nhật hồ sơ
                   </button>
                 </div>
               </form>
@@ -721,10 +711,10 @@ export default function ManageTeachersModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 bg-slate-50 dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 flex justify-end shrink-0">
+        <div className="px-6 py-3.5 bg-[#0e0f13] flex justify-end shrink-0">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-sm font-semibold transition-all cursor-pointer"
+            className="px-4 py-2 text-zinc-300 hover:bg-white/[0.06] rounded-xl text-xs font-medium transition-colors cursor-pointer"
           >
             Đóng
           </button>

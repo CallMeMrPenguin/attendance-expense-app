@@ -169,21 +169,20 @@ export default function CalendarWeekView({
 
   return (
     <div className="w-full space-y-3">
-      {/* 1. Week Navigation & Selector Bar (Rule 7 Segmented Control & Navigation) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#121626] border border-white/10 rounded-2xl p-2.5 px-4 shadow-lg">
-        {/* Left: Previous / Next Week Buttons */}
+      {/* Week Navigation & Selector Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111216] border border-white/[0.08] rounded-xl p-2 px-3">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handlePrevWeek}
             disabled={activeWeekIndex === 0}
-            className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="p-1.5 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             title="Tuần trước"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
 
-          <span className="text-xs font-black text-white px-2">
+          <span className="text-xs font-semibold text-zinc-100 px-1.5 tabular-nums">
             {currentWeek?.label} ({currentWeek?.rangeText})
           </span>
 
@@ -191,7 +190,7 @@ export default function CalendarWeekView({
             type="button"
             onClick={handleNextWeek}
             disabled={activeWeekIndex === weeks.length - 1}
-            className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+            className="p-1.5 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             title="Tuần sau"
           >
             <ChevronRight className="h-4 w-4" />
@@ -200,9 +199,9 @@ export default function CalendarWeekView({
 
         {/* Center: Week Pills Segmented Control (Rule 7) */}
         {weeks.length > 1 && (
-          <div className="relative flex bg-[#0d1018] p-1 rounded-xl border border-white/10 text-xs shrink-0 font-bold select-none min-w-[260px] sm:min-w-[320px]">
+          <div className="relative flex bg-[#09090b] p-1 rounded-xl border border-white/[0.08] text-xs shrink-0 font-medium select-none min-w-[240px] sm:min-w-[300px]">
             <div
-              className="absolute top-1 bottom-1 rounded-lg bg-[#5c36f5] shadow-[0_0_14px_rgba(92,54,245,0.5)] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
+              className="absolute top-1 bottom-1 rounded-lg bg-[#27272a] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
               style={{
                 left: activeWeekIndex === 0 ? '4px' : `calc( (100% / ${weeks.length}) * ${activeWeekIndex} + 1px )`,
                 width: `calc( (100% / ${weeks.length}) - 4px )`,
@@ -215,8 +214,8 @@ export default function CalendarWeekView({
                   key={w.label}
                   type="button"
                   onClick={() => setActiveWeekIndex(idx)}
-                  className={`flex-1 relative z-10 py-1 text-center transition-colors cursor-pointer text-[11px] font-black ${
-                    isActive ? 'text-white' : 'text-slate-400 hover:text-white'
+                  className={`flex-1 relative z-10 py-1 text-center transition-colors cursor-pointer text-xs ${
+                    isActive ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
                   {w.label}
@@ -226,33 +225,28 @@ export default function CalendarWeekView({
           </div>
         )}
 
-        {/* Right: Jump to Today button if today is in this month */}
         {hasTodayInMonth && (
           <button
             type="button"
             onClick={() => setActiveWeekIndex(defaultWeekIndex)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
               activeWeekIndex === defaultWeekIndex
-                ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 shadow-sm'
-                : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5'
+                ? 'bg-indigo-600 text-white font-semibold'
+                : 'bg-white/[0.05] hover:bg-white/[0.09] text-zinc-300 hover:text-white'
             }`}
           >
-            <CalendarIcon className="h-3.5 w-3.5 text-indigo-400" />
-            <span>Tuần Này</span>
+            <CalendarIcon className="h-3.5 w-3.5" />
+            <span>Tuần này</span>
           </button>
         )}
       </div>
 
-      {/* 2. Main Week Calendar Grid */}
-      <div className="w-full calendar-container-depth rounded-3xl overflow-hidden shadow-2xl relative select-none bg-[#141824] border border-[#28334e]">
-        {/* Signature glowing top timeline accent */}
-        <div className="glowing-timeline-bar w-full" />
-
+      {/* Main Week Calendar Grid */}
+      <div className="w-full rounded-2xl overflow-hidden border border-white/[0.08] relative select-none bg-[#111216]">
         {/* Header Scroll Container */}
-        <div ref={headerRef} className="w-full overflow-hidden bg-[#1a2032] border-b border-[#28334e]">
-          <div className="min-w-[1000px] grid grid-cols-[100px_repeat(7,_minmax(0,_1fr))] select-none">
-            <div className="py-4 px-2 flex items-center justify-center gap-1.5 text-[11px] font-extrabold uppercase text-slate-300 tracking-wider border-r border-[#28334e]">
-              <Clock className="h-3.5 w-3.5 text-indigo-400" />
+        <div ref={headerRef} className="w-full overflow-hidden bg-[#15161b] border-b border-white/[0.08]">
+          <div className="min-w-[1000px] grid grid-cols-[90px_repeat(7,_minmax(0,_1fr))] select-none">
+            <div className="py-3 px-2 flex items-center justify-center gap-1 text-xs font-semibold text-zinc-400 border-r border-white/[0.06]">
               Giờ
             </div>
             {(currentWeek?.days || []).map((dayInfo, idx) => {
@@ -261,22 +255,20 @@ export default function CalendarWeekView({
               return (
                 <div
                   key={dayInfo.dateStr}
-                  className={`py-3.5 text-center text-[11px] font-extrabold uppercase tracking-widest flex flex-col items-center justify-center gap-0.5 last:border-r-0 transition-all ${
+                  className={`py-3 text-center text-xs flex flex-col items-center justify-center gap-0.5 border-r border-white/[0.06] last:border-r-0 transition-colors ${
                     cellIsToday
-                      ? 'bg-[#1a2032] border-x-2 border-t-2 border-x-[#5c36f5] border-t-[#5c36f5] z-10 text-white font-black shadow-[inset_0_0_30px_rgba(92,54,245,0.15)]'
-                      : `border-r border-[#28334e] ${isWeekend ? 'text-rose-400 bg-rose-500/[0.02]' : 'text-slate-300'}`
+                      ? 'bg-indigo-600/10 text-white font-semibold'
+                      : `${isWeekend ? 'text-rose-400/80' : 'text-zinc-300'} font-medium`
                   }`}
                 >
-                  <span className={cellIsToday ? 'text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.9)] font-black' : ''}>
-                    {dayInfo.dayName}
-                  </span>
+                  <span>{dayInfo.dayName}</span>
                   <span
-                    className={`text-[10px] font-black normal-case ${
+                    className={`text-[11px] tabular-nums ${
                       cellIsToday
-                        ? 'text-indigo-300 drop-shadow-[0_0_6px_rgba(255,255,255,0.8)]'
+                        ? 'text-indigo-400 font-semibold'
                         : dayInfo.isCurrentMonth
-                        ? 'text-slate-400'
-                        : 'text-slate-600'
+                        ? 'text-zinc-500'
+                        : 'text-zinc-600'
                     }`}
                   >
                     {dayInfo.displayDate}
@@ -288,22 +280,19 @@ export default function CalendarWeekView({
         </div>
 
         {/* Body Scroll Container */}
-        <div ref={bodyRef} onScroll={handleScroll} className="w-full overflow-auto max-h-[620px] bg-[#101420] custom-scrollbar">
-          <div className="min-w-[1000px] relative bg-[#101420]">
-            <div className="divide-y divide-[#28334e] bg-[#151b2a]">
-              {timeSlots.map((slot, slotIdx) => {
-                const isLastSlot = slotIdx === timeSlots.length - 1;
+        <div ref={bodyRef} onScroll={handleScroll} className="w-full overflow-auto max-h-[620px] bg-[#0d0e12] custom-scrollbar">
+          <div className="min-w-[1000px] relative bg-[#0d0e12]">
+            <div className="divide-y divide-white/[0.06] bg-[#111216]">
+              {timeSlots.map((slot) => {
                 return (
                   <div
                     key={slot}
-                    className="grid grid-cols-[100px_repeat(7,_minmax(0,_1fr))] min-h-[105px]"
+                    className="grid grid-cols-[90px_repeat(7,_minmax(0,_1fr))] min-h-[96px]"
                   >
-                    {/* Hour time slot */}
-                    <div className="relative px-3 flex items-center justify-center font-black text-xs text-slate-300 bg-[#121624] border-r border-[#28334e] select-none">
+                    <div className="px-2 flex items-center justify-center font-semibold text-xs text-zinc-400 bg-[#0d0e12] border-r border-white/[0.06] select-none tabular-nums">
                       {slot}
                     </div>
 
-                    {/* Day columns */}
                     {(currentWeek?.days || []).map((dayInfo) => {
                       const cellIsToday = dayInfo.isToday;
                       const slotSessions = weekSessions.filter(
@@ -313,12 +302,10 @@ export default function CalendarWeekView({
                       return (
                         <div
                           key={`${slot}-${dayInfo.dateStr}`}
-                          className={`p-2.5 flex flex-col gap-2 overflow-y-auto max-h-[160px] custom-scrollbar transition-colors relative group/cell ${
+                          className={`p-2 flex flex-col gap-1.5 overflow-y-auto max-h-[155px] custom-scrollbar transition-colors relative group/cell border-r border-white/[0.06] last:border-r-0 ${
                             cellIsToday
-                              ? `bg-[#1f2042]/30 shadow-[inset_0_0_35px_rgba(92,54,245,0.12)] border-x-2 border-x-[#5c36f5] z-10 ${
-                                  isLastSlot ? 'border-b-2 border-b-[#5c36f5]' : ''
-                                }`
-                              : 'bg-[#151b2a] hover:bg-[#1a2235] border-r border-[#28334e] last:border-r-0'
+                              ? 'bg-indigo-600/[0.05]'
+                              : 'bg-[#111216] hover:bg-[#15171d]'
                           }`}
                         >
                           {slotSessions.length > 0 ? (
@@ -334,102 +321,52 @@ export default function CalendarWeekView({
                                 <div
                                   key={s.id || `session-${s.date}-${s.time}`}
                                   onClick={() => onSessionClick(s.id)}
-                                  className={`session-event-card flex rounded-[10px] cursor-pointer transition-all active:scale-[0.98] min-h-[56px] border border-solid overflow-hidden shrink-0 ${
-                                    isCancel 
-                                      ? 'opacity-60 hover:opacity-90' 
-                                      : isDone 
-                                      ? 'hover:brightness-105' 
-                                      : 'event-float shadow-md hover:brightness-110'
+                                  className={`session-event-card flex flex-col justify-between px-2.5 py-2 rounded-lg cursor-pointer transition-all border overflow-hidden shrink-0 ${
+                                    isCancel ? 'opacity-55 hover:opacity-85' : 'hover:brightness-110'
                                   }`}
                                   style={{
                                     backgroundColor: vStyle.bg,
                                     borderColor: vStyle.border,
-                                    boxShadow: vStyle.shadow,
-                                    opacity: vStyle.opacity,
-                                    borderRadius: '10px',
+                                    borderLeftWidth: '3px',
                                   }}
-                                  title={`Bấm để chỉnh sửa: ${jobName} (${s.status})`}
                                 >
-                                  {/* Time Column inside card */}
-                                  <div
-                                    className="flex flex-col justify-center items-center px-2 py-1 text-[9px] font-black w-[48px] select-none text-center border-r shrink-0"
-                                    style={{
-                                      borderColor: vStyle.innerBorder,
-                                      color: vStyle.color,
-                                    }}
-                                  >
-                                    <span className="leading-none">{startTime}</span>
-                                    <span className="text-[7px] my-0.5 opacity-60">↓</span>
-                                    <span className="leading-none">{endTime}</span>
+                                  <div className="flex items-center justify-between gap-1">
+                                    <h4
+                                      className={`text-xs font-semibold truncate leading-tight text-left ${
+                                        isCancel ? 'line-through text-zinc-500' : ''
+                                      }`}
+                                      style={{ color: isCancel ? undefined : vStyle.titleColor }}
+                                    >
+                                      {jobName}
+                                    </h4>
+                                    {(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? (
+                                      <span className="text-[9px] font-semibold text-amber-400 shrink-0 tabular-nums">
+                                        {s.student_count}/{s.original_student_count}
+                                      </span>
+                                    ) : (s.student_count ?? 1) > 1 ? (
+                                      <span className="text-[9px] font-medium text-zinc-400 shrink-0 tabular-nums">
+                                        {s.student_count} HS
+                                      </span>
+                                    ) : null}
                                   </div>
 
-                                  {/* Info Column */}
-                                  <div className="flex-grow p-2 flex flex-col justify-between overflow-hidden">
-                                    <div className="flex items-center justify-between gap-1">
-                                      <h4 
-                                        className={`text-[12px] font-black truncate leading-tight text-left tracking-tight ${
-                                          isCancel ? 'line-through text-slate-500' : ''
-                                        }`}
-                                        style={{ color: isCancel ? undefined : vStyle.titleColor }}
-                                      >
-                                        {jobName}
-                                      </h4>
-                                      {(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? (
-                                        <span
-                                          className="text-[8px] font-black px-1 py-0.2 rounded bg-amber-500/25 text-amber-300 border border-amber-500/40 animate-pulse shrink-0"
-                                          title={`Giảm ${(s.original_student_count || 0) - (s.student_count || 0)} HS vắng mặt`}
-                                        >
-                                          {s.student_count}/{s.original_student_count} HS
-                                        </span>
-                                      ) : (s.student_count ?? 1) > 1 ? (
-                                        <span className={`text-[8px] font-black px-1 py-0.2 rounded shrink-0 ${
-                                          isCancel 
-                                            ? 'bg-slate-500/20 text-slate-400 border border-slate-500/30' 
-                                            : isDone 
-                                            ? 'bg-white/10 text-white/90 border border-white/15'
-                                            : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                                        }`}>
-                                          {s.student_count} HS
-                                        </span>
-                                      ) : null}
-                                    </div>
-
-                                    <div className="flex items-center justify-between mt-1">
-                                      <span
-                                        className="text-[10px] font-extrabold select-none leading-none text-left"
-                                        style={{
-                                          color:
-                                            (s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1))
-                                              ? '#fbbf24'
-                                              : vStyle.priceColor,
-                                        }}
-                                      >
-                                        {formatVND(s.price)}
-                                      </span>
-
-                                      <span
-                                        className={`text-[8.5px] font-black px-1.5 py-0.5 rounded ${
-                                          isDone
-                                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25'
-                                            : isCancel
-                                            ? 'bg-rose-500/15 text-rose-300 border border-rose-500/25 line-through'
-                                            : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                                        }`}
-                                      >
-                                        {s.status}
-                                      </span>
-                                    </div>
+                                  <div className="flex items-center justify-between mt-1 text-[10px] tabular-nums">
+                                    <span style={{ color: vStyle.color }}>
+                                      {startTime}-{endTime}
+                                    </span>
+                                    <span className={isDone ? 'text-emerald-400 font-medium' : isCancel ? 'text-rose-400/70' : 'text-zinc-400'}>
+                                      {isDone ? 'Xong' : isCancel ? 'Hủy' : 'Chờ'}
+                                    </span>
                                   </div>
                                 </div>
                               );
                             })
                           ) : (
-                            /* Empty Cell: Click to Add */
                             onAddSessionOnDate && (
                               <button
                                 type="button"
                                 onClick={() => onAddSessionOnDate(dayInfo.dateStr)}
-                                className="w-full h-full min-h-[56px] flex items-center justify-center rounded-[10px] opacity-0 group-hover/cell:opacity-100 hover:bg-white/5 border border-dashed border-white/10 hover:border-indigo-500/50 text-slate-400 hover:text-indigo-300 transition-all cursor-pointer"
+                                className="w-full h-full min-h-[52px] flex items-center justify-center rounded-lg opacity-0 group-hover/cell:opacity-100 hover:bg-white/[0.04] border border-dashed border-white/10 text-zinc-500 hover:text-zinc-200 transition-all cursor-pointer"
                                 title={`Thêm ca dạy ngày ${dayInfo.displayDate}`}
                               >
                                 <Plus className="h-4 w-4" />

@@ -5,42 +5,42 @@
 
 :root {
   color-scheme: dark;
-  --background: #06070a;
-  --foreground: #f8fafc;
-  --primary: #5c36f5;
-  --primary-hover: #7351f7;
-  --primary-light: rgba(92, 54, 245, 0.14);
-  --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.12);
-  --warning: #f59e0b;
-  --warning-bg: rgba(245, 158, 11, 0.12);
-  --danger: #ef4444;
-  --danger-bg: rgba(239, 68, 68, 0.12);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: rgba(255, 255, 255, 0.04);
-  --slate-250: rgba(255, 255, 255, 0.05);
-  --slate-850: #0f121a; /* 12% Luminance Cards */
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --primary: #4f46e5;
+  --primary-hover: #6366f1;
+  --primary-light: rgba(79, 70, 229, 0.12);
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.1);
+  --danger: #fb7185;
+  --danger-bg: rgba(244, 63, 94, 0.1);
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --slate-250: rgba(255, 255, 255, 0.06);
+  --slate-850: #111216;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #06070a;
-  --foreground: #f8fafc;
-  --primary: #5c36f5;
-  --primary-hover: #7351f7;
-  --primary-light: rgba(92, 54, 245, 0.14);
-  --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.12);
-  --warning: #f59e0b;
-  --warning-bg: rgba(245, 158, 11, 0.12);
-  --danger: #ef4444;
-  --danger-bg: rgba(239, 68, 68, 0.12);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: rgba(255, 255, 255, 0.04);
-  --slate-250: rgba(255, 255, 255, 0.05);
-  --slate-850: #0f121a; /* Layered card backgrounds */
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --primary: #4f46e5;
+  --primary-hover: #6366f1;
+  --primary-light: rgba(79, 70, 229, 0.12);
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.1);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.1);
+  --danger: #fb7185;
+  --danger-bg: rgba(244, 63, 94, 0.1);
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --slate-250: rgba(255, 255, 255, 0.06);
+  --slate-850: #111216;
 }
 
 @theme {
@@ -76,8 +76,8 @@
 }
 
 body {
-  background-color: #06070a;
-  color: #f8fafc;
+  background-color: #09090b;
+  color: #f4f4f5;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   min-height: 100vh;
   overflow-x: hidden;
@@ -115,190 +115,105 @@ select {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(13, 16, 24, 0.3);
-  border-radius: 99px;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(92, 54, 245, 0.25);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 99px;
-  border: 2px solid #06070a;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(92, 54, 245, 0.55);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 /* Firefox custom scrollbar styling */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(92, 54, 245, 0.25) rgba(13, 16, 24, 0.3);
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
 
-/* Optimized Multi-Layer Ambient Background */
+/* Clean Architectural Dark Surface */
 .ambient-bg-dark {
-  background-color: #08090e;
-  background-image: 
-    radial-gradient(ellipse 65% 40% at 20% 0%, rgba(92, 54, 245, 0.22), transparent 75%),
-    radial-gradient(ellipse 55% 45% at 85% 15%, rgba(236, 72, 153, 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 45% at 50% 90%, rgba(6, 182, 212, 0.16), transparent 75%),
-    radial-gradient(ellipse 40% 30% at 80% 85%, rgba(147, 51, 234, 0.12), transparent 60%);
-  background-attachment: fixed;
+  background-color: #09090b;
 }
-
-/* Subtle Vignette Overlay - Removed to avoid lag and shadow borders
-.vignette-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at center, transparent 65%, rgba(4, 5, 8, 0.7) 100%);
-  z-index: 1;
-}
-*/
 
 /* Floating Solid Dark Navbar (Zero-Blur GPU Performance) */
 .macos-toolbar {
-  background: #0d1018;
+  background: #111216;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-/* Signature Glowing Gradient Outer Border Line (No background leakage underneath) */
-.gradient-border-card {
+/* Clean Hairline Card Surface */
+.gradient-border-card,
+.kpi-editorial-card,
+.calendar-container-depth,
+.kpi-card-green,
+.kpi-card-red,
+.kpi-card-blue,
+.kpi-card-purple {
   position: relative;
-  border: 1.5px solid transparent !important;
-  background-clip: padding-box, border-box !important;
-  background-origin: padding-box, border-box !important;
-  background-image: 
-    linear-gradient(#141824, #141824), 
-    linear-gradient(135deg, rgba(92, 54, 245, 0.85) 0%, rgba(168, 85, 247, 0.65) 50%, rgba(6, 182, 212, 0.85) 100%) !important;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(92, 54, 245, 0.2);
-  transition: box-shadow 250ms ease, transform 250ms ease;
+  background-color: #111216;
+  background-image: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .gradient-border-card:hover {
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 35px rgba(92, 54, 245, 0.35);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
-/* Editorial Glass KPI Card */
-.kpi-editorial-card {
-  position: relative;
-  border: 1.5px solid transparent !important;
-  background-clip: padding-box, border-box !important;
-  background-origin: padding-box, border-box !important;
-  background-image: 
-    linear-gradient(#141824, #141824), 
-    linear-gradient(135deg, rgba(92, 54, 245, 0.85) 0%, rgba(168, 85, 247, 0.65) 50%, rgba(6, 182, 212, 0.85) 100%) !important;
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(92, 54, 245, 0.15);
-}
-
-/* Green KPI Card */
+/* Subtle left semantic stripe options only where explicitly helpful — no neon glows */
 .kpi-card-green {
-  position: relative;
-  border: 1.5px solid transparent !important;
-  background-clip: padding-box, border-box !important;
-  background-origin: padding-box, border-box !important;
-  background-image: 
-    linear-gradient(#0c0f1d, #0c0f1d), 
-    linear-gradient(135deg, rgba(16, 185, 129, 0.45) 0%, rgba(16, 185, 129, 0.15) 100%) !important;
-  border-radius: 22px;
-  box-shadow: 
-    inset 0 0 15px rgba(16, 185, 129, 0.35),
-    0 12px 30px rgba(0, 0, 0, 0.45), 
-    0 0 25px rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.08);
 }
-
-/* Red KPI Card */
 .kpi-card-red {
-  position: relative;
-  border: 1.5px solid transparent !important;
-  background-clip: padding-box, border-box !important;
-  background-origin: padding-box, border-box !important;
-  background-image: 
-    linear-gradient(#0c0f1d, #0c0f1d), 
-    linear-gradient(135deg, rgba(239, 68, 68, 0.45) 0%, rgba(239, 68, 68, 0.15) 100%) !important;
-  border-radius: 22px;
-  box-shadow: 
-    inset 0 0 15px rgba(239, 68, 68, 0.35),
-    0 12px 30px rgba(0, 0, 0, 0.45), 
-    0 0 25px rgba(239, 68, 68, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.08);
 }
-
-/* Blue KPI Card */
 .kpi-card-blue {
-  position: relative;
-  border: 1.5px solid transparent !important;
-  background-clip: padding-box, border-box !important;
-  background-origin: padding-box, border-box !important;
-  background-image: 
-    linear-gradient(#0c0f1d, #0c0f1d), 
-    linear-gradient(135deg, rgba(59, 130, 246, 0.45) 0%, rgba(59, 130, 246, 0.15) 100%) !important;
-  border-radius: 22px;
-  box-shadow: 
-    inset 0 0 15px rgba(59, 130, 246, 0.35),
-    0 12px 30px rgba(0, 0, 0, 0.45), 
-    0 0 25px rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.kpi-card-purple {
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Sidebar High-Contrast Glow Surface */
+/* Flat Architectural Sidebar Surface */
 .sidebar-glass-glow {
-  background: #0a0d16 !important;
-  border: 1px solid rgba(255, 255, 255, 0.04) !important; /* Ultra thin border */
-  box-shadow: 
-    inset 0 0 72px rgba(92, 54, 245, 0.28),
-    0 0 12px rgba(92, 54, 245, 0.35),
-    0 16px 40px rgba(0, 0, 0, 0.6) !important;
-  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  background: #0d0e12;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Calendar Container Depth with rich slate-navy backdrop */
-.calendar-container-depth {
-  position: relative;
-  border: 1.5px solid transparent !important;
-  background-clip: padding-box, border-box !important;
-  background-origin: padding-box, border-box !important;
-  background-image: 
-    linear-gradient(#141824, #141824), 
-    linear-gradient(135deg, rgba(92, 54, 245, 0.85) 0%, rgba(168, 85, 247, 0.65) 50%, rgba(6, 182, 212, 0.85) 100%) !important;
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(92, 54, 245, 0.2);
-}
-
-
-
-
-/* Floating Event Cards with Glowing Effect */
+/* Calendar Event Cards */
 .event-float, .session-event-card {
-  border-radius: 10px;
-  will-change: transform, box-shadow;
+  border-radius: 8px;
+  will-change: transform;
 }
 
 .event-float:hover {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-1px);
 }
 
 .transition-all-ease {
   transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Signature Glowing Horizontal Timeline Bar */
 .glowing-timeline-bar {
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(92, 54, 245, 0.9) 35%, rgba(6, 182, 212, 1) 65%, transparent 100%);
-  box-shadow: 0 0 14px rgba(92, 54, 245, 0.8);
+  display: none;
 }
 
-/* --- Premium macOS-style Animations & Transitions --- */
+/* --- Subtle Dropdown & Modal Transitions --- */
 
 @keyframes macDropdownOpen {
   0% {
     opacity: 0;
-    transform: scale(0.95) translateY(-8px);
+    transform: scale(0.97) translateY(-4px);
   }
   100% {
     opacity: 1;
@@ -307,7 +222,7 @@ select {
 }
 
 .animate-mac-dropdown {
-  animation: macDropdownOpen 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: macDropdownOpen 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes macModalBackdropOpen {
@@ -322,7 +237,7 @@ select {
 @keyframes macModalContentOpen {
   0% {
     opacity: 0;
-    transform: scale(0.92) translateY(16px);
+    transform: scale(0.96) translateY(8px);
   }
   100% {
     opacity: 1;
@@ -331,79 +246,54 @@ select {
 }
 
 .animate-mac-backdrop {
-  animation: macModalBackdropOpen 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: macModalBackdropOpen 0.2s ease forwards;
 }
 
 .animate-mac-modal {
-  animation: macModalContentOpen 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: macModalContentOpen 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Custom Text Glow Utilities */
-.text-glow-green {
-  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
-}
-.text-glow-red {
-  text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
-}
-.text-glow-blue {
-  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
-}
-.text-glow-purple {
-  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
-}
-
-/* Purple KPI Card */
-.kpi-card-purple {
-  position: relative;
-  border: 1.5px solid transparent !important;
-  background-clip: padding-box, border-box !important;
-  background-origin: padding-box, border-box !important;
-  background-image: 
-    linear-gradient(#0c0f1d, #0c0f1d), 
-    linear-gradient(135deg, rgba(168, 85, 247, 0.45) 0%, rgba(168, 85, 247, 0.15) 100%) !important;
-  border-radius: 22px;
-  box-shadow: 
-    inset 0 0 15px rgba(168, 85, 247, 0.35),
-    0 12px 30px rgba(0, 0, 0, 0.45), 
-    0 0 25px rgba(168, 85, 247, 0.15) !important;
+/* Suppress neon text glows across legacy utility classes */
+.text-glow-green,
+.text-glow-red,
+.text-glow-blue,
+.text-glow-purple,
+.text-glow-white {
+  text-shadow: none;
 }
 
 
-/* Highlighted Row Inward Border Glow for Table Rows (Top and Bottom only, no vertical divisions) */
+/* Highlighted Row Border Accent for Table Rows */
 .highlight-income-row td {
-  border-top: 1px solid rgba(16, 185, 129, 0.25) !important;
-  border-bottom: 1px solid rgba(16, 185, 129, 0.25) !important;
+  border-top: 1px solid rgba(16, 185, 129, 0.2) !important;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.2) !important;
   border-left: none !important;
   border-right: none !important;
-  background-image: linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 0%, transparent 12%, transparent 88%, rgba(16, 185, 129, 0.06) 100%) !important;
+  background-color: rgba(16, 185, 129, 0.04) !important;
   box-shadow: none !important;
-  transition: all 200ms ease;
+  transition: background-color 150ms ease;
 }
 .highlight-income-row td:first-child {
-  border-left: 2.5px solid rgba(16, 185, 129, 0.8) !important;
-  box-shadow: inset 10px 0 12px -8px rgba(16, 185, 129, 0.3) !important;
+  border-left: 2px solid rgba(16, 185, 129, 0.75) !important;
 }
 .highlight-income-row td:last-child {
-  border-right: 1px solid rgba(16, 185, 129, 0.25) !important;
-  box-shadow: inset -10px 0 12px -8px rgba(16, 185, 129, 0.2) !important;
+  border-right: 1px solid rgba(16, 185, 129, 0.2) !important;
 }
 
 .highlight-expense-row td {
-  border-top: 1px solid rgba(239, 68, 68, 0.25) !important;
-  border-bottom: 1px solid rgba(239, 68, 68, 0.25) !important;
+  border-top: 1px solid rgba(244, 63, 94, 0.2) !important;
+  border-bottom: 1px solid rgba(244, 63, 94, 0.2) !important;
   border-left: none !important;
   border-right: none !important;
-  background-image: linear-gradient(to bottom, rgba(239, 68, 68, 0.06) 0%, transparent 12%, transparent 88%, rgba(239, 68, 68, 0.06) 100%) !important;
+  background-color: rgba(244, 63, 94, 0.04) !important;
   box-shadow: none !important;
-  transition: all 200ms ease;
+  transition: background-color 150ms ease;
 }
 .highlight-expense-row td:first-child {
-  border-left: 2.5px solid rgba(239, 68, 68, 0.8) !important;
-  box-shadow: inset 10px 0 12px -8px rgba(239, 68, 68, 0.3) !important;
+  border-left: 2px solid rgba(244, 63, 94, 0.75) !important;
 }
 .highlight-expense-row td:last-child {
-  border-right: 1px solid rgba(239, 68, 68, 0.25) !important;
-  box-shadow: inset -10px 0 12px -8px rgba(239, 68, 68, 0.2) !important;
+  border-right: 1px solid rgba(244, 63, 94, 0.2) !important;
 }
 
 /* Custom dark date picker input & calendar icon */

@@ -46,15 +46,15 @@ function hexToHSL(hex: string) {
 }
 
 // Design helper to generate premium colored shades based on time, status and native hex color
-export function getPremiumVioletStyle(timeStr: string, status: string, hexColor: string = '#7b61ff') {
+export function getPremiumVioletStyle(timeStr: string, status: string, hexColor: string = '#6366f1') {
   if (status === 'Hủy') {
     return {
-      bg: 'rgba(148, 163, 184, 0.05)', // Xám trung tính nhạt cho ca hủy
-      border: 'rgba(148, 163, 184, 0.20)', // Viền xám mảnh
-      innerBorder: 'rgba(148, 163, 184, 0.10)',
-      color: '#64748b', // Text xám mờ
-      titleColor: '#64748b', // Tên xám mờ
-      priceColor: '#64748b',
+      bg: 'rgba(161, 161, 170, 0.05)',
+      border: 'rgba(161, 161, 170, 0.16)',
+      innerBorder: 'rgba(161, 161, 170, 0.12)',
+      color: '#71717a',
+      titleColor: '#71717a',
+      priceColor: '#71717a',
       shadow: 'none',
       opacity: '1'
     };
@@ -64,51 +64,30 @@ export function getPremiumVioletStyle(timeStr: string, status: string, hexColor:
   const isDone = status === 'Đã dạy' || status === 'Đã làm';
 
   if (isDone) {
-    // GIỮ TÔNG MÀU RIÊNG CỦA MÔN HỌC Ở MỨC NHẠT (PALE), TUYỆT ĐỐI KHÔNG CÓ GLOW
-    const sat = Math.max(35, Math.round(initialSat * 0.50)); // Độ bão hòa dịu nhẹ, giữ nhận diện màu
-    const lightness = 48;
-
-    const bg = `hsla(${hue}, ${sat}%, ${lightness}%, 0.10)`; // Nền màu nhạt, trong trẻo
-    const border = `hsla(${hue}, ${sat}%, ${lightness}%, 0.38)`; // Viền màu mảnh 0.38, thanh thoát
-    const innerBorder = `hsla(${hue}, ${sat}%, ${lightness}%, 0.20)`;
-    const color = `hsla(${hue}, 55%, 82%, 0.90)`; // Chữ thời gian có ánh màu nhẹ
-    const titleColor = '#ffffff'; // Tên học sinh màu trắng sáng rõ 100%
-    const priceColor = color;
-    const shadow = 'none'; // BỎ HOÀN TOÀN GLOW EFFECT
-
+    const sat = Math.max(28, Math.round(initialSat * 0.42));
     return {
-      bg,
-      border,
-      innerBorder,
-      color,
-      titleColor,
-      priceColor,
-      shadow,
+      bg: `hsla(${hue}, ${sat}%, 42%, 0.08)`,
+      border: `hsla(${hue}, ${sat}%, 52%, 0.24)`,
+      innerBorder: `hsla(${hue}, ${sat}%, 52%, 0.15)`,
+      color: '#a1a1aa',
+      titleColor: '#d4d4d8',
+      priceColor: '#a1a1aa',
+      shadow: 'none',
       opacity: '1'
     };
   }
 
-  const sat = Math.min(90, Math.max(70, initialSat));
-  const lightness = Math.min(80, Math.max(55, initialLight));
-
-  const bg = `hsla(${hue}, ${sat}%, ${lightness}%, 0.22)`;
-  const border = `hsla(${hue}, ${sat}%, ${lightness}%, 0.85)`;
-  const innerBorder = `hsla(${hue}, ${sat}%, ${lightness}%, 0.45)`;
-  const color = `hsla(${hue}, 95%, 92%, 0.98)`;
-  const titleColor = '#FFFFFF';
-  const priceColor = color;
-  
-  // High-intensity noticeable vibrant glow shadow effect chỉ dành cho ca Chưa làm
-  const shadow = `0 0 20px hsla(${hue}, ${sat}%, ${lightness}%, 0.65), 0 0 8px hsla(${hue}, ${sat}%, ${lightness}%, 0.90), 0 4px 14px rgba(0, 0, 0, 0.4)`;
+  const sat = Math.min(72, Math.max(48, initialSat));
+  const lightness = Math.min(64, Math.max(48, initialLight));
 
   return {
-    bg,
-    border,
-    innerBorder,
-    color,
-    titleColor,
-    priceColor,
-    shadow,
+    bg: `hsla(${hue}, ${sat}%, ${lightness}%, 0.14)`,
+    border: `hsla(${hue}, ${sat}%, ${lightness}%, 0.45)`,
+    innerBorder: `hsla(${hue}, ${sat}%, ${lightness}%, 0.25)`,
+    color: `hsla(${hue}, 65%, 80%, 0.92)`,
+    titleColor: '#f4f4f5',
+    priceColor: `hsla(${hue}, 65%, 80%, 0.92)`,
+    shadow: 'none',
     opacity: '1'
   };
 }
@@ -184,20 +163,17 @@ export default function CalendarMonthView({
   };
 
   return (
-    <div className="w-full calendar-container-depth rounded-3xl overflow-hidden shadow-2xl relative select-none bg-[#141824]">
-      {/* Signature glowing top timeline accent */}
-      <div className="glowing-timeline-bar w-full" />
-      
+    <div className="w-full rounded-2xl overflow-hidden border border-white/[0.08] relative select-none bg-[#111216]">
       {/* 1. Header Scroll Container (Horizontal only, no scrollbar shown) */}
-      <div ref={headerRef} className="w-full overflow-hidden bg-[#1a2032] border-b border-[#2a3550]">
+      <div ref={headerRef} className="w-full overflow-hidden bg-[#15161b] border-b border-white/[0.08]">
         <div className="min-w-[1000px] grid grid-cols-7 select-none">
           {DAYS.map((day, idx) => {
             const isWeekend = idx === 5 || idx === 6;
             return (
               <div
                 key={day}
-                className={`py-4 text-center text-[11px] font-extrabold uppercase tracking-widest ${
-                  isWeekend ? 'text-rose-400 bg-rose-500/[0.03]' : 'text-slate-300'
+                className={`py-3 text-center text-xs font-semibold ${
+                  isWeekend ? 'text-rose-400/80' : 'text-zinc-400'
                 }`}
               >
                 {day}
@@ -208,24 +184,23 @@ export default function CalendarMonthView({
       </div>
 
       {/* 2. Body Scroll Container (Vertical and Horizontal scrollable) */}
-      <div ref={bodyRef} onScroll={handleScroll} className="w-full overflow-auto max-h-[620px] bg-[#101420]">
+      <div ref={bodyRef} onScroll={handleScroll} className="w-full overflow-auto max-h-[620px] bg-[#0d0e12]">
         <div className="min-w-[1000px] relative">
-          
-          {/* Days Grid - Distinct cell divider lines (#28334e) */}
-          <div className="grid grid-cols-7 gap-[1px] bg-[#28334e]">
+          {/* Days Grid */}
+          <div className="grid grid-cols-7 gap-[1px] bg-white/[0.06]">
             {cells.map((cell) => {
               if (!cell.inMonth) {
                 return (
-                  <div 
-                    key={`empty-${cell.index}`} 
-                    className="bg-[#101420] min-h-[155px]" 
+                  <div
+                    key={`empty-${cell.index}`}
+                    className="bg-[#0d0e12] min-h-[150px]"
                   />
                 );
               }
 
               const dayNum = cell.dayNum;
               const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
-              
+
               const daySessions = sessions
                 .filter((s) => s.date === dateStr)
                 .sort((a, b) => timeToMinutes(a.time) - timeToMinutes(b.time));
@@ -236,32 +211,32 @@ export default function CalendarMonthView({
                 <div
                   key={`day-${dayNum}`}
                   onContextMenu={(e) => handleContextMenu(e, dateStr)}
-                  className={`min-h-[160px] p-3 transition-all flex flex-col gap-2 relative ${
-                    cellIsToday 
-                      ? 'bg-[#1f2042] ring-2 ring-[#5c36f5] z-10 shadow-[inset_0_0_20px_rgba(92,54,245,0.25)]' 
-                      : 'bg-[#151b2a] hover:bg-[#1c2438]'
+                  className={`min-h-[155px] p-2.5 transition-colors flex flex-col gap-1.5 relative ${
+                    cellIsToday
+                      ? 'bg-[#161822] ring-1 ring-inset ring-indigo-500/60 z-10'
+                      : 'bg-[#111216] hover:bg-[#15171d]'
                   }`}
                 >
                   {/* Day Number */}
                   <div className="flex justify-between items-center shrink-0 select-none">
                     <span
-                      className={`text-[12px] font-black font-sans rounded-full flex items-center justify-center h-6.5 w-6.5 ${
+                      className={`text-xs font-semibold rounded-full flex items-center justify-center h-6 w-6 tabular-nums ${
                         cellIsToday
-                          ? 'bg-[#5c36f5] text-white shadow-[0_0_16px_rgba(92,54,245,0.9)] ring-2 ring-white/30'
-                          : 'text-slate-300'
+                          ? 'bg-indigo-600 text-white'
+                          : 'text-zinc-400'
                       }`}
                     >
                       {dayNum}
                     </span>
                     {daySessions.length > 0 && (
-                      <span className="text-[10px] font-extrabold text-indigo-300 bg-indigo-500/20 border border-indigo-500/30 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-medium text-zinc-500 tabular-nums">
                         {daySessions.length}
                       </span>
                     )}
                   </div>
-                  
+
                   {/* Day Session Cards */}
-                  <div className="flex-grow flex flex-col gap-2">
+                  <div className="flex-grow flex flex-col gap-1.5">
                     {daySessions.map((s, sIdx) => {
                       const startTime = formatCleanTimeString(s.time);
                       const endTime = getEndTime(startTime, s.duration);
@@ -273,78 +248,48 @@ export default function CalendarMonthView({
                         <div
                           key={s.id || `session-${dateStr}-${s.time}-${sIdx}`}
                           onClick={() => onSessionClick(s.id)}
-                          className={`session-event-card flex rounded-[10px] cursor-pointer transition-all active:scale-[0.98] min-h-[52px] border border-solid overflow-hidden ${
-                            isCancel 
-                              ? 'opacity-60 hover:opacity-90' 
-                              : isDone 
-                              ? 'hover:brightness-105' 
-                              : 'event-float hover:brightness-105'
+                          className={`session-event-card flex flex-col justify-center px-2.5 py-2 rounded-lg cursor-pointer transition-all border overflow-hidden ${
+                            isCancel ? 'opacity-55 hover:opacity-85' : 'hover:brightness-110'
                           }`}
                           style={{
                             backgroundColor: vStyle.bg,
                             borderColor: vStyle.border,
-                            boxShadow: vStyle.shadow,
-                            opacity: vStyle.opacity,
-                            borderRadius: '10px',
+                            borderLeftWidth: '3px',
                           }}
                         >
-                          {/* Left Time Bar */}
-                          <div
-                            className="flex flex-col justify-center items-center px-2 py-1 text-[9px] font-black w-[48px] select-none text-center border-r border-solid"
-                            style={{ 
-                              borderColor: vStyle.innerBorder,
-                              color: vStyle.color
-                            }}
-                          >
-                            <span className="leading-none">{startTime}</span>
-                            <span className="text-[7px] my-0.5 opacity-50">↓</span>
-                            <span className="leading-none">{endTime}</span>
+                          <div className="flex items-center justify-between gap-1">
+                            <h4
+                              className={`text-xs font-semibold truncate leading-tight text-left ${
+                                isCancel ? 'line-through text-zinc-500' : ''
+                              }`}
+                              style={{ color: isCancel ? undefined : vStyle.titleColor }}
+                            >
+                              {s.job_name || s.student_name}
+                            </h4>
+                            {(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? (
+                              <span className="text-[9px] font-semibold text-amber-400 shrink-0 tabular-nums">
+                                {s.student_count}/{s.original_student_count}
+                              </span>
+                            ) : (s.student_count ?? 1) > 1 ? (
+                              <span className="text-[9px] font-medium text-zinc-400 shrink-0 tabular-nums">
+                                {s.student_count} HS
+                              </span>
+                            ) : null}
                           </div>
 
-                           {/* Right Details: Displays student name, status & multi-student badge */}
-                          <div className="flex-grow p-2 flex flex-col justify-center overflow-hidden">
-                            <div className="flex items-center justify-between gap-1">
-                              <h4 
-                                className={`text-[12px] font-black truncate leading-tight text-left tracking-tight ${
-                                  isCancel ? 'line-through text-slate-500' : ''
-                                }`}
-                                style={{ color: isCancel ? undefined : vStyle.titleColor }}
-                              >
-                                {s.job_name || s.student_name}
-                              </h4>
-                              {(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? (
-                                <span 
-                                  className="text-[8px] font-black px-1 py-0.2 rounded bg-amber-500/25 text-amber-300 border border-amber-500/40 shrink-0" 
-                                  title={`Giảm ${(s.original_student_count || 0) - (s.student_count || 0)} HS vắng mặt`}
-                                >
-                                  {s.student_count}/{s.original_student_count} HS
-                                </span>
-                              ) : (s.student_count ?? 1) > 1 ? (
-                                <span className={`text-[8px] font-black px-1 py-0.2 rounded shrink-0 ${
-                                  isCancel
-                                    ? 'bg-slate-500/20 text-slate-400 border border-slate-500/30'
-                                    : isDone
-                                    ? 'bg-white/10 text-white/90 border border-white/15'
-                                    : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30'
-                                }`}>
-                                  {s.student_count} HS
-                                </span>
-                              ) : null}
-                            </div>
-                            <div 
-                              className="text-[9.5px] font-bold mt-0.5 select-none leading-none text-left opacity-90 flex items-center gap-1.5"
-                              style={{ color: vStyle.color }}
-                            >
-                              <span className={isDone ? 'text-emerald-400 font-extrabold' : isCancel ? 'text-rose-400/80 font-bold' : ''}>
-                                {s.status}
-                              </span>
-                              {s.absent_students && s.absent_students.length > 0 && (
-                                <span className="text-[8.5px] text-amber-300 font-extrabold truncate">
-                                  | Vắng: {s.absent_students.join(', ')}
-                                </span>
-                              )}
-                            </div>
+                          <div className="flex items-center justify-between gap-1.5 mt-1 text-[10px] tabular-nums">
+                            <span style={{ color: vStyle.color }}>
+                              {startTime}-{endTime}
+                            </span>
+                            <span className={isDone ? 'text-emerald-400 font-medium' : isCancel ? 'text-rose-400/70' : 'text-zinc-400'}>
+                              {isDone ? 'Xong' : isCancel ? 'Hủy' : 'Chờ'}
+                            </span>
                           </div>
+                          {s.absent_students && s.absent_students.length > 0 && (
+                            <span className="text-[9px] text-amber-400 font-medium truncate mt-0.5 text-left">
+                              Vắng {s.absent_students.join(', ')}
+                            </span>
+                          )}
                         </div>
                       );
                     })}
@@ -358,12 +303,12 @@ export default function CalendarMonthView({
 
       {/* Context Menu Overlay */}
       {contextMenu && (
-        <div 
-          style={{ 
-            top: contextMenu.y, 
-            left: contextMenu.x 
+        <div
+          style={{
+            top: contextMenu.y,
+            left: contextMenu.x
           }}
-          className="fixed z-[999] bg-[#0d1018] border border-white/10 rounded-xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] py-1.5 min-w-[170px] animate-mac-dropdown"
+          className="fixed z-[999] bg-[#14151a] border border-white/10 rounded-xl shadow-2xl py-1 min-w-[160px] animate-mac-dropdown"
         >
           <button
             onClick={() => {
@@ -372,9 +317,9 @@ export default function CalendarMonthView({
               }
               setContextMenu(null);
             }}
-            className="w-full text-left px-4 py-2 text-xs font-bold text-slate-300 hover:text-white hover:bg-indigo-500/20 transition-colors flex items-center gap-2 cursor-pointer border-none bg-transparent"
+            className="w-full text-left px-3.5 py-2 text-xs font-medium text-zinc-200 hover:text-white hover:bg-white/[0.06] transition-colors flex items-center gap-2 cursor-pointer"
           >
-            <Plus className="h-3.5 w-3.5 text-indigo-400 font-black" />
+            <Plus className="h-3.5 w-3.5 text-indigo-400" />
             Thêm lịch dạy
           </button>
         </div>

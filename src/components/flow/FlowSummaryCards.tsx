@@ -23,73 +23,57 @@ export const FlowSummaryCards: React.FC<FlowSummaryCardsProps> = ({
   netChange,
 }) => {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-      <div className="kpi-card-purple p-6 flex flex-col justify-between min-h-[120px] text-left">
-        <div className="flex justify-between items-start gap-2">
-          <div className="space-y-1 flex-1 min-w-0">
-            <span className="text-[10px] font-black text-purple-400 text-glow-purple uppercase tracking-widest block">Thu Nhập Dự Kiến</span>
-            <span className="text-xl font-black text-purple-400 text-glow-purple tracking-tight block">{formatVND(projectedIncome)}</span>
-          </div>
-          <div className="p-2 bg-purple-500/10 text-purple-400 border border-purple-500/30 rounded-xl shadow-[0_0_12px_rgba(168,85,247,0.35)] shrink-0 flex items-center justify-center">
-            <MaterialSymbol icon="monitoring" size={20} className="text-purple-400" />
-          </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="bg-[#111216] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-zinc-400">Thu nhập dự kiến</span>
+          <MaterialSymbol icon="monitoring" size={18} className="text-zinc-500 shrink-0" />
+        </div>
+        <span className="text-xl font-bold text-zinc-100 tracking-tight tabular-nums leading-none">{formatVND(projectedIncome)}</span>
+      </div>
+
+      <div className="bg-[#111216] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-zinc-400">Thu nhập</span>
+          <TrendingUp className="h-4 w-4 text-emerald-400/80 shrink-0" />
+        </div>
+        <div className="space-y-1">
+          <span className="text-xl font-bold text-emerald-400 tracking-tight tabular-nums block leading-none">{formatVND(totalIncome)}</span>
+          <span className={`text-[11px] font-medium block ${
+            incomeChange > 0 ? 'text-emerald-400' : incomeChange < 0 ? 'text-rose-400' : 'text-zinc-500'
+          }`}>
+            {incomeChange > 0 ? `+${incomeChange}%` : `${incomeChange}%`} so với tháng trước
+          </span>
         </div>
       </div>
 
-      <div className="kpi-card-green p-6 flex flex-col justify-between min-h-[120px] text-left">
-        <div className="flex justify-between items-start gap-2">
-          <div className="space-y-1 flex-1 min-w-0">
-            <span className="text-[10px] font-black text-emerald-400 text-glow-green uppercase tracking-widest block">Thu Nhập</span>
-            <span className="text-xl font-black text-emerald-400 text-glow-green tracking-tight block">{formatVND(totalIncome)}</span>
-            <div className="flex items-center gap-1 select-none">
-              <span className={`text-[9px] font-black ${
-                incomeChange > 0 ? 'text-emerald-400' : incomeChange < 0 ? 'text-rose-500' : 'text-amber-500'
-              }`}>
-                {incomeChange > 0 ? `↑ +${incomeChange}%` : incomeChange < 0 ? `↓ ${incomeChange}%` : '0%'} so với tháng trước
-              </span>
-            </div>
-          </div>
-          <div className="p-2 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded-xl shadow-[0_0_12px_rgba(16,185,129,0.35)] shrink-0">
-            <TrendingUp className="h-5 w-5" />
-          </div>
+      <div className="bg-[#111216] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-zinc-400">Chi tiêu</span>
+          <TrendingDown className="h-4 w-4 text-rose-400/80 shrink-0" />
+        </div>
+        <div className="space-y-1">
+          <span className="text-xl font-bold text-rose-400 tracking-tight tabular-nums block leading-none">{formatVND(totalExpense)}</span>
+          <span className={`text-[11px] font-medium block ${
+            expenseChange > 0 ? 'text-rose-400' : expenseChange < 0 ? 'text-emerald-400' : 'text-zinc-500'
+          }`}>
+            {expenseChange > 0 ? `+${expenseChange}%` : `${expenseChange}%`} so với tháng trước
+          </span>
         </div>
       </div>
 
-      <div className="kpi-card-red p-6 flex flex-col justify-between min-h-[120px] text-left">
-        <div className="flex justify-between items-start gap-2">
-          <div className="space-y-1 flex-1 min-w-0">
-            <span className="text-[10px] font-black text-rose-500 text-glow-red uppercase tracking-widest block">Chi Tiêu</span>
-            <span className="text-xl font-black text-rose-500 text-glow-red tracking-tight block">{formatVND(totalExpense)}</span>
-            <div className="flex items-center gap-1 select-none">
-              <span className={`text-[9px] font-black ${
-                expenseChange > 0 ? 'text-rose-500' : expenseChange < 0 ? 'text-emerald-400' : 'text-amber-500'
-              }`}>
-                {expenseChange > 0 ? `↑ +${expenseChange}%` : expenseChange < 0 ? `↓ ${expenseChange}%` : '0%'} so với tháng trước
-              </span>
-            </div>
-          </div>
-          <div className="p-2 bg-rose-500/10 text-rose-500 border border-rose-500/30 rounded-xl shadow-[0_0_12px_rgba(239,68,68,0.35)] shrink-0">
-            <TrendingDown className="h-5 w-5" />
-          </div>
+      <div className="bg-[#111216] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-zinc-400">Thặng dư</span>
+          <DollarSign className="h-4 w-4 text-zinc-500 shrink-0" />
         </div>
-      </div>
-
-      <div className="kpi-card-blue p-6 flex flex-col justify-between min-h-[120px] text-left">
-        <div className="flex justify-between items-start gap-2">
-          <div className="space-y-1 flex-1 min-w-0">
-            <span className="text-[10px] font-black text-blue-400 text-glow-blue uppercase tracking-widest block">Thặng Dư</span>
-            <span className="text-xl font-black text-blue-400 text-glow-blue tracking-tight block">{formatVND(netValue)}</span>
-            <div className="flex items-center gap-1 select-none">
-              <span className={`text-[9px] font-black ${
-                netChange > 0 ? 'text-emerald-400' : netChange < 0 ? 'text-rose-500' : 'text-amber-500'
-              }`}>
-                {netChange > 0 ? `↑ +${netChange}%` : netChange < 0 ? `↓ ${netChange}%` : '0%'} so với tháng trước
-              </span>
-            </div>
-          </div>
-          <div className="p-2 bg-blue-500/10 text-blue-400 border border-blue-500/30 rounded-xl shadow-[0_0_12px_rgba(59,130,246,0.35)] shrink-0">
-            <DollarSign className="h-5 w-5" />
-          </div>
+        <div className="space-y-1">
+          <span className={`text-xl font-bold tracking-tight tabular-nums block leading-none ${netValue >= 0 ? 'text-zinc-100' : 'text-rose-400'}`}>{formatVND(netValue)}</span>
+          <span className={`text-[11px] font-medium block ${
+            netChange > 0 ? 'text-emerald-400' : netChange < 0 ? 'text-rose-400' : 'text-zinc-500'
+          }`}>
+            {netChange > 0 ? `+${netChange}%` : `${netChange}%`} so với tháng trước
+          </span>
         </div>
       </div>
     </div>

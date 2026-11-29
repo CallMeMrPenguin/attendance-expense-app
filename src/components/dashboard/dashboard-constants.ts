@@ -34,32 +34,32 @@ export interface DashboardTabProps {
   setActiveTab: (tab: 'dashboard' | 'flow' | 'saving' | 'schedule' | 'settings') => void;
 }
 
-// 24 Color Choices for up to 12 Pairs (Multi-month or Multi-year comparison)
+// Subtle, legible color pairs for dark mode charts
 export const COLOR_PAIRS = [
-  { income: '#10b981', expense: '#ef4444' }, // Month 1: Green / Red
-  { income: '#06b6d4', expense: '#f59e0b' }, // Month 2: Cyan / Amber
-  { income: '#a855f7', expense: '#ec4899' }, // Month 3: Purple / Pink
-  { income: '#3b82f6', expense: '#f43f5e' }, // Month 4: Blue / Rose
-  { income: '#34d399', expense: '#ff7849' }, // Month 5: Emerald / Orange
-  { income: '#8b5cf6', expense: '#fb7185' }, // Month 6: Indigo / Coral
-  { income: '#0ea5e9', expense: '#e11d48' }, // Month 7: Sky / Crimson
-  { income: '#2dd4bf', expense: '#d97706' }, // Month 8: Teal / Gold
-  { income: '#6366f1', expense: '#f43f5e' }, // Month 9: Violet / Magenta
-  { income: '#14b8a6', expense: '#e11d48' }, // Month 10: Jade / Ruby
-  { income: '#84cc16', expense: '#c084fc' }, // Month 11: Lime / Lavender
-  { income: '#0284c7', expense: '#ff5252' }  // Month 12: DeepSky / BrightRed
+  { income: '#34d399', expense: '#fb7185' },
+  { income: '#38bdf8', expense: '#fbbf24' },
+  { income: '#818cf8', expense: '#fb923c' },
+  { income: '#2dd4bf', expense: '#f472b6' },
+  { income: '#60a5fa', expense: '#f87171' },
+  { income: '#a78bfa', expense: '#f59e0b' },
+  { income: '#22d3ee', expense: '#e11d48' },
+  { income: '#4ade80', expense: '#fdba74' },
+  { income: '#6366f1', expense: '#f43f5e' },
+  { income: '#14b8a6', expense: '#fb923c' },
+  { income: '#93c5fd', expense: '#fda4af' },
+  { income: '#0ea5e9', expense: '#ef4444' }
 ];
 
 export const getCategoryColor = (name: string, isExpense: boolean): string => {
   if (isExpense) {
-    const colors = ['#f59e0b', '#3b82f6', '#ec4899', '#a855f7', '#f43f5e', '#64748b', '#e11d48', '#0ea5e9', '#0d9488'];
+    const colors = ['#f59e0b', '#60a5fa', '#fb7185', '#818cf8', '#f87171', '#94a3b8', '#fb923c', '#38bdf8', '#2dd4bf'];
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
       hash = name.charCodeAt(i) + ((hash << 5) - hash);
     }
     return colors[Math.abs(hash) % colors.length];
   } else {
-    const colors = ['#10b981', '#06b6d4', '#8b5cf6', '#f59e0b', '#3b82f6', '#ec4899'];
+    const colors = ['#34d399', '#38bdf8', '#818cf8', '#fbbf24', '#60a5fa', '#2dd4bf'];
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
       hash = name.charCodeAt(i) + ((hash << 5) - hash);

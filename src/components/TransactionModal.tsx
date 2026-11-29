@@ -211,36 +211,36 @@ export default function TransactionModal({
   };
 
   return createPortal(
-    <div className="fixed inset-0 bg-[#070911]/90 z-[99999] flex items-center justify-center p-4 overflow-hidden pointer-events-auto animate-mac-backdrop text-slate-100">
+    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 overflow-hidden pointer-events-auto animate-mac-backdrop text-zinc-100">
       <div 
-        className="bg-[#0f1320] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-modal"
+        className="bg-[#111216] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-slate-200 cursor-pointer"
+          className="absolute top-4 right-4 text-zinc-400 hover:text-white cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <h3 className="text-sm font-black text-indigo-400 tracking-wider uppercase mb-5">Ghi Nhận Giao Dịch</h3>
+        <h3 className="text-base font-semibold text-white mb-5">Ghi nhận giao dịch</h3>
 
         {/* Tab switch inside modal */}
-        <div className="relative flex bg-[#0d1018] p-1 rounded-xl border border-white/10 text-xs shrink-0 font-bold select-none w-full mb-5">
+        <div className="relative flex bg-[#09090b] p-1 rounded-xl border border-white/[0.08] text-xs shrink-0 font-medium select-none w-full mb-5">
           {/* Sliding pill background */}
           <div
             className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${
               modalTxType === 'expense'
-                ? 'bg-rose-500 shadow-[0_0_14px_rgba(239,68,68,0.4)]'
+                ? 'bg-rose-600'
                 : modalTxType === 'income'
-                ? 'bg-emerald-500 shadow-[0_0_14px_rgba(16,185,129,0.4)]'
+                ? 'bg-emerald-600'
                 : modalTxType === 'saving'
-                ? 'bg-blue-500 shadow-[0_0_14px_rgba(59,130,246,0.4)]'
-                : 'bg-cyan-500 shadow-[0_0_14px_rgba(6,182,212,0.4)]'
+                ? 'bg-indigo-600'
+                : 'bg-sky-600'
             }`}
             style={{
-              left: `calc( (100% / 4) * ${modalTxType === 'expense' ? 0 : modalTxType === 'income' ? 1 : modalTxType === 'saving' ? 2 : 3} + 1px )`,
-              width: 'calc( (100% / 4) - 4px )',
+              left: `calc( (100% / 4) * ${modalTxType === 'expense' ? 0 : modalTxType === 'income' ? 1 : modalTxType === 'saving' ? 2 : 3} + 4px )`,
+              width: 'calc( (100% / 4) - 8px )',
             }}
           />
           <button
@@ -249,8 +249,8 @@ export default function TransactionModal({
               setModalTxType('expense');
               setModalCategory(expenseCategories[0] || 'Ăn uống');
             }}
-            className={`relative z-10 flex-1 py-1.5 text-[10px] font-black tracking-wider uppercase rounded-lg transition-colors cursor-pointer text-center ${
-              modalTxType === 'expense' ? 'text-white font-black' : 'text-slate-400 hover:text-white'
+            className={`relative z-10 flex-1 py-1.5 text-[11px] rounded-lg transition-colors cursor-pointer text-center ${
+              modalTxType === 'expense' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Chi tiêu
@@ -261,8 +261,8 @@ export default function TransactionModal({
               setModalTxType('income');
               setModalCategory(incomeCategories[0] || 'Lương');
             }}
-            className={`relative z-10 flex-1 py-1.5 text-[10px] font-black tracking-wider uppercase rounded-lg transition-colors cursor-pointer text-center ${
-              modalTxType === 'income' ? 'text-white font-black' : 'text-slate-400 hover:text-white'
+            className={`relative z-10 flex-1 py-1.5 text-[11px] rounded-lg transition-colors cursor-pointer text-center ${
+              modalTxType === 'income' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Thu nhập
@@ -273,8 +273,8 @@ export default function TransactionModal({
               setModalTxType('saving');
               setModalCategory('Khác');
             }}
-            className={`relative z-10 flex-1 py-1.5 text-[10px] font-black tracking-wider uppercase rounded-lg transition-colors cursor-pointer text-center ${
-              modalTxType === 'saving' ? 'text-white font-black' : 'text-slate-400 hover:text-white'
+            className={`relative z-10 flex-1 py-1.5 text-[11px] rounded-lg transition-colors cursor-pointer text-center ${
+              modalTxType === 'saving' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Tiết kiệm
@@ -285,8 +285,8 @@ export default function TransactionModal({
               setModalTxType('exchange');
               setModalCategory('Trao đổi');
             }}
-            className={`relative z-10 flex-1 py-1.5 text-[10px] font-black tracking-wider uppercase rounded-lg transition-colors cursor-pointer text-center ${
-              modalTxType === 'exchange' ? 'text-white font-black' : 'text-slate-400 hover:text-white'
+            className={`relative z-10 flex-1 py-1.5 text-[11px] rounded-lg transition-colors cursor-pointer text-center ${
+              modalTxType === 'exchange' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Trao đổi
@@ -297,13 +297,13 @@ export default function TransactionModal({
           {/* Row 1: Description Input (for income/expense) OR Saving Fund selection (for saving) */}
           <div className={modalTxType === 'saving' ? 'hidden' : 'block'}>
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Mô tả giao dịch</label>
+              <label className="text-xs font-medium text-zinc-400">Mô tả</label>
               <input
                 type="text"
                 placeholder="Ví dụ: Ăn trưa, Nhận lương tháng..."
                 value={modalDesc}
                 onChange={(e) => setModalDesc(e.target.value)}
-                className="w-full bg-[#0d1018] border border-white/10 text-xs font-bold text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
                 required={modalTxType !== 'saving'}
               />
             </div>
@@ -312,7 +312,7 @@ export default function TransactionModal({
           <div className={modalTxType === 'saving' ? 'block' : 'hidden'}>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Quỹ tiết kiệm</label>
+                <label className="text-xs font-medium text-zinc-400">Quỹ tiết kiệm</label>
                 <CustomSelect
                   value={modalSavingFund}
                   onChange={(val) => setModalSavingFund(val as any)}
@@ -324,12 +324,12 @@ export default function TransactionModal({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Hành động</label>
+                <label className="text-xs font-medium text-zinc-400">Hành động</label>
                 <CustomSelect
                   value={modalSavingAction}
                   onChange={(val) => setModalSavingAction(val as any)}
                   options={[
-                    { value: 'deposit', label: 'Nạp tiền (Gửi vào)' },
+                    { value: 'deposit', label: 'Nạp tiền' },
                     { value: 'withdraw', label: 'Rút tiền' }
                   ]}
                 />
@@ -340,19 +340,19 @@ export default function TransactionModal({
           {/* Amount & Date Grid */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Số tiền (đ)</label>
+              <label className="text-xs font-medium text-zinc-400">Số tiền (đ)</label>
               <input
                 type="text"
                 placeholder="Nhập số tiền..."
                 value={formatNumberDots(modalAmount)}
                 onChange={(e) => setModalAmount(parseNumberDots(e.target.value) ? parseNumberDots(e.target.value).toString() : '')}
-                className="w-full bg-[#0d1018] border border-white/10 text-xs font-bold text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600 tabular-nums"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Ngày ghi nhận</label>
+              <label className="text-xs font-medium text-zinc-400">Ngày ghi nhận</label>
               <CustomDatePicker
                 value={modalDate}
                 onChange={setModalDate}
@@ -362,13 +362,8 @@ export default function TransactionModal({
 
           {/* Row 3: Category dropdown (hidden for saving) */}
           <div className={modalTxType !== 'saving' ? 'block space-y-3' : 'hidden'}>
-            {modalTxType === 'exchange' && (
-              <div className="p-2.5 bg-cyan-500/10 border border-cyan-500/25 rounded-xl text-xs text-cyan-300 font-semibold">
-                Giao dịch loại Trao đổi không tính vào Tổng Thu nhập hay Tổng Chi tiêu.
-              </div>
-            )}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">Danh mục</label>
+              <label className="text-xs font-medium text-zinc-400">Danh mục</label>
               <CustomSelect
                 value={modalCategory}
                 onChange={setModalCategory}
@@ -376,19 +371,16 @@ export default function TransactionModal({
               />
             </div>
 
-            {/* Recurring toggle box */}
+            {/* Recurring toggle */}
             <div 
               onClick={() => setIsRecurring(!isRecurring)} 
-              className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
+              className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer ${
                 isRecurring 
-                  ? 'bg-indigo-500/15 border-indigo-500/40 text-white shadow-sm' 
-                  : 'bg-[#0d1018] border-white/10 text-slate-400 hover:border-white/20'
+                  ? 'bg-indigo-500/10 border-indigo-500/30 text-white' 
+                  : 'bg-white/[0.02] border-white/[0.08] text-zinc-400 hover:border-white/15'
               }`}
             >
-              <div className="flex flex-col text-left">
-                <span className="text-xs font-extrabold text-white">Giao dịch Cố định (Hằng tháng)</span>
-                <span className="text-[9.5px] text-slate-400">Tự động cộng/trừ số tiền này cho các tháng tiếp theo</span>
-              </div>
+              <span className="text-xs font-medium text-zinc-200">Giao dịch cố định hằng tháng</span>
               <input 
                 type="checkbox" 
                 checked={isRecurring} 
@@ -401,9 +393,9 @@ export default function TransactionModal({
           {/* Submit */}
           <button
             type="submit"
-            className="w-full py-3 bg-[#5c36f5] hover:bg-[#7351f7] text-white font-extrabold text-xs rounded-xl shadow-[0_4px_12px_rgba(92,54,245,0.3)] transition-all hover:scale-[1.02] cursor-pointer mt-4"
+            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs rounded-xl transition-colors cursor-pointer mt-2"
           >
-            Lưu Giao Dịch
+            Lưu giao dịch
           </button>
         </form>
       </div>

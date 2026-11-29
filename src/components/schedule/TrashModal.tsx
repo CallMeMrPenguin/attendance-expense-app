@@ -149,7 +149,7 @@ export const TrashModal: React.FC<TrashModalProps> = ({
 
         return (
           <div className="flex items-center gap-2 justify-end">
-            <button
+              <button
               type="button"
               disabled={isRestoring || isDeleting}
               onClick={async () => {
@@ -160,11 +160,11 @@ export const TrashModal: React.FC<TrashModalProps> = ({
                   setRestoringId(null);
                 }
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#5c36f5] hover:bg-[#7351f7] text-white text-xs font-black transition-all shadow-[0_0_12px_rgba(92,54,245,0.4)] active:scale-95 cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
               title="Khôi phục lại vào hệ thống"
             >
               <RotateCcw className={`w-3.5 h-3.5 ${isRestoring ? 'animate-spin' : ''}`} />
-              <span>Khôi Phục</span>
+              <span>Khôi phục</span>
             </button>
 
             <button
@@ -180,8 +180,8 @@ export const TrashModal: React.FC<TrashModalProps> = ({
                   }
                 }
               }}
-              className="p-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 hover:text-white transition-all cursor-pointer disabled:opacity-50"
-              title="Xóa vĩnh viễn ngay lập tức"
+              className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+              title="Xóa vĩnh viễn"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
@@ -200,22 +200,20 @@ export const TrashModal: React.FC<TrashModalProps> = ({
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-4xl bg-[#0c0f1e] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col text-left animate-mac-dropdown">
+      <div className="relative w-full max-w-4xl bg-[#111216] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col text-left animate-mac-dropdown">
         {/* Header Bar */}
-        <div className="flex items-start justify-between pb-4 border-b border-white/10 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 shadow-[0_0_14px_rgba(244,63,94,0.3)]">
-              <Trash2 className="w-5 h-5" />
-            </div>
+        <div className="flex items-start justify-between pb-4 shrink-0">
+          <div className="flex items-center gap-2.5">
+            <Trash2 className="w-5 h-5 text-rose-400 shrink-0" />
             <div>
-              <h2 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                Thùng Rác & Đã Xóa Gần Đây
-                <span className="text-xs font-black px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
-                  {trashItems.length} mục
+              <h2 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+                Thùng rác
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/[0.06] text-zinc-300">
+                  {trashItems.length}
                 </span>
               </h2>
-              <p className="text-xs text-slate-400 font-medium mt-0.5">
-                Các mục xóa nhầm sẽ được lưu giữ an toàn 30 ngày. Hệ thống tự động dọn dẹp vĩnh viễn sau 30 ngày.
+              <p className="text-xs text-zinc-400 mt-0.5">
+                Lưu trữ tối đa 30 ngày trước khi tự động xóa.
               </p>
             </div>
           </div>
@@ -229,14 +227,14 @@ export const TrashModal: React.FC<TrashModalProps> = ({
                     onEmptyTrash();
                   }
                 }}
-                className="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 hover:text-white text-xs font-black transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 hover:text-white text-xs font-medium transition-colors cursor-pointer"
               >
-                Dọn Sạch Thùng Rác
+                Dọn sạch
               </button>
             )}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-white/[0.08] text-zinc-400 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -244,19 +242,19 @@ export const TrashModal: React.FC<TrashModalProps> = ({
         </div>
 
         {/* Tab Filters */}
-        <div className="flex items-center gap-2 my-4 select-none shrink-0 overflow-x-auto pb-1">
+        <div className="flex items-center gap-1.5 mb-4 select-none shrink-0 overflow-x-auto pb-1">
           {[
-            { id: 'all', label: 'Tất Cả' },
-            { id: 'schedule', label: 'Lịch Trình & Ca Dạy' },
-            { id: 'transaction', label: 'Giao Dịch Thu Chi' },
+            { id: 'all', label: 'Tất cả' },
+            { id: 'schedule', label: 'Lịch trình & Ca dạy' },
+            { id: 'transaction', label: 'Giao dịch thu chi' },
           ].map(tab => (
             <button
               key={tab.id}
               onClick={() => setFilterType(tab.id as any)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer border ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 filterType === tab.id
-                  ? 'bg-[#5c36f5] text-white border-white/20 shadow-[0_0_12px_rgba(92,54,245,0.4)]'
-                  : 'bg-[#121624] text-slate-400 border-white/5 hover:text-white hover:bg-[#1a2035]'
+                  ? 'bg-[#27272a] text-white'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
               }`}
             >
               {tab.label}
@@ -274,28 +272,11 @@ export const TrashModal: React.FC<TrashModalProps> = ({
             searchPlaceholder="Tìm theo tên mục..."
             emptyMessage={
               <div className="flex flex-col items-center justify-center py-14 text-center">
-                <AlertCircle className="w-8 h-8 text-slate-500 mb-2" />
-                <span className="text-sm font-bold text-slate-400">Thùng rác hiện đang trống</span>
-                <span className="text-xs text-slate-500 mt-1">
-                  Mọi lịch trình hoặc ca dạy bị xóa sẽ được lưu tại đây trong 30 ngày để khôi phục khi cần.
-                </span>
+                <AlertCircle className="w-7 h-7 text-zinc-500 mb-2" />
+                <span className="text-sm font-medium text-zinc-400">Thùng rác trống</span>
               </div>
             }
           />
-        </div>
-
-        {/* Footer info note */}
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 shrink-0">
-          <span className="flex items-center gap-1.5 text-slate-400 text-[11px]">
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
-            Khi bấm "Khôi Phục", lịch trình và ca dạy sẽ quay trở lại bảng lịch ngay lập tức với đầy đủ số ca và thông tin học phí.
-          </span>
-          <button
-            onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-extrabold text-xs transition-colors cursor-pointer shrink-0"
-          >
-            Đóng
-          </button>
         </div>
       </div>
     </div>
