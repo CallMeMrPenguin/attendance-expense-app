@@ -9,7 +9,7 @@ export const RadialProgress: React.FC<RadialProgressProps> = ({ percentage, colo
   const radius = 34;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (circumference * percentage) / 100;
-  const strokeColor = color === 'emerald' ? '#34d399' : '#38bdf8';
+  const strokeColor = color === 'emerald' ? '#10b981' : '#0ea5e9';
 
   return (
     <div className="relative w-18 h-18 flex items-center justify-center shrink-0">
@@ -18,7 +18,7 @@ export const RadialProgress: React.FC<RadialProgressProps> = ({ percentage, colo
           cx="40"
           cy="40"
           r={radius}
-          className="stroke-white/[0.06]"
+          className="stroke-zinc-200 dark:stroke-white/[0.06]"
           strokeWidth="6"
           fill="transparent"
         />
@@ -35,7 +35,7 @@ export const RadialProgress: React.FC<RadialProgressProps> = ({ percentage, colo
           style={{ transition: 'stroke-dashoffset 0.5s ease' }}
         />
       </svg>
-      <span className="absolute text-xs font-bold text-zinc-100 tracking-tight tabular-nums">{percentage}%</span>
+      <span className="absolute text-xs font-bold text-zinc-900 dark:text-zinc-100 tracking-tight tabular-nums">{percentage}%</span>
     </div>
   );
 };

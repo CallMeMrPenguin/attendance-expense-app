@@ -159,18 +159,18 @@ export function checkOverlaps(
 
 // Generate color by student name deterministically (using FNV-1a for high distribution to avoid color collisions)
 export function getStudentColor(studentName: string): string {
-  if (!studentName) return '#7c3aed';
+  if (!studentName) return '#6366f1';
   const palette = [
-    '#7c3aed', // Vivid Purple Violet
+    '#6366f1', // Indigo
     '#0ea5e9', // Sky Blue
     '#10b981', // Emerald Green
     '#f59e0b', // Amber Gold
-    '#ec4899', // Hot Pink
-    '#06b6d4', // Cyan Teal
-    '#f97316', // Bright Orange
-    '#84cc16', // Lime Green
-    '#a78bfa', // Lavender
-    '#fb7185', // Rose Red
+    '#ec4899', // Pink
+    '#14b8a6', // Teal
+    '#f97316', // Orange
+    '#8b5cf6', // Violet
+    '#06b6d4', // Cyan
+    '#f43f5e', // Rose
   ];
   
   let hash = 2166136261;

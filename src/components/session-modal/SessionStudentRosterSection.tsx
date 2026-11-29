@@ -39,11 +39,11 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
 }) => {
   return (
     <div className="space-y-4 pt-2">
-      <div className="p-4 bg-white/[0.02] rounded-xl border border-white/[0.08] space-y-4">
+      <div className="p-4 bg-zinc-50 dark:bg-white/[0.02] rounded-xl border border-zinc-200 dark:border-white/[0.08] space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-indigo-400" />
-            <span className="text-xs font-semibold text-zinc-200">
+            <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
               Sĩ số & Học phí
             </span>
           </div>
@@ -57,7 +57,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
         {/* Class base configs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="text-xs font-medium text-zinc-400">
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
               Sĩ số lớp
             </label>
             <input
@@ -65,12 +65,12 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
               min={1}
               value={originalStudentCount}
               onChange={(e) => onOriginalCountChange(parseInt(e.target.value) || 1)}
-              className="w-full px-3 py-2 bg-[#09090b] border border-white/10 rounded-xl text-xs font-medium text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-xs font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-medium text-zinc-400">
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
               Học phí / 1 HS (đ)
             </label>
             <input
@@ -78,7 +78,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
               value={pricePerStudent ? formatNumberDots(pricePerStudent) : ''}
               onChange={(e) => onPricePerStudentChange(e.target.value)}
               placeholder="VD: 100.000"
-              className="w-full px-3 py-2 bg-[#09090b] border border-white/10 rounded-xl text-xs font-medium text-white focus:outline-none focus:border-indigo-500 tabular-nums"
+              className="w-full px-3 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-xs font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 tabular-nums"
             />
           </div>
         </div>
@@ -98,7 +98,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
                     value={studentNames[idx] || ''}
                     onChange={(e) => onStudentNameIndexChange(idx, e.target.value)}
                     placeholder={`Học sinh ${idx + 1}`}
-                    className="flex-1 px-2.5 py-1.5 bg-[#09090b] border border-white/10 rounded-lg text-xs text-white focus:outline-none focus:border-indigo-500 font-medium"
+                    className="flex-1 px-2.5 py-1.5 bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 font-medium"
                   />
                 </div>
               ))}
@@ -109,7 +109,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
         {/* Attendance for this session */}
         <div className="space-y-3 pt-1">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span className="text-xs font-medium text-zinc-300">
+            <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
               Điểm danh ({formatDateVN(sessionDate)})
             </span>
             
@@ -127,7 +127,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
                 <button
                   type="button"
                   onClick={onQuickResetStudent}
-                  className="px-2 py-1 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 hover:text-white rounded-lg text-[11px] font-medium cursor-pointer transition-colors"
+                  className="px-2 py-1 bg-zinc-200/70 hover:bg-zinc-300/70 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white rounded-lg text-[11px] font-medium cursor-pointer transition-colors"
                   title="Khôi phục cả lớp"
                 >
                   Đầy đủ ({originalStudentCount} HS)
@@ -146,8 +146,8 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
                     onClick={() => onToggleStudentAttendance(sName)}
                     className={`p-2 rounded-lg border cursor-pointer transition-colors flex items-center justify-between select-none ${
                       isPresent
-                        ? 'bg-emerald-500/10 border-emerald-500/30 text-white'
-                        : 'bg-rose-500/10 border-rose-500/30 text-zinc-400'
+                        ? 'bg-emerald-500/15 dark:bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-white'
+                        : 'bg-rose-500/15 dark:bg-rose-500/10 border-rose-500/30 text-zinc-500 dark:text-zinc-400'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
@@ -157,7 +157,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
                         onChange={() => {}}
                         className="h-4 w-4 rounded accent-emerald-500 cursor-pointer pointer-events-none"
                       />
-                      <span className={`text-xs font-medium truncate ${isPresent ? 'text-white' : 'text-zinc-400 line-through'}`}>
+                      <span className={`text-xs font-medium truncate ${isPresent ? 'text-zinc-900 dark:text-white' : 'text-zinc-400 line-through'}`}>
                         {sName}
                       </span>
                     </div>
@@ -179,24 +179,24 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
               <button
                 type="button"
                 onClick={() => onStudentCountChange(studentCount - 1)}
-                className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] font-semibold text-sm flex items-center justify-center cursor-pointer transition-colors text-white"
+                className="w-8 h-8 rounded-lg bg-zinc-200/70 hover:bg-zinc-300/70 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] font-semibold text-sm flex items-center justify-center cursor-pointer transition-colors text-zinc-800 dark:text-white"
               >
                 -
               </button>
-              <div className="px-3 py-1.5 min-w-[60px] text-center font-semibold text-xs bg-[#09090b] border border-white/10 rounded-lg text-white tabular-nums">
+              <div className="px-3 py-1.5 min-w-[60px] text-center font-semibold text-xs bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg text-zinc-900 dark:text-white tabular-nums">
                 {studentCount} HS
               </div>
               <button
                 type="button"
                 onClick={() => onStudentCountChange(studentCount + 1)}
-                className="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] font-semibold text-sm flex items-center justify-center cursor-pointer transition-colors text-white"
+                className="w-8 h-8 rounded-lg bg-zinc-200/70 hover:bg-zinc-300/70 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] font-semibold text-sm flex items-center justify-center cursor-pointer transition-colors text-zinc-800 dark:text-white"
               >
                 +
               </button>
             </div>
 
             <div className="flex-1 text-right tabular-nums">
-              <span className="text-[11px] text-zinc-400 block">Học phí ca này</span>
+              <span className="text-[11px] text-zinc-500 dark:text-zinc-400 block">Học phí ca này</span>
               <span className="text-sm font-semibold text-emerald-400">
                 {formatVND(Number(price) || 0)}
               </span>

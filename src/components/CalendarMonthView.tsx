@@ -1,5 +1,6 @@
 import React from 'react';
-import { DAYS, getEndTime, formatCleanTimeString, formatVND, getStudentColor, Session } from '@/lib/utils';
+import { DAYS, getEndTime, formatCleanTimeString, getStudentColor, Session } from '@/lib/utils';
+import { useTheme } from '@/context/ThemeContext';
 import { Plus } from 'lucide-react';
 
 interface CalendarMonthViewProps {
@@ -45,50 +46,74 @@ function hexToHSL(hex: string) {
   };
 }
 
-// Design helper to generate premium colored shades based on time, status and native hex color
-export function getPremiumVioletStyle(timeStr: string, status: string, hexColor: string = '#6366f1') {
-  if (status === 'Hủy') {
-    return {
-      bg: 'rgba(161, 161, 170, 0.05)',
-      border: 'rgba(161, 161, 170, 0.16)',
-      innerBorder: 'rgba(161, 161, 170, 0.12)',
-      color: '#71717a',
-      titleColor: '#71717a',
-      priceColor: '#71717a',
-      shadow: 'none',
-      opacity: '1'
-    };
-  }
-
-  const { h: hue, s: initialSat, l: initialLight } = hexToHSL(hexColor);
+// Design helper to generate high-contrast, color-distinct styles for Dark & Light modes
+export function getPremiumVioletStyle(timeStr: string, status: string, hexColor: string = '#6366f1', isDark: boolean = true) {
+  const { h: hue, s: initialSat } = hexToHSL(hexColor);
+  const sat = Math.min(82, Math.max(58, initialSat));
   const isDone = status === 'Đã dạy' || status === 'Đã làm';
+  const isCancel = status === 'Hủy';
 
-  if (isDone) {
-    const sat = Math.max(28, Math.round(initialSat * 0.42));
+  if (isCancel) {
+    return isDark
+      ? {
+          bg: 'rgba(244, 63, 94, 0.08)',
+          border: 'rgba(244, 63, 94, 0.28)',
+          accent: '#f43f5e',
+          dot: '#fb7185',
+          color: '#a1a1aa',
+          titleColor: '#d4d4d8',
+        }
+      : {
+          bg: 'rgba(244, 63, 94, 0.07)',
+          border: 'rgba(225, 29, 72, 0.25)',
+          accent: '#e11d48',
+          dot: '#e11d48',
+          color: '#71717a',
+          titleColor: '#52525b',
+        };
+  }
+
+  if (isDark) {
+    if (isDone) {
+      return {
+        bg: `hsla(${hue}, ${sat}%, 48%, 0.18)`,
+        border: `hsla(${hue}, ${sat}%, 60%, 0.36)`,
+        accent: `hsl(${hue}, ${sat}%, 64%)`,
+        dot: `hsl(${hue}, ${sat}%, 68%)`,
+        color: '#e4e4e7',
+        titleColor: '#ffffff',
+      };
+    }
+
     return {
-      bg: `hsla(${hue}, ${sat}%, 42%, 0.08)`,
-      border: `hsla(${hue}, ${sat}%, 52%, 0.24)`,
-      innerBorder: `hsla(${hue}, ${sat}%, 52%, 0.15)`,
-      color: '#a1a1aa',
-      titleColor: '#d4d4d8',
-      priceColor: '#a1a1aa',
-      shadow: 'none',
-      opacity: '1'
+      bg: `hsla(${hue}, ${sat}%, 52%, 0.24)`,
+      border: `hsla(${hue}, ${sat}%, 64%, 0.50)`,
+      accent: `hsl(${hue}, ${sat}%, 68%)`,
+      dot: `hsl(${hue}, ${sat}%, 72%)`,
+      color: `hsl(${hue}, 82%, 86%)`,
+      titleColor: '#ffffff',
     };
   }
 
-  const sat = Math.min(72, Math.max(48, initialSat));
-  const lightness = Math.min(64, Math.max(48, initialLight));
+  // Light Mode: crisp vibrant pastel cards with strong accent border & high-contrast ink text
+  if (isDone) {
+    return {
+      bg: `hsl(${hue}, ${Math.min(78, Math.max(52, sat))}%, 94%)`,
+      border: `hsla(${hue}, ${sat}%, 42%, 0.26)`,
+      accent: `hsl(${hue}, ${sat}%, 46%)`,
+      dot: `hsl(${hue}, ${sat}%, 46%)`,
+      color: '#3f3f46',
+      titleColor: '#09090b',
+    };
+  }
 
   return {
-    bg: `hsla(${hue}, ${sat}%, ${lightness}%, 0.14)`,
-    border: `hsla(${hue}, ${sat}%, ${lightness}%, 0.45)`,
-    innerBorder: `hsla(${hue}, ${sat}%, ${lightness}%, 0.25)`,
-    color: `hsla(${hue}, 65%, 80%, 0.92)`,
-    titleColor: '#f4f4f5',
-    priceColor: `hsla(${hue}, 65%, 80%, 0.92)`,
-    shadow: 'none',
-    opacity: '1'
+    bg: `hsl(${hue}, ${Math.min(86, Math.max(60, sat))}%, 91%)`,
+    border: `hsla(${hue}, ${sat}%, 42%, 0.36)`,
+    accent: `hsl(${hue}, ${sat}%, 44%)`,
+    dot: `hsl(${hue}, ${sat}%, 44%)`,
+    color: `hsl(${hue}, 65%, 28%)`,
+    titleColor: '#09090b',
   };
 }
 
@@ -98,6 +123,7 @@ export default function CalendarMonthView({
   onSessionClick,
   onAddSessionOnDate,
 }: CalendarMonthViewProps) {
+  const { isDark } = useTheme();
   const [year, month] = selectedMonth.split('-').map(Number);
   const headerRef = React.useRef<HTMLDivElement>(null);
   const bodyRef = React.useRef<HTMLDivElement>(null);
@@ -163,9 +189,9 @@ export default function CalendarMonthView({
   };
 
   return (
-    <div className="w-full rounded-2xl overflow-hidden border border-white/[0.08] relative select-none bg-[#111216]">
+    <div className="w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.08] relative select-none bg-white dark:bg-[#111216]">
       {/* 1. Header Scroll Container (Horizontal only, no scrollbar shown) */}
-      <div ref={headerRef} className="w-full overflow-hidden bg-[#15161b] border-b border-white/[0.08]">
+      <div ref={headerRef} className="w-full overflow-hidden bg-zinc-50 dark:bg-[#15161b] border-b border-zinc-200 dark:border-white/[0.08]">
         <div className="min-w-[1000px] grid grid-cols-7 select-none">
           {DAYS.map((day, idx) => {
             const isWeekend = idx === 5 || idx === 6;
@@ -173,7 +199,7 @@ export default function CalendarMonthView({
               <div
                 key={day}
                 className={`py-3 text-center text-xs font-semibold ${
-                  isWeekend ? 'text-rose-400/80' : 'text-zinc-400'
+                  isWeekend ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-600 dark:text-zinc-300'
                 }`}
               >
                 {day}
@@ -184,16 +210,16 @@ export default function CalendarMonthView({
       </div>
 
       {/* 2. Body Scroll Container (Vertical and Horizontal scrollable) */}
-      <div ref={bodyRef} onScroll={handleScroll} className="w-full overflow-auto max-h-[620px] bg-[#0d0e12]">
+      <div ref={bodyRef} onScroll={handleScroll} className="w-full overflow-auto max-h-[620px] bg-zinc-100 dark:bg-[#0d0e12]">
         <div className="min-w-[1000px] relative">
           {/* Days Grid */}
-          <div className="grid grid-cols-7 gap-[1px] bg-white/[0.06]">
+          <div className="grid grid-cols-7 gap-[1px] bg-zinc-200 dark:bg-white/[0.08]">
             {cells.map((cell) => {
               if (!cell.inMonth) {
                 return (
                   <div
                     key={`empty-${cell.index}`}
-                    className="bg-[#0d0e12] min-h-[150px]"
+                    className="bg-zinc-50 dark:bg-[#0d0e12] min-h-[150px]"
                   />
                 );
               }
@@ -213,8 +239,8 @@ export default function CalendarMonthView({
                   onContextMenu={(e) => handleContextMenu(e, dateStr)}
                   className={`min-h-[155px] p-2.5 transition-colors flex flex-col gap-1.5 relative ${
                     cellIsToday
-                      ? 'bg-[#161822] ring-1 ring-inset ring-indigo-500/60 z-10'
-                      : 'bg-[#111216] hover:bg-[#15171d]'
+                      ? 'bg-indigo-50/60 dark:bg-[#161822] ring-1 ring-inset ring-indigo-500/70 z-10'
+                      : 'bg-white hover:bg-zinc-50 dark:bg-[#111216] dark:hover:bg-[#16181e]'
                   }`}
                 >
                   {/* Day Number */}
@@ -223,13 +249,13 @@ export default function CalendarMonthView({
                       className={`text-xs font-semibold rounded-full flex items-center justify-center h-6 w-6 tabular-nums ${
                         cellIsToday
                           ? 'bg-indigo-600 text-white'
-                          : 'text-zinc-400'
+                          : 'text-zinc-700 dark:text-zinc-300'
                       }`}
                     >
                       {dayNum}
                     </span>
                     {daySessions.length > 0 && (
-                      <span className="text-[10px] font-medium text-zinc-500 tabular-nums">
+                      <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
                         {daySessions.length}
                       </span>
                     )}
@@ -240,7 +266,7 @@ export default function CalendarMonthView({
                     {daySessions.map((s, sIdx) => {
                       const startTime = formatCleanTimeString(s.time);
                       const endTime = getEndTime(startTime, s.duration);
-                      const vStyle = getPremiumVioletStyle(s.time, s.status, s.color || getStudentColor(s.student_name));
+                      const vStyle = getPremiumVioletStyle(s.time, s.status, s.color || getStudentColor(s.student_name), isDark);
                       const isDone = s.status === 'Đã làm' || s.status === 'Đã dạy';
                       const isCancel = s.status === 'Hủy';
 
@@ -248,45 +274,58 @@ export default function CalendarMonthView({
                         <div
                           key={s.id || `session-${dateStr}-${s.time}-${sIdx}`}
                           onClick={() => onSessionClick(s.id)}
-                          className={`session-event-card flex flex-col justify-center px-2.5 py-2 rounded-lg cursor-pointer transition-all border overflow-hidden ${
-                            isCancel ? 'opacity-55 hover:opacity-85' : 'hover:brightness-110'
-                          }`}
+                          className="session-event-card flex flex-col justify-center px-2.5 py-2 rounded-lg cursor-pointer transition-all border overflow-hidden hover:brightness-95 dark:hover:brightness-110"
                           style={{
                             backgroundColor: vStyle.bg,
-                            borderColor: vStyle.border,
-                            borderLeftWidth: '3px',
+                            borderTopColor: vStyle.border,
+                            borderRightColor: vStyle.border,
+                            borderBottomColor: vStyle.border,
+                            borderLeftColor: vStyle.accent,
+                            borderLeftWidth: '3.5px',
                           }}
                         >
-                          <div className="flex items-center justify-between gap-1">
-                            <h4
-                              className={`text-xs font-semibold truncate leading-tight text-left ${
-                                isCancel ? 'line-through text-zinc-500' : ''
-                              }`}
-                              style={{ color: isCancel ? undefined : vStyle.titleColor }}
-                            >
-                              {s.job_name || s.student_name}
-                            </h4>
+                          <div className="flex items-center justify-between gap-1.5">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span
+                                className="h-2 w-2 rounded-full shrink-0"
+                                style={{ backgroundColor: vStyle.dot }}
+                              />
+                              <h4
+                                className={`text-xs font-semibold truncate leading-tight text-left ${
+                                  isCancel ? 'line-through decoration-rose-500/60' : ''
+                                }`}
+                                style={{ color: vStyle.titleColor }}
+                              >
+                                {s.job_name || s.student_name}
+                              </h4>
+                            </div>
                             {(s.student_count ?? 1) < (s.original_student_count ?? (s.student_count ?? 1)) ? (
-                              <span className="text-[9px] font-semibold text-amber-400 shrink-0 tabular-nums">
+                              <span className="text-[9px] font-semibold text-amber-600 dark:text-amber-300 shrink-0 tabular-nums">
                                 {s.student_count}/{s.original_student_count}
                               </span>
                             ) : (s.student_count ?? 1) > 1 ? (
-                              <span className="text-[9px] font-medium text-zinc-400 shrink-0 tabular-nums">
+                              <span className="text-[9px] font-medium text-zinc-600 dark:text-zinc-300 shrink-0 tabular-nums">
                                 {s.student_count} HS
                               </span>
                             ) : null}
                           </div>
 
                           <div className="flex items-center justify-between gap-1.5 mt-1 text-[10px] tabular-nums">
-                            <span style={{ color: vStyle.color }}>
+                            <span className="font-medium" style={{ color: vStyle.color }}>
                               {startTime}-{endTime}
                             </span>
-                            <span className={isDone ? 'text-emerald-400 font-medium' : isCancel ? 'text-rose-400/70' : 'text-zinc-400'}>
+                            <span className={
+                              isDone
+                                ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-1.5 py-0.2 rounded font-semibold'
+                                : isCancel
+                                ? 'text-rose-600 dark:text-rose-300 bg-rose-500/15 px-1.5 py-0.2 rounded font-semibold'
+                                : 'text-amber-700 dark:text-amber-300 font-semibold'
+                            }>
                               {isDone ? 'Xong' : isCancel ? 'Hủy' : 'Chờ'}
                             </span>
                           </div>
                           {s.absent_students && s.absent_students.length > 0 && (
-                            <span className="text-[9px] text-amber-400 font-medium truncate mt-0.5 text-left">
+                            <span className="text-[9px] text-amber-600 dark:text-amber-300 font-medium truncate mt-0.5 text-left">
                               Vắng {s.absent_students.join(', ')}
                             </span>
                           )}
@@ -308,7 +347,7 @@ export default function CalendarMonthView({
             top: contextMenu.y,
             left: contextMenu.x
           }}
-          className="fixed z-[999] bg-[#14151a] border border-white/10 rounded-xl shadow-2xl py-1 min-w-[160px] animate-mac-dropdown"
+          className="fixed z-[999] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl py-1 min-w-[160px] animate-mac-dropdown"
         >
           <button
             onClick={() => {
@@ -317,9 +356,9 @@ export default function CalendarMonthView({
               }
               setContextMenu(null);
             }}
-            className="w-full text-left px-3.5 py-2 text-xs font-medium text-zinc-200 hover:text-white hover:bg-white/[0.06] transition-colors flex items-center gap-2 cursor-pointer"
+            className="w-full text-left px-3.5 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors flex items-center gap-2 cursor-pointer"
           >
-            <Plus className="h-3.5 w-3.5 text-indigo-400" />
+            <Plus className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
             Thêm lịch dạy
           </button>
         </div>

@@ -35,35 +35,35 @@ export const MonthPickerDropdown: React.FC<MonthPickerDropdownProps> = ({
       <button
         type="button"
         onClick={() => setMonthPickerOpen(o => !o)}
-        className="flex items-center gap-2 bg-[#111216] border border-white/[0.08] hover:border-white/20 text-zinc-200 text-xs font-medium rounded-xl px-3.5 py-2 cursor-pointer transition-colors"
+        className="flex items-center gap-2 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 text-zinc-700 dark:text-zinc-200 text-xs font-medium rounded-xl px-3.5 py-2 cursor-pointer transition-colors shadow-sm dark:shadow-none"
       >
-        <CalendarIcon className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
+        <CalendarIcon className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400 shrink-0" />
         <span>
           {chartSelectedMonths.length === 1 
             ? `Tháng ${chartSelectedMonths[0].split('-')[1]}/${chartSelectedMonths[0].split('-')[0]}` 
             : `${chartSelectedMonths.length} tháng`
           }
         </span>
-        <ChevronDown className={`h-3.5 w-3.5 text-zinc-500 transition-transform duration-200 ${monthPickerOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500 transition-transform duration-200 ${monthPickerOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {monthPickerOpen && (
-        <div className="absolute top-full mt-2 right-0 z-50 bg-[#14151a] border border-white/10 rounded-xl p-3 shadow-2xl w-64 animate-mac-dropdown">
+        <div className="absolute top-full mt-2 right-0 z-50 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl p-3 shadow-2xl w-64 animate-mac-dropdown">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-zinc-400">Chọn tháng</span>
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Chọn tháng</span>
             <div className="flex items-center gap-1">
               <button 
                 type="button"
                 onClick={() => setPickerYear(y => y - 1)}
-                className="p-1 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white rounded-lg hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
-              <span className="text-xs font-semibold text-zinc-100 px-1">{pickerYear}</span>
+              <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 px-1">{pickerYear}</span>
               <button 
                 type="button"
                 onClick={() => setPickerYear(y => y + 1)}
-                className="p-1 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-1 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white rounded-lg hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -88,10 +88,10 @@ export const MonthPickerDropdown: React.FC<MonthPickerDropdownProps> = ({
                   onClick={() => toggleChartMonth?.(val)}
                   className={`py-1.5 text-xs font-medium rounded-lg transition-colors ${
                     isFuture
-                      ? 'text-zinc-700 bg-transparent cursor-not-allowed'
+                      ? 'text-zinc-300 dark:text-zinc-700 bg-transparent cursor-not-allowed'
                       : isActive
                         ? 'bg-indigo-600 text-white font-semibold cursor-pointer'
-                        : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white cursor-pointer'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-white cursor-pointer'
                   }`}
                 >
                   {mn}

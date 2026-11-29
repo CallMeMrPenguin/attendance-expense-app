@@ -54,14 +54,14 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
         const totalCount = item.totalCount || 0;
         return (
           <div className="flex items-center gap-1 justify-center select-none" onClick={(e) => e.stopPropagation()}>
-            <span className="text-slate-500 hover:text-slate-300 cursor-grab active:cursor-grabbing p-1" title="Kéo thả dòng để đổi thứ tự">
+            <span className="text-zinc-400 dark:text-slate-500 hover:text-zinc-700 dark:hover:text-slate-300 cursor-grab active:cursor-grabbing p-1" title="Kéo thả dòng để đổi thứ tự">
               <GripVertical className="h-3.5 w-3.5" />
             </span>
             <button
               type="button"
               disabled={item.idx === 0}
               onClick={() => onMoveCategory(item.type, item.idx, 'up')}
-              className="p-1 rounded bg-white/5 hover:bg-indigo-500/20 text-slate-400 hover:text-indigo-300 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer"
+              className="p-1 rounded bg-zinc-100 hover:bg-indigo-500/15 dark:bg-white/5 dark:hover:bg-indigo-500/20 text-zinc-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer"
               title="Di chuyển lên"
             >
               <ChevronUp className="h-3.5 w-3.5" />
@@ -70,7 +70,7 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
               type="button"
               disabled={item.idx === totalCount - 1}
               onClick={() => onMoveCategory(item.type, item.idx, 'down')}
-              className="p-1 rounded bg-white/5 hover:bg-indigo-500/20 text-slate-400 hover:text-indigo-300 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer"
+              className="p-1 rounded bg-zinc-100 hover:bg-indigo-500/15 dark:bg-white/5 dark:hover:bg-indigo-500/20 text-zinc-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-300 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer"
               title="Di chuyển xuống"
             >
               <ChevronDown className="h-3.5 w-3.5" />
@@ -90,12 +90,12 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
           <div className="flex items-center gap-2.5 text-left">
             <span className={`inline-flex p-2 rounded-lg shrink-0 ${
               isIncome
-                ? 'bg-emerald-500/10 text-emerald-400'
-                : 'bg-rose-500/10 text-rose-400'
+                ? 'bg-emerald-500/15 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                : 'bg-rose-500/15 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400'
             }`}>
               <CategoryIcon iconName={item.iconName} className="h-3.5 w-3.5" />
             </span>
-            <span className="font-semibold text-xs text-zinc-100 truncate">
+            <span className="font-semibold text-xs text-zinc-900 dark:text-zinc-100 truncate">
               {item.name}
             </span>
           </div>
@@ -110,7 +110,7 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
         const item = row.original;
         return (
           <div className="flex flex-col justify-center text-left sm:text-center tabular-nums">
-            <span className="text-xs font-semibold text-zinc-100 leading-none">
+            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 leading-none">
               {formatVND(item.actual)}
             </span>
             <span className="text-[11px] font-medium text-zinc-500 leading-none mt-1">
@@ -129,8 +129,8 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
         const isIncome = item.type === 'income';
         return (
           <div className="flex items-center gap-2.5 w-full px-1 min-w-[130px]">
-            <span className="text-[11px] font-medium text-zinc-400 w-8 shrink-0 text-right tabular-nums">{item.pct}%</span>
-            <div className="h-1.5 bg-white/[0.06] rounded-full w-full overflow-hidden">
+            <span className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400 w-8 shrink-0 text-right tabular-nums">{item.pct}%</span>
+            <div className="h-1.5 bg-zinc-200/80 dark:bg-white/[0.06] rounded-full w-full overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{
@@ -140,7 +140,7 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
               />
             </div>
             {item.rawPct > 100 && (
-              <span className={`${isIncome ? 'text-emerald-400' : 'text-rose-400'} text-[10px] font-semibold shrink-0`}>Vượt</span>
+              <span className={`${isIncome ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'} text-[10px] font-semibold shrink-0`}>Vượt</span>
             )}
           </div>
         );
@@ -167,7 +167,7 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
               budget: item.budgetVal,
               keywords: item.keywords || ''
             })}
-            className="h-7 w-7 hover:bg-white/[0.08] rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer mx-auto"
+            className="h-7 w-7 hover:bg-zinc-200/70 dark:hover:bg-white/[0.08] rounded-lg flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer mx-auto"
             title="Chỉnh sửa danh mục"
           >
             <Edit2 className="h-3.5 w-3.5" />
@@ -255,8 +255,8 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
             onClick={() => onAddCategory(type)}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
               isIncome
-                ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400'
-                : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-400'
+                ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-400'
+                : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-400'
             }`}
           >
             <Plus className="h-3.5 w-3.5" />
@@ -274,7 +274,7 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
       <div className="space-y-6">
         <div className="space-y-3">
           <div className="flex items-center justify-between px-1">
-            <h3 className="text-sm font-semibold text-zinc-100">Danh mục thu nhập</h3>
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Danh mục thu nhập</h3>
           </div>
           {renderCategoryTable('income')}
         </div>
@@ -292,7 +292,7 @@ export const FlowCategoryGrid: React.FC<FlowCategoryGridProps> = ({
       {/* Right Column: Expense budget block */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-sm font-semibold text-zinc-100">Danh mục chi tiêu</h3>
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Danh mục chi tiêu</h3>
         </div>
         {renderCategoryTable('expense')}
       </div>

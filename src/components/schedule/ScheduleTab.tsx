@@ -307,7 +307,7 @@ export default function ScheduleTab({
       <section className="flex-grow flex flex-col min-h-[480px]">
         {/* Toolbar & View Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4 select-none shrink-0">
-          <h3 className="text-sm font-semibold text-zinc-200">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-200">
             {currentView === 'stats' ? 'Thống kê theo lớp' : 'Lịch dạy'}
           </h3>
 
@@ -326,13 +326,13 @@ export default function ScheduleTab({
               <button
                 type="button"
                 onClick={onOpenTrash}
-                className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-[#111216] hover:bg-[#191b22] text-zinc-300 hover:text-white font-medium text-xs rounded-xl border border-white/[0.08] transition-colors cursor-pointer select-none"
+                className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-100 dark:bg-[#111216] dark:hover:bg-[#191b22] text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white font-medium text-xs rounded-xl border border-zinc-200 dark:border-white/[0.08] transition-colors cursor-pointer select-none"
                 title="Mục đã xóa trong 30 ngày"
               >
-                <Trash2 className="h-3.5 w-3.5 text-zinc-400" />
+                <Trash2 className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
                 <span>Thùng rác</span>
                 {typeof trashCount === 'number' && trashCount > 0 && (
-                  <span className="text-[11px] font-semibold text-rose-400 tabular-nums">
+                  <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400 tabular-nums">
                     ({trashCount})
                   </span>
                 )}
@@ -343,20 +343,20 @@ export default function ScheduleTab({
             <div className="relative" data-picker>
               <button
                 onClick={() => { setMonthPickerOpen(o => !o); setPickerYear(parseInt(selectedMonth.split('-')[0])); }}
-                className="flex items-center gap-2 bg-[#111216] border border-white/[0.08] hover:border-white/20 text-zinc-100 text-xs font-medium rounded-xl px-3 py-1.5 cursor-pointer transition-colors"
+                className="flex items-center gap-2 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 text-zinc-900 dark:text-zinc-100 text-xs font-medium rounded-xl px-3 py-1.5 cursor-pointer transition-colors"
               >
-                <CalendarIcon className="h-3.5 w-3.5 text-zinc-400 shrink-0" />
+                <CalendarIcon className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400 shrink-0" />
                 <span className="font-semibold">
                   {(() => { const [y, m] = selectedMonth.split('-'); return ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'][parseInt(m)-1]+' '+y; })()}
                 </span>
                 <ChevronDown className={`h-3.5 w-3.5 text-zinc-500 transition-transform duration-200 ${monthPickerOpen ? 'rotate-180' : ''}`}/>
               </button>
               {monthPickerOpen && (
-                <div className="absolute top-full mt-1.5 right-0 z-[200] w-60 bg-[#14151a] border border-white/10 rounded-xl shadow-2xl p-3 animate-mac-dropdown origin-top-right">
+                <div className="absolute top-full mt-1.5 right-0 z-[200] w-60 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl p-3 animate-mac-dropdown origin-top-right">
                   <div className="flex items-center justify-between mb-2">
-                    <button onClick={() => setPickerYear(y => y-1)} className="p-1 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors cursor-pointer"><ChevronLeft className="h-4 w-4"/></button>
-                    <span className="text-xs font-semibold text-zinc-100">{pickerYear}</span>
-                    <button onClick={() => setPickerYear(y => y+1)} className="p-1 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors cursor-pointer"><ChevronRight className="h-4 w-4"/></button>
+                    <button onClick={() => setPickerYear(y => y-1)} className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"><ChevronLeft className="h-4 w-4"/></button>
+                    <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{pickerYear}</span>
+                    <button onClick={() => setPickerYear(y => y+1)} className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"><ChevronRight className="h-4 w-4"/></button>
                   </div>
                   <div className="grid grid-cols-3 gap-1">
                     {['Th.1','Th.2','Th.3','Th.4','Th.5','Th.6','Th.7','Th.8','Th.9','Th.10','Th.11','Th.12'].map((mn, i) => {
@@ -367,7 +367,7 @@ export default function ScheduleTab({
                           key={mn}
                           onClick={() => { setSelectedMonth(val); setMonthPickerOpen(false); }}
                           className={`py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
-                            isActive ? 'bg-indigo-600 text-white font-semibold' : 'text-zinc-400 hover:bg-white/[0.06] hover:text-white'
+                            isActive ? 'bg-indigo-600 text-white font-semibold' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-white'
                           }`}
                         >
                           {mn}
@@ -380,9 +380,9 @@ export default function ScheduleTab({
             </div>
 
             {/* 3-Way Sliding Pill Indicator Segmented Control (Rule #7) */}
-            <div className="relative flex bg-[#111216] border border-white/[0.08] p-1 rounded-xl text-xs shrink-0 font-medium select-none min-w-[250px]">
+            <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] p-1 rounded-xl text-xs shrink-0 font-medium select-none min-w-[250px]">
               <div
-                className="absolute top-1 bottom-1 rounded-lg bg-[#27272a] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
+                className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
                 style={{
                   left: currentView === 'month' ? '4px' : currentView === 'week' ? 'calc( (100% / 3) * 1 + 1px )' : 'calc( (100% / 3) * 2 + 1px )',
                   width: 'calc( (100% / 3) - 4px )',
@@ -391,7 +391,7 @@ export default function ScheduleTab({
               <button
                 onClick={() => setCurrentView('month')}
                 className={`flex-1 relative z-10 py-1 px-2.5 text-center transition-colors cursor-pointer text-xs ${
-                  currentView === 'month' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+                  currentView === 'month' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
                 Tháng
@@ -399,7 +399,7 @@ export default function ScheduleTab({
               <button
                 onClick={() => setCurrentView('week')}
                 className={`flex-1 relative z-10 py-1 px-2.5 text-center transition-colors cursor-pointer text-xs ${
-                  currentView === 'week' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+                  currentView === 'week' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
                 Tuần
@@ -407,7 +407,7 @@ export default function ScheduleTab({
               <button
                 onClick={() => setCurrentView('stats')}
                 className={`flex-1 relative z-10 py-1 px-2.5 text-center transition-colors cursor-pointer text-xs ${
-                  currentView === 'stats' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'
+                  currentView === 'stats' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
                 Thống kê
@@ -423,17 +423,18 @@ export default function ScheduleTab({
               <button
                 key={item.id}
                 onClick={() => setSelectedDetailSchedule(item)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111216] hover:bg-[#191b22] border border-white/[0.08] transition-colors text-xs shrink-0 cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-50 dark:bg-[#111216] dark:hover:bg-[#191b22] border border-zinc-200 dark:border-white/[0.08] transition-colors text-xs shrink-0 cursor-pointer"
+                style={{ borderLeftColor: item.color, borderLeftWidth: '3px' }}
                 title="Xem chi tiết lịch"
               >
                 <span
                   className="h-2 w-2 rounded-full shrink-0"
                   style={{ backgroundColor: item.color }}
                 />
-                <span className="font-medium text-zinc-100">
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
                   {item.name}
                 </span>
-                <span className="text-[11px] font-semibold text-emerald-400 tabular-nums">
+                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
                   {item.completedShifts}/{item.totalShifts}
                 </span>
               </button>
@@ -443,14 +444,14 @@ export default function ScheduleTab({
 
         {/* Content Area */}
         {loading ? (
-          <div className="flex flex-col items-center justify-center p-16 text-zinc-400 gap-3 min-h-[380px] bg-[#111216] border border-white/[0.08] rounded-2xl">
-            <RefreshCw className="h-6 w-6 text-indigo-400 animate-spin" />
-            <span className="font-medium text-xs text-zinc-400">Đang tải...</span>
+          <div className="flex flex-col items-center justify-center p-16 text-zinc-500 dark:text-zinc-400 gap-3 min-h-[380px] bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl">
+            <RefreshCw className="h-6 w-6 text-indigo-600 dark:text-indigo-400 animate-spin" />
+            <span className="font-medium text-xs text-zinc-500 dark:text-zinc-400">Đang tải...</span>
           </div>
         ) : sessions.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 px-6 text-center min-h-[380px] bg-[#111216] border border-white/[0.08] rounded-2xl">
-            <AlertCircle className="h-8 w-8 text-zinc-600 mb-3" />
-            <h3 className="text-sm font-semibold text-zinc-200">
+          <div className="flex flex-col items-center justify-center py-20 px-6 text-center min-h-[380px] bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl">
+            <AlertCircle className="h-8 w-8 text-zinc-400 dark:text-zinc-600 mb-3" />
+            <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">
               Chưa có lịch nào trong tháng {selectedMonth}
             </h3>
           </div>

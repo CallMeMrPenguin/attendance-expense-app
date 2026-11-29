@@ -188,15 +188,15 @@ export default function Dashboard() {
   // Loading Screen Guard - only show while auth is actively resolving and currentUser is not yet set
   if (authLoading && !currentUser) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#09090b] gap-3">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#f4f4f5] dark:bg-[#09090b] gap-3">
         <div className="h-8 w-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
-        <span className="text-zinc-400 font-medium text-xs">Đang tải...</span>
+        <span className="text-zinc-500 dark:text-zinc-400 font-medium text-xs">Đang tải...</span>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen transition-colors duration-300 ambient-bg-dark text-zinc-100 relative overflow-hidden select-none flex">
+    <div className="min-h-screen transition-colors duration-300 ambient-bg-dark text-zinc-900 dark:text-zinc-100 relative overflow-hidden select-none flex">
       {/* Desktop Sidebar */}
       <aside 
         onMouseEnter={() => {

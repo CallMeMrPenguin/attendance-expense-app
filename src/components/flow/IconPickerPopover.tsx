@@ -118,15 +118,15 @@ export const IconPickerPopover: React.FC<IconPickerPopoverProps> = ({
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-md bg-[#111216] border border-white/10 rounded-2xl p-5 shadow-2xl space-y-4 animate-mac-modal text-zinc-100"
+        className="w-full max-w-md bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-5 shadow-2xl space-y-4 animate-mac-modal text-zinc-900 dark:text-zinc-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-1">
-          <h4 className="text-sm font-semibold text-white">Chọn biểu tượng</h4>
+          <h4 className="text-sm font-semibold text-zinc-900 dark:text-white">Chọn biểu tượng</h4>
           <button 
             onClick={onClose}
-            className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="p-1 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -140,7 +140,7 @@ export const IconPickerPopover: React.FC<IconPickerPopoverProps> = ({
             placeholder="Tìm icon..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-[#09090b] border border-white/10 rounded-xl pl-9 pr-3.5 py-2 text-xs font-medium text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl pl-9 pr-3.5 py-2 text-xs font-medium text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500"
             autoFocus
           />
         </div>
@@ -154,7 +154,7 @@ export const IconPickerPopover: React.FC<IconPickerPopoverProps> = ({
           ) : (
             filteredGroups.map(group => (
               <div key={group.title} className="space-y-1.5">
-                <span className="text-[11px] font-medium text-zinc-400">
+                <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                   {group.title}
                 </span>
                 <div className="grid grid-cols-4 gap-2">
@@ -170,15 +170,15 @@ export const IconPickerPopover: React.FC<IconPickerPopoverProps> = ({
                         }}
                         className={`flex flex-col items-center justify-center p-2.5 rounded-xl border transition-colors cursor-pointer ${
                           isSelected
-                            ? 'bg-indigo-600/20 border-indigo-500 text-white'
-                            : 'bg-white/[0.02] border-white/[0.06] hover:border-white/20 text-zinc-300 hover:text-white hover:bg-white/[0.05]'
+                            ? 'bg-indigo-600/15 border-indigo-500 text-indigo-700 dark:text-white'
+                            : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] hover:border-zinc-300 dark:hover:border-white/20 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.05]'
                         }`}
                       >
                         <div className="relative mb-1">
                           <CategoryIcon 
                             iconName={icon.name} 
                             className={`h-5 w-5 ${
-                              isSelected ? 'text-indigo-400' : 'text-zinc-300'
+                              isSelected ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-600 dark:text-zinc-300'
                             }`} 
                           />
                           {isSelected && (
@@ -204,7 +204,7 @@ export const IconPickerPopover: React.FC<IconPickerPopoverProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.08] text-xs font-medium text-zinc-300 cursor-pointer transition-colors"
+            className="px-4 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.08] text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer transition-colors"
           >
             Đóng
           </button>

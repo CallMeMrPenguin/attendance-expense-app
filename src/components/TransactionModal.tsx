@@ -211,22 +211,22 @@ export default function TransactionModal({
   };
 
   return createPortal(
-    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 overflow-hidden pointer-events-auto animate-mac-backdrop text-zinc-100">
+    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 overflow-hidden pointer-events-auto animate-mac-backdrop text-zinc-900 dark:text-zinc-100">
       <div 
-        className="bg-[#111216] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-modal"
+        className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 text-zinc-400 hover:text-white cursor-pointer"
+          className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <h3 className="text-base font-semibold text-white mb-5">Ghi nhận giao dịch</h3>
+        <h3 className="text-base font-semibold text-zinc-900 dark:text-white mb-5">Ghi nhận giao dịch</h3>
 
         {/* Tab switch inside modal */}
-        <div className="relative flex bg-[#09090b] p-1 rounded-xl border border-white/[0.08] text-xs shrink-0 font-medium select-none w-full mb-5">
+        <div className="relative flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none w-full mb-5">
           {/* Sliding pill background */}
           <div
             className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${
@@ -250,7 +250,7 @@ export default function TransactionModal({
               setModalCategory(expenseCategories[0] || 'Ăn uống');
             }}
             className={`relative z-10 flex-1 py-1.5 text-[11px] rounded-lg transition-colors cursor-pointer text-center ${
-              modalTxType === 'expense' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+              modalTxType === 'expense' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
             }`}
           >
             Chi tiêu
@@ -262,7 +262,7 @@ export default function TransactionModal({
               setModalCategory(incomeCategories[0] || 'Lương');
             }}
             className={`relative z-10 flex-1 py-1.5 text-[11px] rounded-lg transition-colors cursor-pointer text-center ${
-              modalTxType === 'income' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+              modalTxType === 'income' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
             }`}
           >
             Thu nhập
@@ -274,7 +274,7 @@ export default function TransactionModal({
               setModalCategory('Khác');
             }}
             className={`relative z-10 flex-1 py-1.5 text-[11px] rounded-lg transition-colors cursor-pointer text-center ${
-              modalTxType === 'saving' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+              modalTxType === 'saving' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
             }`}
           >
             Tiết kiệm
@@ -286,7 +286,7 @@ export default function TransactionModal({
               setModalCategory('Trao đổi');
             }}
             className={`relative z-10 flex-1 py-1.5 text-[11px] rounded-lg transition-colors cursor-pointer text-center ${
-              modalTxType === 'exchange' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+              modalTxType === 'exchange' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
             }`}
           >
             Trao đổi
@@ -297,13 +297,13 @@ export default function TransactionModal({
           {/* Row 1: Description Input (for income/expense) OR Saving Fund selection (for saving) */}
           <div className={modalTxType === 'saving' ? 'hidden' : 'block'}>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-400">Mô tả</label>
+              <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Mô tả</label>
               <input
                 type="text"
                 placeholder="Ví dụ: Ăn trưa, Nhận lương tháng..."
                 value={modalDesc}
                 onChange={(e) => setModalDesc(e.target.value)}
-                className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
                 required={modalTxType !== 'saving'}
               />
             </div>
@@ -312,7 +312,7 @@ export default function TransactionModal({
           <div className={modalTxType === 'saving' ? 'block' : 'hidden'}>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-400">Quỹ tiết kiệm</label>
+                <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Quỹ tiết kiệm</label>
                 <CustomSelect
                   value={modalSavingFund}
                   onChange={(val) => setModalSavingFund(val as any)}
@@ -324,7 +324,7 @@ export default function TransactionModal({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-zinc-400">Hành động</label>
+                <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Hành động</label>
                 <CustomSelect
                   value={modalSavingAction}
                   onChange={(val) => setModalSavingAction(val as any)}
@@ -340,19 +340,19 @@ export default function TransactionModal({
           {/* Amount & Date Grid */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-400">Số tiền (đ)</label>
+              <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Số tiền (đ)</label>
               <input
                 type="text"
                 placeholder="Nhập số tiền..."
                 value={formatNumberDots(modalAmount)}
                 onChange={(e) => setModalAmount(parseNumberDots(e.target.value) ? parseNumberDots(e.target.value).toString() : '')}
-                className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600 tabular-nums"
+                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600 tabular-nums"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-400">Ngày ghi nhận</label>
+              <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Ngày ghi nhận</label>
               <CustomDatePicker
                 value={modalDate}
                 onChange={setModalDate}
@@ -363,7 +363,7 @@ export default function TransactionModal({
           {/* Row 3: Category dropdown (hidden for saving) */}
           <div className={modalTxType !== 'saving' ? 'block space-y-3' : 'hidden'}>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-400">Danh mục</label>
+              <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Danh mục</label>
               <CustomSelect
                 value={modalCategory}
                 onChange={setModalCategory}
@@ -376,11 +376,11 @@ export default function TransactionModal({
               onClick={() => setIsRecurring(!isRecurring)} 
               className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer ${
                 isRecurring 
-                  ? 'bg-indigo-500/10 border-indigo-500/30 text-white' 
-                  : 'bg-white/[0.02] border-white/[0.08] text-zinc-400 hover:border-white/15'
+                  ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-700 dark:text-white' 
+                  : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-white/15'
               }`}
             >
-              <span className="text-xs font-medium text-zinc-200">Giao dịch cố định hằng tháng</span>
+              <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">Giao dịch cố định hằng tháng</span>
               <input 
                 type="checkbox" 
                 checked={isRecurring} 

@@ -637,18 +637,18 @@ export default function AddSessionModal({
       {/* Overlap Warning Custom Modal */}
       {showWarningModal && (
         <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
-          <div className="bg-[#111216] border border-white/10 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal">
+          <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal text-zinc-900 dark:text-zinc-100">
             <div className="flex items-center gap-2 text-amber-400 font-semibold text-base">
               <AlertTriangle className="h-5 w-5 shrink-0" />
               <span>Trùng / gần lịch dạy</span>
             </div>
-            <pre className="text-xs text-zinc-300 bg-[#09090b] p-3.5 rounded-xl whitespace-pre-wrap font-sans leading-relaxed max-h-[220px] overflow-y-auto border border-white/[0.08]">
+            <pre className="text-xs text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-[#09090b] p-3.5 rounded-xl whitespace-pre-wrap font-sans leading-relaxed max-h-[220px] overflow-y-auto border border-zinc-200 dark:border-white/[0.08]">
               {warningMsg}
             </pre>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 onClick={() => setShowWarningModal(false)}
-                className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 text-xs font-medium rounded-xl cursor-pointer transition-colors"
+                className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-700 dark:text-zinc-300 text-xs font-medium rounded-xl cursor-pointer transition-colors"
               >
                 Hủy
               </button>
@@ -664,19 +664,19 @@ export default function AddSessionModal({
       )}
 
       <div
-        className="bg-[#111216] text-zinc-100 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-white/10 flex flex-col max-h-[90vh] pointer-events-auto animate-mac-modal"
+        className="bg-white dark:bg-[#111216] text-zinc-900 dark:text-zinc-100 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-zinc-200 dark:border-white/10 flex flex-col max-h-[90vh] pointer-events-auto animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
 
         {/* Header */}
-        <div className="px-6 py-4 flex justify-between items-center bg-[#111216] shrink-0">
-          <h2 className="text-base font-semibold flex items-center gap-2 text-white">
+        <div className="px-6 py-4 flex justify-between items-center bg-white dark:bg-[#111216] border-b border-zinc-200 dark:border-white/[0.06] shrink-0">
+          <h2 className="text-base font-semibold flex items-center gap-2 text-zinc-900 dark:text-white">
             <Calendar className="h-4 w-4 text-indigo-400" />
             Thêm ca dạy mới
           </h2>
           <button
             onClick={onClose}
-            className="p-1.5 hover:bg-white/[0.06] rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 hover:bg-zinc-100 dark:hover:bg-white/[0.06] rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -693,7 +693,7 @@ export default function AddSessionModal({
 
             {currentUser?.role === 'admin' && teachers.length > 0 && (
               <div className="space-y-1.5">
-                <label className="text-zinc-400 text-xs font-medium block">
+                <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                   Giáo viên phụ trách
                 </label>
                 <CustomSelect
@@ -707,11 +707,11 @@ export default function AddSessionModal({
 
             {/* Quick Autofill from Existing Schedule */}
             {existingSchedules.length > 0 && (
-              <div className="p-3.5 bg-white/[0.02] border border-white/[0.08] rounded-xl space-y-2.5">
+              <div className="p-3.5 bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] rounded-xl space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-indigo-400" />
-                    <span className="text-xs font-medium text-zinc-200">
+                    <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
                       Điền nhanh từ lịch đã có
                     </span>
                   </div>
@@ -719,7 +719,7 @@ export default function AddSessionModal({
                     <button
                       type="button"
                       onClick={handleResetToNewSchedule}
-                      className="flex items-center gap-1 text-xs font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                      className="flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" />
                       <span>Nhập mới</span>
@@ -737,7 +737,7 @@ export default function AddSessionModal({
                         onClick={() => handleSelectExistingSchedule(sched)}
                         className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer select-none ${isSelected
                           ? 'bg-indigo-600 text-white border-indigo-500'
-                          : 'bg-white/[0.03] text-zinc-300 border-white/[0.08] hover:border-white/20 hover:bg-white/[0.06]'
+                          : 'bg-white dark:bg-white/[0.03] text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 hover:bg-zinc-100 dark:hover:bg-white/[0.06]'
                           }`}
                       >
                         <span
@@ -745,7 +745,7 @@ export default function AddSessionModal({
                           style={{ backgroundColor: sched.color }}
                         />
                         <span className="truncate max-w-[150px]">{sched.name}</span>
-                        <span className={`text-[10px] px-1.5 py-0.2 rounded tabular-nums ${isSelected ? 'bg-black/25 text-white' : 'bg-white/[0.05] text-zinc-400'
+                        <span className={`text-[10px] px-1.5 py-0.2 rounded tabular-nums ${isSelected ? 'bg-black/25 text-white' : 'bg-zinc-200/70 dark:bg-white/[0.05] text-zinc-600 dark:text-zinc-400'
                           }`}>
                           {sched.student_count > 1 ? `${sched.student_count} HS` : formatVND(sched.price)}
                         </span>
@@ -766,7 +766,7 @@ export default function AddSessionModal({
             )}
 
             <div className="space-y-1.5">
-              <label htmlFor="studentName" className="text-zinc-400 text-xs font-medium">
+              <label htmlFor="studentName" className="text-zinc-600 dark:text-zinc-400 text-xs font-medium">
                 Tên công việc / Học sinh *
               </label>
               <input
@@ -793,13 +793,13 @@ export default function AddSessionModal({
                   }
                 }}
                 placeholder="VD: Nguyễn Văn Nam"
-                className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-zinc-400 text-xs font-medium block">
+                <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                   Danh mục thu nhập
                 </label>
                 <CustomSelect
@@ -811,14 +811,14 @@ export default function AddSessionModal({
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-zinc-400 text-xs font-medium block">
+                <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                   Số học sinh / buổi
                 </label>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => handleStudentCountChange(studentCount - 1)}
-                    className="w-10 h-10 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white font-semibold text-base flex items-center justify-center cursor-pointer transition-colors"
+                    className="w-10 h-10 rounded-xl bg-zinc-200/70 hover:bg-zinc-300/70 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-white font-semibold text-base flex items-center justify-center cursor-pointer transition-colors"
                   >
                     -
                   </button>
@@ -827,12 +827,12 @@ export default function AddSessionModal({
                     min={1}
                     value={studentCount}
                     onChange={(e) => handleStudentCountChange(parseInt(e.target.value) || 1)}
-                    className="w-16 text-center font-semibold px-2 py-2 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500 tabular-nums"
+                    className="w-16 text-center font-semibold px-2 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 tabular-nums"
                   />
                   <button
                     type="button"
                     onClick={() => handleStudentCountChange(studentCount + 1)}
-                    className="w-10 h-10 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white font-semibold text-base flex items-center justify-center cursor-pointer transition-colors"
+                    className="w-10 h-10 rounded-xl bg-zinc-200/70 hover:bg-zinc-300/70 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-white font-semibold text-base flex items-center justify-center cursor-pointer transition-colors"
                   >
                     +
                   </button>
@@ -845,7 +845,7 @@ export default function AddSessionModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label htmlFor="pricePerStudent" className="text-zinc-400 text-xs font-medium block">
+                <label htmlFor="pricePerStudent" className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                   Học phí / 1 HS (VNĐ)
                 </label>
                 <input
@@ -854,12 +854,12 @@ export default function AddSessionModal({
                   value={pricePerStudent ? formatNumberDots(pricePerStudent) : ''}
                   onChange={(e) => handlePricePerStudentChange(e.target.value)}
                   placeholder="VD: 100.000"
-                  className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500 tabular-nums"
+                  className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 tabular-nums"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="price" className="text-zinc-400 text-xs font-medium block">
+                <label htmlFor="price" className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                   Tổng học phí ({studentCount} HS) *
                 </label>
                 <input
@@ -869,24 +869,24 @@ export default function AddSessionModal({
                   value={price ? formatNumberDots(price) : ''}
                   onChange={(e) => handlePriceChange(e.target.value)}
                   placeholder="VD: 200.000"
-                  className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm font-semibold text-emerald-400 focus:outline-none focus:border-indigo-500 tabular-nums"
+                  className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm font-semibold text-emerald-600 dark:text-emerald-400 focus:outline-none focus:border-indigo-500 tabular-nums"
                 />
               </div>
             </div>
 
             {/* Student Names Roster Section when studentCount > 1 */}
             {studentCount > 1 && (
-              <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.08] space-y-2.5 animate-fade-in">
+              <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] space-y-2.5 animate-fade-in">
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-indigo-400" />
-                  <span className="text-xs font-medium text-zinc-200">
+                  <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">
                     Danh sách học sinh ({studentCount} HS)
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {Array.from({ length: studentCount }).map((_, idx) => (
                     <div key={idx} className="space-y-1">
-                      <label className="text-[11px] text-zinc-400">
+                      <label className="text-[11px] text-zinc-600 dark:text-zinc-400">
                         Học sinh #{idx + 1}
                       </label>
                       <input
@@ -894,7 +894,7 @@ export default function AddSessionModal({
                         value={studentNames[idx] || ''}
                         onChange={(e) => handleStudentNameIndexChange(idx, e.target.value)}
                         placeholder={`Học sinh ${idx + 1}`}
-                        className="w-full px-3 py-2 bg-[#09090b] border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 placeholder:text-zinc-600 font-medium"
+                        className="w-full px-3 py-2 bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 font-medium"
                       />
                     </div>
                   ))}
@@ -902,7 +902,7 @@ export default function AddSessionModal({
               </div>
             )}
             <div className="space-y-2">
-              <label className="text-zinc-400 text-xs font-medium block">
+              <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                 Màu hiển thị
               </label>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -933,7 +933,7 @@ export default function AddSessionModal({
                   style={{
                     backgroundColor: PALETTE.includes(color.toLowerCase()) ? '#27272a' : color,
                   }}
-                  className={`w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer border border-white/20 ${!PALETTE.includes(color.toLowerCase())
+                  className={`w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer border border-zinc-300 dark:border-white/20 ${!PALETTE.includes(color.toLowerCase())
                     ? 'ring-2 ring-white ring-offset-2 ring-offset-[#111216] scale-110'
                     : 'hover:scale-105'
                     }`}
@@ -953,7 +953,7 @@ export default function AddSessionModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1.5">
-                <label htmlFor="initialStatus" className="text-zinc-400 text-xs font-medium block">
+                <label htmlFor="initialStatus" className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                   Trạng thái
                 </label>
                 <CustomSelect
@@ -965,7 +965,7 @@ export default function AddSessionModal({
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="loaiHinh" className="text-zinc-400 text-xs font-medium block">
+                <label htmlFor="loaiHinh" className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                   Loại hình
                 </label>
                 <CustomSelect
@@ -989,7 +989,7 @@ export default function AddSessionModal({
                   onClick={() => setAutoCheckIn(prev => !prev)}
                   className={`w-full h-10 flex items-center justify-between px-3.5 rounded-xl border transition-colors text-xs font-medium cursor-pointer select-none ${autoCheckIn
                     ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                    : 'bg-[#09090b] border-white/10 text-zinc-400'
+                    : 'bg-zinc-50 dark:bg-[#09090b] border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
                     }`}
                 >
                   <span>{autoCheckIn ? 'Điểm danh tự động' : 'Điểm danh thủ công'}</span>
@@ -1001,9 +1001,9 @@ export default function AddSessionModal({
             </div>
 
             {/* Toggle Mode Segmented Control */}
-            <div className="relative flex bg-[#09090b] p-1 rounded-xl border border-white/[0.08] text-xs font-medium select-none">
+            <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs font-medium select-none">
               <div
-                className="absolute top-1 bottom-1 rounded-lg bg-[#27272a] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
+                className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
                 style={{
                   left: !isSingleSession ? '4px' : 'calc(50% + 1px)',
                   width: 'calc(50% - 4px)',
@@ -1016,8 +1016,8 @@ export default function AddSessionModal({
                   setLoaiHinh('co_dinh');
                 }}
                 className={`relative z-10 flex-1 py-2 text-center transition-colors cursor-pointer ${!isSingleSession
-                  ? 'text-white font-semibold'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'text-zinc-900 dark:text-white font-semibold'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
                 Lịch định kỳ cả tháng
@@ -1029,8 +1029,8 @@ export default function AddSessionModal({
                   setLoaiHinh('tam_thoi');
                 }}
                 className={`relative z-10 flex-1 py-2 text-center transition-colors cursor-pointer ${isSingleSession
-                  ? 'text-white font-semibold'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'text-zinc-900 dark:text-white font-semibold'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
               >
                 Một buổi duy nhất
@@ -1038,10 +1038,10 @@ export default function AddSessionModal({
             </div>
 
             {isSingleSession ? (
-              <div className="space-y-4 bg-white/[0.02] border border-white/[0.08] p-4 rounded-xl">
+              <div className="space-y-4 bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] p-4 rounded-xl">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-zinc-400 text-xs font-medium block">
+                    <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                       Ngày học *
                     </label>
                     <CustomDatePicker
@@ -1051,7 +1051,7 @@ export default function AddSessionModal({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-zinc-400 text-xs font-medium block">
+                    <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                       Giờ học *
                     </label>
                     <input
@@ -1059,12 +1059,12 @@ export default function AddSessionModal({
                       value={singleTime}
                       required={isSingleSession}
                       onChange={(e) => setSingleTime(e.target.value)}
-                      className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 text-white rounded-xl text-xs focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3.5 py-2.5 bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-indigo-500"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-zinc-400 text-xs font-medium block">
+                    <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                       Số giờ học *
                     </label>
                     <input
@@ -1075,14 +1075,14 @@ export default function AddSessionModal({
                       value={singleDuration}
                       required={isSingleSession}
                       onChange={(e) => setSingleDuration(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 bg-[#09090b] border border-white/10 text-white rounded-xl text-xs focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3.5 py-2.5 bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-zinc-900 dark:text-white rounded-xl text-xs focus:outline-none focus:border-indigo-500"
                     />
                   </div>
                 </div>
               </div>
             ) : (
               <div className="space-y-2.5">
-                <label className="text-zinc-200 font-medium text-xs block">
+                <label className="text-zinc-800 dark:text-zinc-200 font-medium text-xs block">
                   Lịch học định kỳ
                 </label>
 
@@ -1094,7 +1094,7 @@ export default function AddSessionModal({
                         key={day}
                         className={`flex flex-wrap items-center gap-3 p-2.5 rounded-xl border transition-colors ${config.checked
                           ? 'bg-indigo-500/10 border-indigo-500/30'
-                          : 'bg-white/[0.02] border-white/[0.06]'
+                          : 'bg-white dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06]'
                           }`}
                       >
                         <label className="flex items-center gap-2 cursor-pointer select-none font-medium text-xs min-w-[90px]">
@@ -1104,19 +1104,19 @@ export default function AddSessionModal({
                             onChange={(e) => handleCheckboxChange(day, e.target.checked)}
                             className="h-4 w-4 rounded accent-indigo-500 cursor-pointer"
                           />
-                          <span className={config.checked ? 'text-indigo-300' : 'text-zinc-400'}>
+                          <span className={config.checked ? 'text-indigo-700 dark:text-indigo-300' : 'text-zinc-600 dark:text-zinc-400'}>
                             {day}
                           </span>
                         </label>
 
                         <div className="flex items-center gap-2 flex-grow justify-end md:justify-start">
-                          <Clock className={`h-3.5 w-3.5 ${config.checked ? 'text-indigo-400' : 'text-zinc-500'}`} />
+                          <Clock className={`h-3.5 w-3.5 ${config.checked ? 'text-indigo-600 dark:text-indigo-400' : 'text-zinc-400 dark:text-zinc-500'}`} />
                           <input
                             type="time"
                             value={config.time}
                             disabled={!config.checked}
                             onChange={(e) => handleTimeChange(day, e.target.value)}
-                            className="px-2 py-1 bg-[#09090b] border border-white/10 text-white rounded-lg text-xs font-medium disabled:opacity-50 w-[105px]"
+                            className="px-2 py-1 bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-zinc-900 dark:text-white rounded-lg text-xs font-medium disabled:opacity-50 w-[105px]"
                           />
 
                           <span className="text-xs text-zinc-400">Số giờ</span>
@@ -1128,7 +1128,7 @@ export default function AddSessionModal({
                             value={config.duration}
                             disabled={!config.checked}
                             onChange={(e) => handleDurationChange(day, parseFloat(e.target.value) || 2)}
-                            className="px-2 py-1 bg-[#09090b] border border-white/10 text-white rounded-lg text-xs font-medium disabled:opacity-50 w-[64px] text-center"
+                            className="px-2 py-1 bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-zinc-900 dark:text-white rounded-lg text-xs font-medium disabled:opacity-50 w-[64px] text-center"
                           />
                         </div>
                       </div>
@@ -1140,12 +1140,12 @@ export default function AddSessionModal({
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 bg-[#0e0f13] flex justify-end gap-2 shrink-0">
+          <div className="px-6 py-4 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.06] flex justify-end gap-2 shrink-0">
             <button
               type="button"
               disabled={loading}
               onClick={onClose}
-              className="px-4 py-2 text-zinc-300 hover:bg-white/[0.06] rounded-xl text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
+              className="px-4 py-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-white/[0.06] rounded-xl text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
             >
               Hủy
             </button>

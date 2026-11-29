@@ -32,56 +32,56 @@ export const EditCategoryModal: React.FC<EditCategoryModalProps> = ({
   if (!isOpen || !editingCat) return null;
 
   return createPortal(
-    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-100">
-      <div className="bg-[#111216] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
-        <h3 className="text-base font-semibold text-white mb-5">
+    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-900 dark:text-zinc-100">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
+        <h3 className="text-base font-semibold text-zinc-900 dark:text-white mb-5">
           Sửa danh mục ({editingCat.type === 'income' ? 'Thu nhập' : 'Chi tiêu'})
         </h3>
 
         <div className="space-y-4 text-left">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">Tên danh mục</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Tên danh mục</label>
             <input
               type="text"
               value={editingCat.name || ''}
               onChange={(e) => setEditingCat((prev: any) => prev ? { ...prev, name: e.target.value } : null)}
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">Ghi chú phụ</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Ghi chú phụ</label>
             <input
               type="text"
               value={editingCat.note || ''}
               onChange={(e) => setEditingCat((prev: any) => prev ? { ...prev, note: e.target.value } : null)}
               placeholder="Ví dụ: Điện, nước, internet..."
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
               {editingCat.type === 'income' ? 'Mục tiêu (đ)' : 'Hạn mức (đ)'}
             </label>
             <input
               type="text"
               value={formatNumberDots(editingCat.budget || 0)}
               onChange={(e) => setEditingCat((prev: any) => prev ? { ...prev, budget: parseNumberDots(e.target.value) } : null)}
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
               required
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">Từ khóa tự động (phân cách bằng dấu phẩy)</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Từ khóa tự động (phân cách bằng dấu phẩy)</label>
             <input
               type="text"
               value={editingCat.keywords || ''}
               onChange={(e) => setEditingCat((prev: any) => prev ? { ...prev, keywords: e.target.value } : null)}
               placeholder="xang, grab, an uong..."
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
@@ -103,12 +103,12 @@ export const EditCategoryModal: React.FC<EditCategoryModalProps> = ({
                 placeholder="Tên icon..."
                 value={editingCat.icon || ''}
                 onChange={(e) => setEditingCat((prev: any) => prev ? { ...prev, icon: e.target.value } : null)}
-                className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
               />
               <button
                 type="button"
                 onClick={() => setShowIconPicker(true)}
-                className="h-10 w-10 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 flex items-center justify-center text-indigo-400 shrink-0 transition-colors cursor-pointer"
+                className="h-10 w-10 rounded-xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-300 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-colors cursor-pointer"
                 title="Chọn icon"
               >
                 <CategoryIcon iconName={editingCat.icon} className="h-5 w-5" />
@@ -137,7 +137,7 @@ export const EditCategoryModal: React.FC<EditCategoryModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 bg-white/[0.05] hover:bg-white/[0.08] text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer text-center"
+              className="flex-1 py-2.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer text-center"
             >
               Hủy
             </button>

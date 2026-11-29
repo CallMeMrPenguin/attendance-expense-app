@@ -478,7 +478,7 @@ export const FlowTab: React.FC<FlowTabProps> = ({
       {/* Header bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-1 select-none">
         <div className="flex flex-col text-left">
-          <h2 className="text-xl font-bold text-zinc-100 tracking-tight">Dòng tiền</h2>
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Dòng tiền</h2>
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">

@@ -39,15 +39,15 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-[#111216] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl text-left"
+        className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl text-left"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h3 className="text-base font-bold text-zinc-100">
+            <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100">
               {quickAction === 'deposit' ? 'Nạp tiền vào quỹ' : 'Rút tiền khỏi quỹ'}
             </h3>
-            <span className="text-xs font-medium text-zinc-400">
+            <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
               {quickFund === 'emergency' ? 'Quỹ dự phòng' : 'Quỹ tích lũy'}
             </span>
           </div>
@@ -55,7 +55,7 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+            className="p-1.5 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white rounded-lg hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
           >
             <X className="h-4.5 w-4.5" />
           </button>
@@ -63,7 +63,7 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
 
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400 block">
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
               Số tiền (đ) *
             </label>
             <input
@@ -73,12 +73,12 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
               value={formatNumberDots(quickAmount)}
               onChange={(e) => setQuickAmount(parseNumberDots(e.target.value) ? parseNumberDots(e.target.value).toString() : '')}
               placeholder="5.000.000"
-              className="w-full bg-[#09090b] border border-white/10 text-base font-semibold text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-base font-semibold text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400 block">
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
               Ngày ghi nhận *
             </label>
             <CustomDatePicker
@@ -88,7 +88,7 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400 block">
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">
               Ghi chú
             </label>
             <input
@@ -96,7 +96,7 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
               value={quickNote}
               onChange={(e) => setQuickNote(e.target.value)}
               placeholder={quickAction === 'deposit' ? 'Chuyển tiền vào quỹ...' : 'Rút chi tiêu phát sinh...'}
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -104,7 +104,7 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-300 font-semibold text-xs rounded-xl cursor-pointer transition-colors"
+              className="flex-1 py-2.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-700 dark:text-zinc-300 font-semibold text-xs rounded-xl cursor-pointer transition-colors"
             >
               Hủy
             </button>

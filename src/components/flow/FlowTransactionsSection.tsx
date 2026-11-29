@@ -45,8 +45,8 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const r = row.original;
         return (
           <div className="flex flex-col text-left">
-            <span className="font-bold text-white text-xs">{formatDateTimeVN(r.trans_date)}</span>
-            <span className="text-[10px] text-slate-400">Mã: {r.order_number || 'N/A'}</span>
+            <span className="font-bold text-zinc-900 dark:text-white text-xs">{formatDateTimeVN(r.trans_date)}</span>
+            <span className="text-[10px] text-zinc-500 dark:text-slate-400">Mã: {r.order_number || 'N/A'}</span>
           </div>
         );
       }
@@ -62,10 +62,10 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const sender = r.sender_name || r.remitter_name || (r.debit_account?.includes('9981397845') ? 'PHAM THI THU TRANG' : 'BUI DUC HUNG');
         return (
           <div className="flex flex-col text-left max-w-xs truncate">
-            <span className="font-extrabold text-white text-xs truncate">
+            <span className="font-extrabold text-zinc-900 dark:text-white text-xs truncate">
               {sender} {'->'} {r.beneficiary_name || 'N/A'}
             </span>
-            <span className="text-[10px] text-slate-400 truncate">{mainDetails}</span>
+            <span className="text-[10px] text-zinc-500 dark:text-slate-400 truncate">{mainDetails}</span>
           </div>
         );
       }
@@ -82,12 +82,12 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const isIncome = r.type === 'income';
         const isSaving = r.type === 'saving';
         const badgeStyle = isIncome
-          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
+          ? 'bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
           : isSaving
-          ? 'bg-purple-500/20 text-purple-400 border-purple-500/30'
+          ? 'bg-purple-500/15 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 border-purple-500/30'
           : r.type === 'exchange'
-          ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
-          : 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+          ? 'bg-cyan-500/15 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border-cyan-500/30'
+          : 'bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 border-rose-500/30';
         const typeLabel = isIncome ? 'Thu' : isSaving ? 'Tiết kiệm' : r.type === 'exchange' ? 'Trao đổi' : 'Chi';
         const rawCat = r.category || (isExchange ? 'Trao đổi' : 'Đã phân loại');
         const isSame = rawCat.toLowerCase().trim() === typeLabel.toLowerCase().trim() || isExchange;
@@ -100,11 +100,11 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
                 {categoryBadgeText}
               </span>
             ) : isExchange ? (
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-500/15 text-sky-400">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-sky-500/15 text-sky-700 dark:text-sky-400">
                 Trao đổi
               </span>
             ) : (
-              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-400">
+              <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-500/15 text-amber-700 dark:text-amber-400">
                 Chưa xếp loại
               </span>
             )}
@@ -121,7 +121,7 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const isExchange = r.type === 'exchange' || isHungTrangVcbTransfer(r);
         if (isExchange) {
           return (
-            <span className="font-black text-sm text-cyan-300">
+            <span className="font-black text-sm text-cyan-700 dark:text-cyan-300">
               {formatVND(r.amount)}
             </span>
           );
@@ -129,7 +129,7 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
 
         const isIncome = r.type === 'income';
         const isSaving = r.type === 'saving';
-        const colorClass = isIncome ? 'text-emerald-400' : isSaving ? 'text-purple-400' : 'text-rose-400';
+        const colorClass = isIncome ? 'text-emerald-600 dark:text-emerald-400' : isSaving ? 'text-purple-600 dark:text-purple-400' : 'text-rose-600 dark:text-rose-400';
         const prefix = isIncome ? '+' : '-';
         return (
           <span className={`font-black text-sm ${colorClass}`}>
@@ -148,7 +148,7 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
       minSize: 110,
       maxSize: 180,
       cell: ({ row }) => (
-        <span className="text-xs font-semibold text-slate-300">{formatDateTimeVN(row.original.date)}</span>
+        <span className="text-xs font-semibold text-zinc-600 dark:text-slate-300">{formatDateTimeVN(row.original.date)}</span>
       )
     },
     {
@@ -161,18 +161,18 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const t = row.original;
         const isIncome = t.type === 'income';
         const isExchange = t.type === 'exchange';
-        const descColor = isIncome ? 'text-emerald-300' : isExchange ? 'text-cyan-300' : 'text-rose-300';
+        const descColor = isIncome ? 'text-emerald-700 dark:text-emerald-300' : isExchange ? 'text-cyan-700 dark:text-cyan-300' : 'text-rose-700 dark:text-rose-300';
         return (
           <div className="flex items-center gap-2 truncate text-left">
             <span className={`font-extrabold text-xs truncate ${descColor}`}>
               {t.desc}
             </span>
             {t.isRecurring ? (
-              <span className="px-2 py-0.5 rounded-md text-[9px] font-black uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shrink-0">
+              <span className="px-2 py-0.5 rounded-md text-[9px] font-black uppercase bg-indigo-500/15 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 shrink-0">
                 Cố định
               </span>
             ) : (
-              <span className="px-2 py-0.5 rounded-md text-[9px] font-black uppercase bg-slate-500/15 text-slate-400 border border-slate-500/25 shrink-0">
+              <span className="px-2 py-0.5 rounded-md text-[9px] font-black uppercase bg-zinc-200/70 dark:bg-slate-500/15 text-zinc-600 dark:text-slate-400 border border-zinc-300 dark:border-slate-500/25 shrink-0">
                 Tạm thời
               </span>
             )}
@@ -192,11 +192,11 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const isExchange = t.type === 'exchange';
         const catIcon = isExchange ? 'Coins' : getCategoryIconName(t.category, t.type);
         const badgeColor = isIncome
-          ? 'bg-emerald-500/10 text-emerald-400'
+          ? 'bg-emerald-500/15 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
           : isExchange
-          ? 'bg-sky-500/10 text-sky-400'
-          : 'bg-rose-500/10 text-rose-400';
-        const textColor = isIncome ? 'text-emerald-400' : isExchange ? 'text-sky-400' : 'text-rose-400';
+          ? 'bg-sky-500/15 dark:bg-sky-500/10 text-sky-700 dark:text-sky-400'
+          : 'bg-rose-500/15 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400';
+        const textColor = isIncome ? 'text-emerald-700 dark:text-emerald-400' : isExchange ? 'text-sky-700 dark:text-sky-400' : 'text-rose-700 dark:text-rose-400';
 
         return (
           <div className="flex items-center gap-2 shrink-0 justify-center">
@@ -221,10 +221,10 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         const isIncome = t.type === 'income';
         const isExchange = t.type === 'exchange';
         const amountColor = isIncome
-          ? 'text-emerald-400'
+          ? 'text-emerald-600 dark:text-emerald-400'
           : isExchange
-          ? 'text-sky-400'
-          : 'text-rose-400';
+          ? 'text-sky-600 dark:text-sky-400'
+          : 'text-rose-600 dark:text-rose-400';
         const prefix = isIncome ? '+' : isExchange ? '' : '-';
 
         return (
@@ -252,7 +252,7 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
   };
   const activeIdx = tabIndices[filterRecurring] ?? 0;
 
-  const indicatorBg = 'bg-[#27272a]';
+  const indicatorBg = 'bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none';
 
   const sectionTitle = filterRecurring === 'bien_lai'
     ? 'Biên lai ngân hàng'
@@ -269,7 +269,7 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
           await handleSyncReceipts();
         }
       }}
-      className="px-3 py-1.5 bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-medium rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+      className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 text-xs font-medium rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
     >
       <span>{isSyncing ? 'Đang đồng bộ...' : 'Đồng bộ Gmail'}</span>
     </button>
@@ -278,12 +278,12 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
   return (
     <div className="space-y-3">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-1">
-        <span className="text-sm font-semibold text-zinc-100">
+        <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
           {sectionTitle}
         </span>
 
         {/* Segmented Control sliding indicator */}
-        <div className="relative flex bg-[#111216] p-1 rounded-xl border border-white/[0.08] text-xs shrink-0 font-medium select-none min-w-[480px] max-w-full overflow-x-auto">
+        <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none min-w-[480px] max-w-full overflow-x-auto">
           <div
             className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${indicatorBg}`}
             style={{
@@ -294,42 +294,42 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
           <button
             type="button"
             onClick={() => setFilterRecurring('all')}
-            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'all' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'all' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
           >
             Tất cả
           </button>
           <button
             type="button"
             onClick={() => setFilterRecurring('co_dinh')}
-            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'co_dinh' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'co_dinh' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
           >
             Cố định
           </button>
           <button
             type="button"
             onClick={() => setFilterRecurring('tam_thoi')}
-            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'tam_thoi' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'tam_thoi' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
           >
             Tạm thời
           </button>
           <button
             type="button"
             onClick={() => setFilterRecurring('trao_doi')}
-            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'trao_doi' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'trao_doi' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
           >
             Trao đổi
           </button>
           <button
             type="button"
             onClick={() => setFilterRecurring('khong_xep_loai')}
-            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'khong_xep_loai' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'khong_xep_loai' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
           >
             Chưa xếp loại
           </button>
           <button
             type="button"
             onClick={() => setFilterRecurring('bien_lai')}
-            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'bien_lai' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-zinc-200'}`}
+            className={`flex-1 relative z-10 py-1 px-2 text-center transition-colors cursor-pointer ${filterRecurring === 'bien_lai' ? 'text-zinc-900 dark:text-white font-semibold' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'}`}
           >
             Biên lai
           </button>

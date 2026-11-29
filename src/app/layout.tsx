@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 };
 
 import { ToastProvider } from '@/context/ToastContext';
+import { ThemeProvider } from '@/context/ThemeContext';
 
 export default function RootLayout({
   children,
@@ -26,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${plusJakartaSans.variable} font-sans h-full antialiased dark`}>
+    <html lang="vi" suppressHydrationWarning className={`${plusJakartaSans.variable} font-sans h-full antialiased dark`}>
       <head>
         <link
           rel="stylesheet"
@@ -37,18 +38,26 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  document.documentElement.classList.add('dark');
-                  localStorage.setItem('theme', 'dark');
+                  var saved = localStorage.getItem('theme');
+                  if (saved === 'light') {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.style.colorScheme = 'light';
+                  } else {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.style.colorScheme = 'dark';
+                  }
                 } catch (e) {}
               })();
             `,
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col transition-colors duration-300">
-        <ToastProvider>
-          {children}
-        </ToastProvider>
+      <body className="min-h-full flex flex-col transition-colors duration-200">
+        <ThemeProvider>
+          <ToastProvider>
+            {children}
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

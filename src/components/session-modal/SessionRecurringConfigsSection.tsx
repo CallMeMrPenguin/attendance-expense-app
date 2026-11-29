@@ -59,11 +59,11 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
   return (
     <>
       {/* Block 2: Collapsible Sibling Sessions List */}
-      <div className="border border-white/[0.08] rounded-xl overflow-hidden bg-white/[0.02]">
+      <div className="border border-zinc-200 dark:border-white/[0.08] rounded-xl overflow-hidden bg-zinc-50 dark:bg-white/[0.02]">
         <button
           type="button"
           onClick={() => setSiblingsCollapsed(!siblingsCollapsed)}
-          className="w-full px-4 py-3 hover:bg-white/[0.04] flex justify-between items-center transition-colors select-none font-medium text-xs text-zinc-200 cursor-pointer"
+          className="w-full px-4 py-3 hover:bg-zinc-100 dark:hover:bg-white/[0.04] flex justify-between items-center transition-colors select-none font-medium text-xs text-zinc-800 dark:text-zinc-200 cursor-pointer"
         >
           <span className="flex items-center gap-2">
             <FileText className="h-4 w-4 text-indigo-400" />
@@ -83,7 +83,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                     className={`flex items-center justify-between gap-2.5 p-2 rounded-lg border ${
                       isCurrent
                         ? 'bg-indigo-500/10 border-indigo-500/30'
-                        : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05]'
+                        : 'bg-white dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] hover:bg-zinc-100 dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <label className="flex items-center gap-2.5 cursor-pointer flex-grow overflow-hidden">
@@ -93,7 +93,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                         onChange={(e) => onSiblingCheck(sib.id || sib.date, e.target.checked)}
                         className="h-4 w-4 rounded accent-indigo-500 cursor-pointer"
                       />
-                      <span className={`text-xs font-medium truncate tabular-nums ${isCurrent ? 'text-indigo-300 font-semibold' : 'text-zinc-300'}`}>
+                      <span className={`text-xs font-medium truncate tabular-nums ${isCurrent ? 'text-indigo-700 dark:text-indigo-300 font-semibold' : 'text-zinc-700 dark:text-zinc-300'}`}>
                         {formatDateVN(sib.date)} ({formatCleanTimeString(sib.time)} - {getEndTime(sib.time, sib.duration)})
                         {isCurrent ? ' (Đang mở)' : ''}
                       </span>
@@ -124,7 +124,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                   <span>Thêm buổi bù / buổi lẻ</span>
                 </button>
               ) : (
-                <div className="p-3 bg-[#09090b] border border-white/10 rounded-xl space-y-2.5">
+                <div className="p-3 bg-white dark:bg-[#09090b] border border-zinc-200 dark:border-white/10 rounded-xl space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-indigo-300">
                       Thêm 1 buổi lẻ
@@ -132,7 +132,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                     <button
                       type="button"
                       onClick={() => setShowAddForm(false)}
-                      className="text-xs text-zinc-400 hover:text-white cursor-pointer"
+                      className="text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
                     >
                       Đóng
                     </button>
@@ -140,30 +140,30 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div className="space-y-1">
-                      <label className="text-[11px] font-medium text-zinc-400 block">Ngày học *</label>
+                      <label className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400 block">Ngày học *</label>
                       <CustomDatePicker
                         value={extraDate}
                         onChange={(d) => setExtraDate(d)}
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[11px] font-medium text-zinc-400 block">Giờ học *</label>
+                      <label className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400 block">Giờ học *</label>
                       <input
                         type="time"
                         value={extraTime}
                         onChange={(e) => setExtraTime(e.target.value)}
-                        className="w-full px-2.5 py-2 bg-[#111216] border border-white/10 rounded-xl text-xs font-medium text-white"
+                        className="w-full px-2.5 py-2 bg-zinc-50 dark:bg-[#111216] border border-zinc-300 dark:border-white/10 rounded-xl text-xs font-medium text-zinc-900 dark:text-white"
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[11px] font-medium text-zinc-400 block">Số giờ *</label>
+                      <label className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400 block">Số giờ *</label>
                       <input
                         type="number"
                         step="0.5"
                         min="0.5"
                         value={extraDuration}
                         onChange={(e) => setExtraDuration(parseFloat(e.target.value) || 2)}
-                        className="w-full px-2.5 py-2 bg-[#111216] border border-white/10 rounded-xl text-xs font-medium text-white text-center"
+                        className="w-full px-2.5 py-2 bg-zinc-50 dark:bg-[#111216] border border-zinc-300 dark:border-white/10 rounded-xl text-xs font-medium text-zinc-900 dark:text-white text-center"
                       />
                     </div>
                   </div>
@@ -191,11 +191,11 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
       </div>
 
       {/* Block 3: Collapsible Recurring Week Schedule */}
-      <div className="border border-white/[0.08] rounded-xl overflow-hidden bg-white/[0.02]">
+      <div className="border border-zinc-200 dark:border-white/[0.08] rounded-xl overflow-hidden bg-zinc-50 dark:bg-white/[0.02]">
         <button
           type="button"
           onClick={() => setRecurringCollapsed(!recurringCollapsed)}
-          className="w-full px-4 py-3 hover:bg-white/[0.04] flex justify-between items-center transition-colors select-none font-medium text-xs text-zinc-200 cursor-pointer"
+          className="w-full px-4 py-3 hover:bg-zinc-100 dark:hover:bg-white/[0.04] flex justify-between items-center transition-colors select-none font-medium text-xs text-zinc-800 dark:text-zinc-200 cursor-pointer"
         >
           <span className="flex items-center gap-2">
             <CalendarDays className="h-4 w-4 text-indigo-400" />
@@ -215,7 +215,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                   className={`flex flex-wrap items-center gap-3 p-2.5 rounded-lg border transition-colors ${
                     config.checked
                       ? 'bg-indigo-500/10 border-indigo-500/30'
-                      : 'bg-white/[0.02] border-white/[0.06]'
+                      : 'bg-white dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06]'
                   }`}
                 >
                   <label className="flex items-center gap-2 cursor-pointer font-medium text-xs min-w-[80px]">
@@ -225,7 +225,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                       onChange={(e) => onRecurringCheck(day, e.target.checked)}
                       className="h-3.5 w-3.5 rounded accent-indigo-500 cursor-pointer"
                     />
-                    <span className={config.checked ? 'text-indigo-300' : 'text-zinc-400'}>
+                    <span className={config.checked ? 'text-indigo-700 dark:text-indigo-300' : 'text-zinc-600 dark:text-zinc-400'}>
                       {day}
                     </span>
                   </label>
@@ -236,10 +236,10 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                       value={config.time}
                       disabled={!config.checked}
                       onChange={(e) => onRecurringTimeChange(day, e.target.value)}
-                      className="px-2 py-1 bg-[#09090b] border border-white/10 rounded-lg text-xs font-medium disabled:opacity-50 w-[100px] text-white"
+                      className="px-2 py-1 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg text-xs font-medium disabled:opacity-50 w-[100px] text-zinc-900 dark:text-white"
                     />
 
-                    <span className="text-[11px] text-zinc-400">Số giờ</span>
+                    <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Số giờ</span>
                     <input
                       type="number"
                       step="0.5"
@@ -247,7 +247,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                       value={config.duration}
                       disabled={!config.checked}
                       onChange={(e) => onRecurringDurationChange(day, parseFloat(e.target.value) || 2)}
-                      className="px-2 py-1 bg-[#09090b] border border-white/10 rounded-lg text-xs font-medium disabled:opacity-50 w-[60px] text-center text-white"
+                      className="px-2 py-1 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg text-xs font-medium disabled:opacity-50 w-[60px] text-center text-zinc-900 dark:text-white"
                     />
                   </div>
                 </div>

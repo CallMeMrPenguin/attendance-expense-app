@@ -55,46 +55,46 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
   };
 
   return createPortal(
-    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-100">
-      <div className="bg-[#111216] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
-        <button 
+    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-900 dark:text-zinc-100">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
+        <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-zinc-400 hover:text-white cursor-pointer"
+          className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <h3 className="text-base font-semibold text-white mb-5">
+        <h3 className="text-base font-semibold text-zinc-900 dark:text-white mb-5">
           Thêm danh mục {type === 'income' ? 'thu nhập' : 'chi tiêu'}
         </h3>
 
         <form onSubmit={handleSubmit} className="space-y-4 text-left">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">Tên danh mục *</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Tên danh mục *</label>
             <input
               type="text"
               placeholder="Ví dụ: Thưởng dự án, Tiền điện..."
               value={newCatName}
               onChange={(e) => setNewCatName(e.target.value)}
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
               required
               autoFocus
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">Ghi chú phụ</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Ghi chú phụ</label>
             <input
               type="text"
               placeholder="Mô tả ngắn..."
               value={newCatNote}
               onChange={(e) => setNewCatNote(e.target.value)}
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
               {type === 'income' ? 'Mục tiêu tháng (VND)' : 'Hạn mức tháng (VND)'}
             </label>
             <input
@@ -102,18 +102,18 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               placeholder="0"
               value={newCatBudget}
               onChange={(e) => setNewCatBudget(formatNumberDots(parseNumberDots(e.target.value)))}
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">Từ khóa tự động (phân cách bằng dấu phẩy)</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Từ khóa tự động (phân cách bằng dấu phẩy)</label>
             <input
               type="text"
               placeholder="xang, grab, an uong..."
               value={newCatKeywords}
               onChange={(e) => setNewCatKeywords(e.target.value)}
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
@@ -135,12 +135,12 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
                 placeholder="Tên icon..."
                 value={newCatIcon || ''}
                 onChange={(e) => setNewCatIcon(e.target.value)}
-                className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
               />
               <button
                 type="button"
                 onClick={() => setShowIconPicker(true)}
-                className="h-10 w-10 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 flex items-center justify-center text-indigo-400 shrink-0 transition-colors cursor-pointer"
+                className="h-10 w-10 rounded-xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-300 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-colors cursor-pointer"
                 title="Chọn icon"
               >
                 <CategoryIcon iconName={newCatIcon} className="h-5 w-5" />
@@ -160,7 +160,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 bg-white/[0.05] hover:bg-white/[0.08] text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer text-center"
+              className="flex-1 py-2.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer text-center"
             >
               Hủy
             </button>

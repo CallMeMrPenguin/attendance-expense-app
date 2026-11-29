@@ -25,7 +25,7 @@ export const SleekDonutChart: React.FC<SleekDonutChartProps> = ({ emergencyAmoun
             cx="70"
             cy="70"
             r={radius}
-            className="stroke-white/[0.06]"
+            className="stroke-zinc-200 dark:stroke-white/[0.06]"
             strokeWidth="12"
             fill="transparent"
           />
@@ -35,7 +35,7 @@ export const SleekDonutChart: React.FC<SleekDonutChartProps> = ({ emergencyAmoun
             cx="70"
             cy="70"
             r={radius}
-            stroke="#34d399"
+            stroke="#10b981"
             strokeWidth="12"
             strokeDasharray={circumference}
             strokeDashoffset={emOffset}
@@ -49,7 +49,7 @@ export const SleekDonutChart: React.FC<SleekDonutChartProps> = ({ emergencyAmoun
             cx="70"
             cy="70"
             r={radius}
-            stroke="#38bdf8"
+            stroke="#0ea5e9"
             strokeWidth="12"
             strokeDasharray={circumference}
             strokeDashoffset={acOffset}
@@ -62,26 +62,26 @@ export const SleekDonutChart: React.FC<SleekDonutChartProps> = ({ emergencyAmoun
 
         {/* Center Ratio Display */}
         <div className="absolute flex items-center justify-center text-center">
-          <span className="text-base font-bold text-zinc-100 leading-none tabular-nums">{emShare}% / {acShare}%</span>
+          <span className="text-base font-bold text-zinc-900 dark:text-zinc-100 leading-none tabular-nums">{emShare}% / {acShare}%</span>
         </div>
       </div>
 
       {/* Clean Flat Legend */}
-      <div className="w-full divide-y divide-white/[0.06] pt-1">
+      <div className="w-full divide-y divide-zinc-200 dark:divide-white/[0.06] pt-1">
         <div className="py-2 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            <span className="font-medium text-zinc-300">Quỹ Dự Phòng</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
+            <span className="font-medium text-zinc-600 dark:text-zinc-300">Quỹ Dự Phòng</span>
           </div>
-          <span className="font-semibold text-zinc-100 tabular-nums">{emShare}%</span>
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">{emShare}%</span>
         </div>
 
         <div className="py-2 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-sky-400" />
-            <span className="font-medium text-zinc-300">Quỹ Tích Lũy</span>
+            <span className="h-2 w-2 rounded-full bg-sky-500 dark:bg-sky-400" />
+            <span className="font-medium text-zinc-600 dark:text-zinc-300">Quỹ Tích Lũy</span>
           </div>
-          <span className="font-semibold text-zinc-100 tabular-nums">{acShare}%</span>
+          <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">{acShare}%</span>
         </div>
       </div>
     </div>

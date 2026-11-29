@@ -89,38 +89,38 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
   if (!isOpen || !receipt) return null;
 
   return createPortal(
-    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-100">
-      <div className="bg-[#111216] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
+    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-900 dark:text-zinc-100">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 text-zinc-400 hover:text-white cursor-pointer"
+          className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <h3 className="text-base font-semibold text-white mb-1">
+        <h3 className="text-base font-semibold text-zinc-900 dark:text-white mb-1">
           Phân loại biên lai
         </h3>
-        <p className="text-xs text-zinc-400 mb-4">
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4">
           {(receipt.sender_name || receipt.remitter_name || (receipt.debit_account?.includes('9981397845') ? 'PHAM THI THU TRANG' : 'BUI DUC HUNG'))} {'->'} {receipt.beneficiary_name || 'Vietcombank'}
         </p>
 
-        <div className="bg-white/[0.02] p-3 rounded-xl border border-white/[0.06] space-y-1.5 mb-4 text-xs tabular-nums">
+        <div className="bg-zinc-50 dark:bg-white/[0.02] p-3 rounded-xl border border-zinc-200 dark:border-white/[0.06] space-y-1.5 mb-4 text-xs tabular-nums">
           <div className="flex justify-between">
-            <span className="text-zinc-400">Số tiền</span>
+            <span className="text-zinc-500 dark:text-zinc-400">Số tiền</span>
             <span className="text-amber-400 font-semibold">{formatVND(receipt.amount)}</span>
           </div>
           <div className="flex justify-between gap-2">
             <span className="text-zinc-400 shrink-0">Nội dung</span>
-            <span className="text-zinc-200 truncate">{receipt.details}</span>
+            <span className="text-zinc-800 dark:text-zinc-200 truncate">{receipt.details}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-zinc-400">Mã lệnh</span>
-            <span className="text-zinc-300 font-mono">{receipt.order_number}</span>
+            <span className="text-zinc-500 dark:text-zinc-400">Mã lệnh</span>
+            <span className="text-zinc-700 dark:text-zinc-300 font-mono">{receipt.order_number}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-zinc-400">Thời gian</span>
-            <span className="text-zinc-200">{formatDateTimeVN(receipt.trans_date)}</span>
+            <span className="text-zinc-500 dark:text-zinc-400">Thời gian</span>
+            <span className="text-zinc-800 dark:text-zinc-200">{formatDateTimeVN(receipt.trans_date)}</span>
           </div>
         </div>
 
@@ -128,8 +128,8 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
 
           {/* Type selection with 4-way animated sliding tab toggle */}
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400 block">Loại giao dịch</label>
-            <div className="relative flex bg-[#09090b] p-1 rounded-xl border border-white/[0.08] text-xs shrink-0 font-medium select-none w-full">
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">Loại giao dịch</label>
+            <div className="relative flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none w-full">
               <div
                 className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${
                   selectedType === 'expense'
@@ -154,7 +154,7 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
                   }
                 }}
                 className={`flex-1 relative z-10 py-1.5 text-center text-[11px] rounded-lg transition-colors cursor-pointer ${
-                  selectedType === 'expense' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+                  selectedType === 'expense' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
                 Chi tiêu
@@ -168,7 +168,7 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
                   }
                 }}
                 className={`flex-1 relative z-10 py-1.5 text-center text-[11px] rounded-lg transition-colors cursor-pointer ${
-                  selectedType === 'income' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+                  selectedType === 'income' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
                 Thu nhập
@@ -180,7 +180,7 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
                   setSelectedCat('Tiết kiệm khẩn cấp');
                 }}
                 className={`flex-1 relative z-10 py-1.5 text-center text-[11px] rounded-lg transition-colors cursor-pointer ${
-                  selectedType === 'saving' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+                  selectedType === 'saving' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
                 Tiết kiệm
@@ -192,7 +192,7 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
                   setSelectedCat('Trao đổi');
                 }}
                 className={`flex-1 relative z-10 py-1.5 text-center text-[11px] rounded-lg transition-colors cursor-pointer ${
-                  selectedType === 'exchange' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+                  selectedType === 'exchange' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
                 }`}
               >
                 Trao đổi
@@ -202,9 +202,9 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
 
           {/* Category selection */}
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400 block">Danh mục</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">Danh mục</label>
             {selectedType === 'exchange' ? (
-              <div className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-sky-300 rounded-xl px-3.5 py-2.5">
+              <div className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-sky-700 dark:text-sky-300 rounded-xl px-3.5 py-2.5">
                 {isZeroPoint || selectedCat === 'Trao đổi (Reset)' ? 'Trao đổi (Reset)' : 'Trao đổi'}
               </div>
             ) : (
@@ -232,7 +232,7 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
               />
             )}
             {selectedType === 'exchange' && (
-              <div className="mt-2 p-3 bg-white/[0.02] border border-white/[0.08] rounded-xl">
+              <div className="mt-2 p-3 bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] rounded-xl">
                 <label className="flex items-center justify-between cursor-pointer select-none">
                   <span className="text-xs font-medium text-sky-300">
                     Trao đổi (Reset)
@@ -254,18 +254,18 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
 
           {/* Note input */}
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400 block">Ghi chú</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400 block">Ghi chú</label>
             <input
               type="text"
               value={receiptNote}
               onChange={(e) => setReceiptNote(e.target.value)}
               placeholder="Ghi chú tùy chọn..."
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
           {/* Auto-classification Rule Settings */}
-          <div className="p-3 bg-white/[0.02] rounded-xl border border-white/[0.06] space-y-2.5">
+          <div className="p-3 bg-zinc-50 dark:bg-white/[0.02] rounded-xl border border-zinc-200 dark:border-white/[0.06] space-y-2.5">
             <div className="flex items-center gap-2">
               <input
                 type="checkbox"
@@ -274,7 +274,7 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
                 onChange={(e) => setCreateRule(e.target.checked)}
                 className="h-4 w-4 accent-indigo-500 rounded cursor-pointer"
               />
-              <label htmlFor="chkCreateRule" className="text-xs font-medium text-zinc-200 cursor-pointer select-none">
+              <label htmlFor="chkCreateRule" className="text-xs font-medium text-zinc-800 dark:text-zinc-200 cursor-pointer select-none">
                 Tự động phân loại biên lai tương tự
               </label>
             </div>
@@ -282,7 +282,7 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
             {createRule && (
               <div className="space-y-2 pt-1">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-medium text-zinc-400">Khớp theo trường</label>
+                  <label className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400">Khớp theo trường</label>
                   <CustomSelect
                     value={matchField}
                     onChange={(val) => {
@@ -303,13 +303,13 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-medium text-zinc-400">Từ khóa nhận diện</label>
+                  <label className="text-[11px] font-medium text-zinc-600 dark:text-zinc-400">Từ khóa nhận diện</label>
                   <input
                     type="text"
                     value={matchValue}
                     onChange={(e) => setMatchValue(e.target.value)}
                     placeholder="Nhập từ khóa khớp..."
-                    className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500"
+                    className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -338,7 +338,7 @@ export const ReceiptClassifyModal: React.FC<ReceiptClassifyModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 bg-white/[0.05] hover:bg-white/[0.08] text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer text-center"
+              className="flex-1 py-2.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer text-center"
             >
               Hủy
             </button>

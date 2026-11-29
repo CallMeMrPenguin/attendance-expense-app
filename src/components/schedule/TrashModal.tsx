@@ -63,24 +63,24 @@ export const TrashModal: React.FC<TrashModalProps> = ({
         const type = row.original.item_type;
         if (type === 'schedule') {
           return (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
               <Calendar className="w-3 h-3" />
-              Lịch Trình
+              Lịch trình
             </span>
           );
         }
         if (type === 'session') {
           return (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300">
               <Clock className="w-3 h-3" />
-              Ca Dạy Lẻ
+              Ca dạy lẻ
             </span>
           );
         }
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300">
             <Receipt className="w-3 h-3" />
-            Giao Dịch
+            Giao dịch
           </span>
         );
       }
@@ -91,9 +91,9 @@ export const TrashModal: React.FC<TrashModalProps> = ({
       accessorKey: 'item_name',
       cell: ({ row }) => (
         <div className="flex flex-col text-left py-1">
-          <span className="font-black text-white text-xs">{row.original.item_name}</span>
+          <span className="font-semibold text-zinc-900 dark:text-white text-xs">{row.original.item_name}</span>
           {row.original.deleted_month && (
-            <span className="text-[10px] text-slate-400 font-bold mt-0.5">
+            <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium mt-0.5">
               Tháng {row.original.deleted_month}
             </span>
           )}
@@ -105,7 +105,7 @@ export const TrashModal: React.FC<TrashModalProps> = ({
       header: 'Phụ Trách',
       accessorKey: 'related_user',
       cell: ({ row }) => (
-        <span className="text-xs font-bold text-slate-300">
+        <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
           {row.original.related_user || 'ADMIN'}
         </span>
       )
@@ -117,7 +117,7 @@ export const TrashModal: React.FC<TrashModalProps> = ({
       cell: ({ row }) => {
         const d = new Date(row.original.deleted_at);
         const dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-        return <span className="text-xs font-mono text-slate-400">{dateStr}</span>;
+        return <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">{dateStr}</span>;
       }
     },
     {
@@ -127,10 +127,10 @@ export const TrashModal: React.FC<TrashModalProps> = ({
       cell: ({ row }) => {
         const days = getRemainingDays(row.original.expires_at);
         return (
-          <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-black ${
+          <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold ${
             days <= 3 
-              ? 'text-rose-300 bg-rose-500/15 border border-rose-500/30' 
-              : 'text-amber-300 bg-amber-500/10 border border-amber-500/20'
+              ? 'text-rose-700 dark:text-rose-300 bg-rose-500/15' 
+              : 'text-amber-700 dark:text-amber-300 bg-amber-500/15'
           }`}>
             Còn {days} ngày
           </span>
@@ -200,19 +200,19 @@ export const TrashModal: React.FC<TrashModalProps> = ({
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-4xl bg-[#111216] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col text-left animate-mac-dropdown">
+      <div className="relative w-full max-w-4xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col text-left animate-mac-dropdown">
         {/* Header Bar */}
         <div className="flex items-start justify-between pb-4 shrink-0">
           <div className="flex items-center gap-2.5">
-            <Trash2 className="w-5 h-5 text-rose-400 shrink-0" />
+            <Trash2 className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
             <div>
-              <h2 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-white flex items-center gap-2">
                 Thùng rác
-                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/[0.06] text-zinc-300">
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-white/[0.06] text-zinc-700 dark:text-zinc-300">
                   {trashItems.length}
                 </span>
               </h2>
-              <p className="text-xs text-zinc-400 mt-0.5">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                 Lưu trữ tối đa 30 ngày trước khi tự động xóa.
               </p>
             </div>
@@ -227,14 +227,14 @@ export const TrashModal: React.FC<TrashModalProps> = ({
                     onEmptyTrash();
                   }
                 }}
-                className="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 hover:text-white text-xs font-medium transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-300 hover:text-rose-700 dark:hover:text-white text-xs font-medium transition-colors cursor-pointer"
               >
                 Dọn sạch
               </button>
             )}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg hover:bg-white/[0.08] text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.08] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -253,8 +253,8 @@ export const TrashModal: React.FC<TrashModalProps> = ({
               onClick={() => setFilterType(tab.id as any)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 filterType === tab.id
-                  ? 'bg-[#27272a] text-white'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
+                  ? 'bg-zinc-900 text-white dark:bg-[#27272a]'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.05]'
               }`}
             >
               {tab.label}

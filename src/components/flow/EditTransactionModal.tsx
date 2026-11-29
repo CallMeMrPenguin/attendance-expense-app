@@ -36,18 +36,18 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
   if (!isOpen || !editingTx) return null;
 
   return createPortal(
-    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-100">
-      <div className="bg-[#111216] border border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
+    <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-900 dark:text-zinc-100">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 text-zinc-400 hover:text-white cursor-pointer"
+          className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <h3 className="text-base font-semibold text-white mb-5">Sửa giao dịch</h3>
+        <h3 className="text-base font-semibold text-zinc-900 dark:text-white mb-5">Sửa giao dịch</h3>
 
-        <div className="relative flex bg-[#09090b] p-1 rounded-xl border border-white/[0.08] text-xs shrink-0 font-medium select-none w-full mb-5">
+        <div className="relative flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none w-full mb-5">
           <div
             className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${
               editingTx.type === 'expense'
@@ -67,7 +67,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
               setEditingTx((prev: any) => prev ? { ...prev, type: 'expense', category: expenseCats[0]?.name || 'Ăn uống' } : null);
             }}
             className={`flex-1 relative z-10 py-1.5 text-center text-xs rounded-lg transition-colors cursor-pointer ${
-              editingTx.type === 'expense' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+              editingTx.type === 'expense' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
             }`}
           >
             Chi tiêu
@@ -78,7 +78,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
               setEditingTx((prev: any) => prev ? { ...prev, type: 'income', category: incomeCats[0]?.name || 'Lương' } : null);
             }}
             className={`flex-1 relative z-10 py-1.5 text-center text-xs rounded-lg transition-colors cursor-pointer ${
-              editingTx.type === 'income' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+              editingTx.type === 'income' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
             }`}
           >
             Thu nhập
@@ -89,7 +89,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
               setEditingTx((prev: any) => prev ? { ...prev, type: 'exchange', category: 'Trao đổi' } : null);
             }}
             className={`flex-1 relative z-10 py-1.5 text-center text-xs rounded-lg transition-colors cursor-pointer ${
-              editingTx.type === 'exchange' ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+              editingTx.type === 'exchange' ? 'text-white font-semibold' : 'text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white'
             }`}
           >
             Trao đổi
@@ -98,30 +98,30 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
 
         <div className="space-y-4 text-left">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">Mô tả</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Mô tả</label>
             <input
               type="text"
               value={editingTx.desc || ''}
               onChange={(e) => setEditingTx((prev: any) => prev ? { ...prev, desc: e.target.value } : null)}
-              className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
               required
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-400">Số tiền (đ)</label>
+              <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Số tiền (đ)</label>
               <input
                 type="text"
                 value={formatNumberDots(editingTx.amount || 0)}
                 onChange={(e) => setEditingTx((prev: any) => prev ? { ...prev, amount: parseNumberDots(e.target.value) } : null)}
-                className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
+                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-zinc-400">Ngày ghi nhận</label>
+              <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Ngày ghi nhận</label>
               <CustomDatePicker
                 value={editingTx.date}
                 onChange={(dateStr) => setEditingTx((prev: any) => prev ? { ...prev, date: dateStr } : null)}
@@ -130,10 +130,10 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-zinc-400">Danh mục</label>
+            <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Danh mục</label>
             <div>
               {editingTx.type === 'exchange' ? (
-                <div className="w-full bg-[#09090b] border border-white/10 text-xs font-medium text-sky-300 rounded-xl px-3.5 py-2.5">
+                <div className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-sky-700 dark:text-sky-300 rounded-xl px-3.5 py-2.5">
                   {editingTx.isZeroPoint || editingTx.category === 'Trao đổi (Reset)' ? 'Trao đổi (Reset)' : 'Trao đổi'}
                 </div>
               ) : (
@@ -150,7 +150,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
             </div>
             {editingTx.type === 'exchange' && (
               <div className="mt-2">
-                <label className="flex items-center justify-between p-3 bg-white/[0.02] border border-white/[0.08] rounded-xl cursor-pointer select-none">
+                <label className="flex items-center justify-between p-3 bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] rounded-xl cursor-pointer select-none">
                   <div className="flex items-center gap-2">
                     <MaterialSymbol icon="restart_alt" size={18} className="text-sky-400" />
                     <span className="text-xs font-medium text-sky-300">
@@ -179,11 +179,11 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
             onClick={() => setEditingTx((prev: any) => prev ? { ...prev, isRecurring: !prev.isRecurring } : null)}
             className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer ${
               editingTx.isRecurring 
-                ? 'bg-indigo-500/10 border-indigo-500/30 text-white' 
-                : 'bg-white/[0.02] border-white/[0.08] text-zinc-400 hover:border-white/15'
+                ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-700 dark:text-white' 
+                : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-white/15'
             }`}
           >
-            <span className="text-xs font-medium text-zinc-200">Giao dịch cố định hằng tháng</span>
+            <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">Giao dịch cố định hằng tháng</span>
             <input 
               type="checkbox" 
               checked={!!editingTx.isRecurring} 
@@ -210,7 +210,7 @@ export const EditTransactionModal: React.FC<EditTransactionModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 bg-white/[0.05] hover:bg-white/[0.08] text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer text-center"
+              className="flex-1 py-2.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 font-medium text-xs rounded-xl transition-colors cursor-pointer text-center"
             >
               Hủy
             </button>

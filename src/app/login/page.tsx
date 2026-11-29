@@ -9,12 +9,16 @@ import {
   AlertCircle, 
   Loader2, 
   Eye, 
-  EyeOff 
+  EyeOff,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { useTheme } from '@/context/ThemeContext';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { isDark, toggleTheme } = useTheme();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -184,20 +188,29 @@ export default function LoginPage() {
 
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#09090b] p-4 select-none relative overflow-hidden">
-      <div className="w-full max-w-sm bg-[#111216] border border-white/[0.08] rounded-2xl shadow-2xl p-7 animate-mac-dropdown text-zinc-100 relative z-10">
+    <main className="min-h-screen flex items-center justify-center bg-[#f4f4f5] dark:bg-[#09090b] p-4 select-none relative overflow-hidden transition-colors">
+      <button
+        type="button"
+        onClick={toggleTheme}
+        className="fixed top-4 right-4 p-2 rounded-xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#181920] transition-colors cursor-pointer z-20"
+        title={isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối'}
+      >
+        {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-indigo-600" />}
+      </button>
+
+      <div className="w-full max-w-sm bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl shadow-xl dark:shadow-2xl p-7 animate-mac-dropdown text-zinc-900 dark:text-zinc-100 relative z-10">
         {/* Header/Logo */}
         <div className="flex flex-col items-center mb-7 text-center">
-          <div className="bg-[#181920] border border-white/10 rounded-xl flex items-center justify-center text-indigo-400 h-12 w-12 mb-3">
+          <div className="bg-indigo-50 border border-indigo-200 dark:bg-[#181920] dark:border-white/10 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 h-12 w-12 mb-3">
             <Wallet className="h-6 w-6" />
           </div>
-          <h1 className="font-bold text-lg text-zinc-100 leading-tight">Finance Dashboard</h1>
+          <h1 className="font-bold text-lg text-zinc-900 dark:text-zinc-100 leading-tight">Finance Dashboard</h1>
           <p className="text-zinc-500 text-xs mt-1">Đăng nhập hệ thống</p>
         </div>
 
         {/* Error message */}
         {error && (
-          <div className="flex items-center gap-2 bg-rose-500/10 border border-rose-500/20 rounded-xl p-3 text-rose-400 text-xs font-medium mb-5 animate-mac-dropdown">
+          <div className="flex items-center gap-2 bg-rose-500/10 border border-rose-500/20 rounded-xl p-3 text-rose-600 dark:text-rose-400 text-xs font-medium mb-5 animate-mac-dropdown">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <p>{error}</p>
           </div>
@@ -206,11 +219,11 @@ export default function LoginPage() {
         {/* Login Form */}
         <form onSubmit={handleLogin} className="space-y-4">
           <div className="space-y-1.5 text-left">
-            <label htmlFor="username" className="text-zinc-400 font-medium text-xs block">
+            <label htmlFor="username" className="text-zinc-600 dark:text-zinc-400 font-medium text-xs block">
               Tên đăng nhập
             </label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 dark:text-zinc-500" />
               <input
                 id="username"
                 type="text"
@@ -219,17 +232,17 @@ export default function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Nhập tên đăng nhập..."
-                className="w-full pl-9 pr-4 py-2.5 bg-[#0d0e12] border border-white/10 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
+                className="w-full pl-9 pr-4 py-2.5 bg-zinc-50 dark:bg-[#0d0e12] border border-zinc-200 dark:border-white/10 rounded-xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
               />
             </div>
           </div>
 
           <div className="space-y-1.5 text-left">
-            <label htmlFor="password" className="text-zinc-400 font-medium text-xs block">
+            <label htmlFor="password" className="text-zinc-600 dark:text-zinc-400 font-medium text-xs block">
               Mật khẩu
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 dark:text-zinc-500" />
               <input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
@@ -238,12 +251,12 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Nhập mật khẩu..."
-                className="w-full pl-9 pr-10 py-2.5 bg-[#0d0e12] border border-white/10 rounded-xl text-white placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
+                className="w-full pl-9 pr-10 py-2.5 bg-zinc-50 dark:bg-[#0d0e12] border border-zinc-200 dark:border-white/10 rounded-xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-white/5 rounded-lg text-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-zinc-200 dark:hover:bg-white/5 rounded-lg text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors cursor-pointer"
                 title={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -253,12 +266,12 @@ export default function LoginPage() {
 
           {/* Remember me checkbox row */}
           <div className="flex items-center justify-between pt-0.5 select-none">
-            <label className="flex items-center gap-2 cursor-pointer text-zinc-400 hover:text-zinc-200 text-xs font-medium">
+            <label className="flex items-center gap-2 cursor-pointer text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 text-xs font-medium">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-white/10 bg-[#0d0e12] accent-indigo-500 cursor-pointer"
+                className="h-3.5 w-3.5 rounded border-zinc-300 dark:border-white/10 accent-indigo-500 cursor-pointer"
               />
               <span>Ghi nhớ đăng nhập</span>
             </label>

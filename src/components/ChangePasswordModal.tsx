@@ -66,19 +66,19 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
       onClick={(e) => e.stopPropagation()}
     >
       <div 
-        className="bg-[#111216] text-zinc-100 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-white/10 pointer-events-auto animate-mac-modal"
+        className="bg-white dark:bg-[#111216] text-zinc-900 dark:text-zinc-100 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-zinc-200 dark:border-white/10 pointer-events-auto animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Header */}
         <div className="px-6 py-4 flex justify-between items-center">
-          <h2 className="text-base font-semibold flex items-center gap-2 text-white">
+          <h2 className="text-base font-semibold flex items-center gap-2 text-zinc-900 dark:text-white">
             <Lock className="h-4 w-4 text-indigo-400" />
             Đổi mật khẩu
           </h2>
           <button 
             onClick={onClose}
-            className="p-1.5 hover:bg-white/[0.06] rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 hover:bg-zinc-100 dark:hover:bg-white/[0.06] rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -99,7 +99,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
             )}
 
             <div className="space-y-1.5">
-              <label className="text-zinc-400 text-xs font-medium">
+              <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium">
                 Mật khẩu mới *
               </label>
               <div className="relative">
@@ -111,12 +111,12 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Tối thiểu 6 ký tự..."
-                  className="w-full pl-10 pr-10 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
+                  className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
                 />
                 <button
                   type="button"
                   onClick={() => setShowNewPassword(!showNewPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 cursor-pointer"
                   title={showNewPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                 >
                   {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -125,7 +125,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-zinc-400 text-xs font-medium">
+              <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium">
                 Xác nhận mật khẩu *
               </label>
               <div className="relative">
@@ -137,12 +137,12 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Nhập lại mật khẩu mới..."
-                  className="w-full pl-10 pr-10 py-2.5 bg-[#09090b] border border-white/10 rounded-xl text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
+                  className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200 cursor-pointer"
                   title={showConfirmPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                 >
                   {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -152,12 +152,12 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 bg-[#0e0f13] flex justify-end gap-2">
+          <div className="px-6 py-4 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-transparent flex justify-end gap-2">
             <button
               type="button"
               disabled={loading}
               onClick={onClose}
-              className="px-4 py-2 text-zinc-300 hover:bg-white/[0.06] rounded-xl text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
+              className="px-4 py-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-white/[0.06] rounded-xl text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
             >
               Hủy
             </button>

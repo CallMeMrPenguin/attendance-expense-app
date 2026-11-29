@@ -109,10 +109,10 @@ export default function CustomDatePicker({ value, onChange }: CustomDatePickerPr
       <button
         type="button"
         onClick={() => setIsOpen(o => !o)}
-        className="w-full flex items-center justify-between bg-[#09090b] border border-white/10 hover:border-white/20 text-white text-xs font-medium rounded-xl px-3.5 py-2.5 cursor-pointer transition-colors text-left"
+        className="w-full flex items-center justify-between bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/20 text-zinc-900 dark:text-white text-xs font-medium rounded-xl px-3.5 py-2.5 cursor-pointer transition-colors text-left"
       >
         <div className="flex items-center gap-2">
-          <CalendarIcon className="h-4 w-4 text-white shrink-0" />
+          <CalendarIcon className="h-4 w-4 text-zinc-700 dark:text-white shrink-0" />
           <span>{value ? formatDateVN(value) : 'Chọn ngày...'}</span>
         </div>
         <ChevronDown className="h-4 w-4 text-zinc-400" />
@@ -120,7 +120,7 @@ export default function CustomDatePicker({ value, onChange }: CustomDatePickerPr
 
       {isOpen && (
         <div 
-          className="absolute top-full mt-2 left-0 z-[200] w-64 bg-[#111216] border border-white/10 rounded-xl shadow-2xl p-4 animate-mac-dropdown origin-top-left text-center"
+          className="absolute top-full mt-2 left-0 z-[200] w-64 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl p-4 animate-mac-dropdown origin-top-left text-center"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -128,17 +128,17 @@ export default function CustomDatePicker({ value, onChange }: CustomDatePickerPr
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="p-1.5 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="text-xs font-semibold text-white">
+            <span className="text-xs font-semibold text-zinc-900 dark:text-white">
               {monthNames[currentMonth]} {currentYear}
             </span>
             <button
               type="button"
               onClick={handleNextMonth}
-              className="p-1.5 rounded-lg hover:bg-white/[0.06] text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -147,7 +147,7 @@ export default function CustomDatePicker({ value, onChange }: CustomDatePickerPr
           {/* Days of week header */}
           <div className="grid grid-cols-7 gap-1 mb-1.5 text-[10px] font-medium text-zinc-500 select-none">
             {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => (
-              <div key={d} className={d === 'CN' ? 'text-rose-400' : ''}>{d}</div>
+              <div key={d} className={d === 'CN' ? 'text-rose-600 dark:text-rose-400' : ''}>{d}</div>
             ))}
           </div>
 
@@ -168,8 +168,8 @@ export default function CustomDatePicker({ value, onChange }: CustomDatePickerPr
                     active
                       ? 'bg-indigo-600 text-white cursor-pointer'
                       : isWeekendCell
-                        ? 'text-rose-400 hover:bg-white/[0.06] cursor-pointer'
-                        : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white cursor-pointer'
+                        ? 'text-rose-600 dark:text-rose-400 hover:bg-zinc-100 dark:hover:bg-white/[0.06] cursor-pointer'
+                        : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-white cursor-pointer'
                   }`}
                 >
                   {day}

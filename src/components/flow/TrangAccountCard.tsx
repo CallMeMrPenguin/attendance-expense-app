@@ -107,12 +107,12 @@ export const TrangAccountCard: React.FC<TrangAccountCardProps> = ({
   }, [trangAccountBalance, bankReceipts, manualTransactions, chartSelectedMonths]);
 
   return (
-    <div className="p-5 bg-[#111216] border border-white/[0.08] rounded-2xl space-y-4">
+    <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl space-y-4 shadow-sm dark:shadow-none">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <h3 className="text-sm font-semibold text-zinc-100">Tài khoản Trang</h3>
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Tài khoản Trang</h3>
           {monthLabel && (
-            <span className="text-[11px] font-medium text-zinc-400">
+            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
               {monthLabel}
             </span>
           )}
@@ -120,7 +120,7 @@ export const TrangAccountCard: React.FC<TrangAccountCardProps> = ({
         <button
           type="button"
           onClick={onEditBalance}
-          className="flex items-center gap-1.5 px-2.5 py-1 bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-white rounded-lg text-xs font-medium transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-2.5 py-1 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white rounded-lg text-xs font-medium transition-colors cursor-pointer"
           title="Chỉnh sửa số dư ban đầu"
         >
           <Edit3 className="h-3.5 w-3.5" />
@@ -128,15 +128,15 @@ export const TrangAccountCard: React.FC<TrangAccountCardProps> = ({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06] bg-[#0d0e12] rounded-xl border border-white/[0.06]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-white/[0.06] bg-zinc-50 dark:bg-[#0d0e12] rounded-xl border border-zinc-200 dark:border-white/[0.06]">
         <div className="p-3.5 flex flex-col justify-center text-left">
           <span className="text-[11px] font-medium text-zinc-500">Số dư ban đầu</span>
-          <span className="text-sm font-semibold text-zinc-100 mt-1 tabular-nums">{formatVND(trangAccountBalance)}</span>
+          <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">{formatVND(trangAccountBalance)}</span>
         </div>
         <button
           type="button"
           onClick={() => setShowTrangTxList(prev => !prev)}
-          className="p-3.5 hover:bg-white/[0.03] flex flex-col justify-center text-left transition-colors cursor-pointer select-none"
+          className="p-3.5 hover:bg-zinc-100 dark:hover:bg-white/[0.03] flex flex-col justify-center text-left transition-colors cursor-pointer select-none"
         >
           <div className="flex items-center justify-between w-full">
             <span className="text-[11px] font-medium text-zinc-500">
@@ -144,11 +144,11 @@ export const TrangAccountCard: React.FC<TrangAccountCardProps> = ({
             </span>
             <ChevronDown className={`h-3.5 w-3.5 text-zinc-500 transition-transform duration-200 ${showTrangTxList ? 'rotate-180' : ''}`} />
           </div>
-          <span className="text-sm font-semibold text-rose-400 mt-1 tabular-nums">-{formatVND(trangSpentAmount)}</span>
+          <span className="text-sm font-semibold text-rose-600 dark:text-rose-400 mt-1 tabular-nums">-{formatVND(trangSpentAmount)}</span>
         </button>
         <div className="p-3.5 flex flex-col justify-center text-left">
           <span className="text-[11px] font-medium text-zinc-500">Số dư hiện tại</span>
-          <span className={`text-sm font-bold mt-1 tabular-nums ${trangCurrentBalance >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+          <span className={`text-sm font-bold mt-1 tabular-nums ${trangCurrentBalance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
             {formatVND(trangCurrentBalance)}
           </span>
         </div>
@@ -161,20 +161,20 @@ export const TrangAccountCard: React.FC<TrangAccountCardProps> = ({
               Không có giao dịch chi trả nào trong {monthLabel || 'kỳ đã chọn'}
             </div>
           ) : (
-            <div className="max-h-60 overflow-y-auto divide-y divide-white/[0.06] pr-1">
+            <div className="max-h-60 overflow-y-auto divide-y divide-zinc-200 dark:divide-white/[0.06] pr-1">
               {trangTxs.map((t: any) => (
                 <div
                   key={t.id}
                   className="flex items-center justify-between py-2.5 gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-zinc-200 truncate">{t.desc || 'Giao dịch chi tiêu'}</div>
+                    <div className="text-xs font-medium text-zinc-800 dark:text-zinc-200 truncate">{t.desc || 'Giao dịch chi tiêu'}</div>
                     <div className="text-[11px] text-zinc-500 flex items-center gap-3 mt-0.5">
                       <span>{t.date ? formatDateTimeVN(t.date) : ''}</span>
-                      <span className="text-zinc-400">{t.category}</span>
+                      <span className="text-zinc-500 dark:text-zinc-400">{t.category}</span>
                     </div>
                   </div>
-                  <div className="text-xs font-semibold text-rose-400 shrink-0 tabular-nums">
+                  <div className="text-xs font-semibold text-rose-600 dark:text-rose-400 shrink-0 tabular-nums">
                     -{formatVND(t.amount)}
                   </div>
                 </div>

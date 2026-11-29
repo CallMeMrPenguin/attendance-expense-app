@@ -34,40 +34,34 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      {/* Floating Modern Dark Toast Notification Stack */}
+      {/* Floating Theme-aware Toast Notification Stack */}
       <div className="fixed top-5 right-5 z-[99999] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between p-3.5 rounded-2xl border shadow-[0_10px_30px_rgba(0,0,0,0.8)] animate-slide-in transition-all ${
+            className={`pointer-events-auto flex items-center justify-between p-3.5 rounded-xl border shadow-lg animate-slide-in transition-all ${
               toast.type === 'error'
-                ? 'bg-[#150a0f] border-rose-500/40 text-rose-300 shadow-[0_0_20px_rgba(244,63,94,0.25)]'
+                ? 'bg-white dark:bg-[#181115] border-rose-300 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
                 : toast.type === 'info'
-                ? 'bg-[#0a0f1d] border-indigo-500/40 text-indigo-300 shadow-[0_0_20px_rgba(99,102,241,0.25)]'
-                : 'bg-[#081813] border-emerald-500/40 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.25)]'
+                ? 'bg-white dark:bg-[#11131a] border-indigo-300 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300'
+                : 'bg-white dark:bg-[#0f1715] border-emerald-300 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
             }`}
           >
-            <div className="flex items-center gap-3 text-xs font-bold leading-snug">
+            <div className="flex items-center gap-2.5 text-xs font-medium leading-snug">
               {toast.type === 'error' && (
-                <div className="p-1.5 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 shrink-0">
-                  <AlertCircle className="h-4 w-4" />
-                </div>
+                <AlertCircle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" />
               )}
               {toast.type === 'info' && (
-                <div className="p-1.5 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 shrink-0">
-                  <Info className="h-4 w-4" />
-                </div>
+                <Info className="h-4 w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
               )}
               {toast.type === 'success' && (
-                <div className="p-1.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
-                  <CheckCircle2 className="h-4 w-4" />
-                </div>
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               )}
-              <span className="text-white font-extrabold">{toast.message}</span>
+              <span className="text-zinc-900 dark:text-white font-semibold">{toast.message}</span>
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="p-1 text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0 ml-2"
+              className="p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-white transition-colors cursor-pointer shrink-0 ml-2"
             >
               <X className="h-4 w-4" />
             </button>

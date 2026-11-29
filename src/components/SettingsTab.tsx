@@ -42,7 +42,8 @@ interface SettingsTabProps {
   handleLogout: () => Promise<void>;
 }
 
-import { Pin, Layout, Check } from 'lucide-react';
+import { Pin, Sun, Moon } from 'lucide-react';
+import { useTheme } from '@/context/ThemeContext';
 
 export default function SettingsTab({
   currentUser,
@@ -74,6 +75,7 @@ export default function SettingsTab({
   handleLogout
 }: SettingsTabProps) {
   const { showToast } = useToast();
+  const { theme, setTheme } = useTheme();
   const [importStr, setImportStr] = useState('');
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
 
@@ -160,15 +162,58 @@ export default function SettingsTab({
 
   return (
     <div className="space-y-6 animate-mac-dropdown text-left">
-      <h2 className="text-xl font-bold text-zinc-100 tracking-tight">Cài đặt</h2>
+      <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Cài đặt</h2>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-        {/* Sidebar Pin Setting */}
-        <div className="p-5 bg-[#111216] border border-white/[0.08] rounded-2xl xl:col-span-2 flex items-center justify-between gap-4">
+        {/* Theme Selector Card */}
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Pin className="h-4 w-4 text-zinc-400 shrink-0" />
+            {theme === 'dark' ? (
+              <Moon className="h-4 w-4 text-indigo-500 shrink-0" />
+            ) : (
+              <Sun className="h-4 w-4 text-amber-500 shrink-0" />
+            )}
             <div>
-              <span className="font-semibold text-sm text-zinc-100 block">Ghim thanh điều hướng</span>
+              <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-100 block">Chế độ hiển thị</span>
+              <span className="text-xs text-zinc-500">Chuyển giữa nền Sáng và Tối</span>
+            </div>
+          </div>
+
+          <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs font-medium select-none w-36 shrink-0">
+            <div
+              className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
+              style={{
+                left: theme === 'light' ? '4px' : 'calc(50% + 1px)',
+                width: 'calc(50% - 4px)',
+              }}
+            />
+            <button
+              type="button"
+              onClick={() => setTheme('light')}
+              className={`relative z-10 flex-1 py-1 text-center cursor-pointer transition-colors ${
+                theme === 'light' ? 'text-zinc-900 font-semibold' : 'text-zinc-500 dark:text-zinc-400'
+              }`}
+            >
+              Sáng
+            </button>
+            <button
+              type="button"
+              onClick={() => setTheme('dark')}
+              className={`relative z-10 flex-1 py-1 text-center cursor-pointer transition-colors ${
+                theme === 'dark' ? 'text-white font-semibold' : 'text-zinc-500'
+              }`}
+            >
+              Tối
+            </button>
+          </div>
+        </div>
+
+        {/* Sidebar Pin Setting */}
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <Pin className="h-4 w-4 text-zinc-500 dark:text-zinc-400 shrink-0" />
+            <div>
+              <span className="font-semibold text-sm text-zinc-900 dark:text-zinc-100 block">Ghim thanh điều hướng</span>
               <span className="text-xs text-zinc-500">Giữ sidebar luôn mở rộng</span>
             </div>
           </div>
@@ -181,7 +226,7 @@ export default function SettingsTab({
               }
             }}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer shrink-0 ${
-              isSidebarPinned ? 'bg-indigo-600' : 'bg-zinc-700'
+              isSidebarPinned ? 'bg-indigo-600' : 'bg-zinc-300 dark:bg-zinc-700'
             }`}
           >
             <span
@@ -193,34 +238,34 @@ export default function SettingsTab({
         </div>
 
         {/* Account Profile Card */}
-        <div className="p-5 bg-[#111216] border border-white/[0.08] rounded-2xl space-y-4">
-          <h3 className="text-sm font-semibold text-zinc-100">Tài khoản</h3>
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl space-y-4">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Tài khoản</h3>
 
-          <div className="divide-y divide-white/[0.06] text-xs">
+          <div className="divide-y divide-zinc-200 dark:divide-white/[0.06] text-xs">
             <div className="flex justify-between py-2.5">
-              <span className="text-zinc-400">Tên người dùng</span>
-              <span className="text-zinc-100 font-semibold">{currentUser.username}</span>
+              <span className="text-zinc-500 dark:text-zinc-400">Tên người dùng</span>
+              <span className="text-zinc-900 dark:text-zinc-100 font-semibold">{currentUser.username}</span>
             </div>
             <div className="flex justify-between py-2.5">
-              <span className="text-zinc-400">Vai trò</span>
-              <span className="text-zinc-200 font-semibold">{currentUser.role === 'admin' ? 'Quản trị' : 'Giáo viên'}</span>
+              <span className="text-zinc-500 dark:text-zinc-400">Vai trò</span>
+              <span className="text-zinc-800 dark:text-zinc-200 font-semibold">{currentUser.role === 'admin' ? 'Quản trị' : 'Giáo viên'}</span>
             </div>
             <div className="flex justify-between py-2.5">
-              <span className="text-zinc-400">Giáo viên đồng bộ</span>
-              <span className="text-zinc-100 font-semibold">{currentUser.teacherName}</span>
+              <span className="text-zinc-500 dark:text-zinc-400">Giáo viên đồng bộ</span>
+              <span className="text-zinc-900 dark:text-zinc-100 font-semibold">{currentUser.teacherName}</span>
             </div>
           </div>
 
           <div className="flex gap-2.5 pt-1">
             <button
               onClick={() => setPasswordModalOpen(true)}
-              className="flex-1 py-2 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer text-center"
+              className="flex-1 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer text-center"
             >
               Đổi mật khẩu
             </button>
             <button
               onClick={handleLogout}
-              className="flex-1 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-semibold text-xs rounded-xl transition-colors cursor-pointer text-center"
+              className="flex-1 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-semibold text-xs rounded-xl transition-colors cursor-pointer text-center"
             >
               Đăng xuất
             </button>
@@ -228,10 +273,10 @@ export default function SettingsTab({
         </div>
 
         {/* Delete data card */}
-        <div className="p-5 bg-[#111216] border border-white/[0.08] rounded-2xl flex flex-col justify-between space-y-4">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl flex flex-col justify-between space-y-4">
           <div className="space-y-1.5">
-            <h3 className="text-sm font-semibold text-zinc-100">Đặt lại dữ liệu tài chính</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Đặt lại dữ liệu tài chính</h3>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
               Xóa toàn bộ giao dịch dòng tiền và số dư tiết kiệm. Lịch dạy vẫn được giữ nguyên.
             </p>
           </div>
@@ -244,12 +289,12 @@ export default function SettingsTab({
         </div>
 
         {/* Backup Restores */}
-        <div className="p-5 bg-[#111216] border border-white/[0.08] rounded-2xl space-y-4 xl:col-span-2">
-          <h3 className="text-sm font-semibold text-zinc-100">Sao lưu & khôi phục (JSON)</h3>
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl space-y-4 xl:col-span-2">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Sao lưu & khôi phục (JSON)</h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="text-xs font-medium text-zinc-400 block">Dữ liệu hiện tại</label>
+              <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 block">Dữ liệu hiện tại</label>
               <textarea
                 readOnly
                 value={JSON.stringify({
@@ -258,24 +303,24 @@ export default function SettingsTab({
                   history: savingsHistory,
                   budgets: categoryBudgets
                 }, null, 2)}
-                className="w-full h-32 bg-[#09090b] border border-white/[0.08] rounded-xl p-3 text-[11px] font-mono text-zinc-300 focus:outline-none scrollbar-thin resize-none"
+                className="w-full h-32 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.08] rounded-xl p-3 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 focus:outline-none scrollbar-thin resize-none"
               />
               <button
                 type="button"
                 onClick={handleExportData}
-                className="w-full py-2 bg-white/[0.06] hover:bg-white/[0.1] text-zinc-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
+                className="w-full py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 font-semibold text-xs rounded-xl transition-colors cursor-pointer"
               >
                 Sao chép JSON
               </button>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-medium text-zinc-400 block">Khôi phục từ chuỗi JSON</label>
+              <label className="text-xs font-medium text-zinc-500 dark:text-zinc-400 block">Khôi phục từ chuỗi JSON</label>
               <textarea
                 value={importStr}
                 onChange={(e) => setImportStr(e.target.value)}
                 placeholder="Dán chuỗi JSON vào đây..."
-                className="w-full h-32 bg-[#09090b] border border-white/[0.08] rounded-xl p-3 text-[11px] font-mono text-zinc-300 focus:outline-none focus:border-indigo-500 scrollbar-thin resize-none"
+                className="w-full h-32 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.08] rounded-xl p-3 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-indigo-500 scrollbar-thin resize-none"
               />
               <button
                 type="button"
