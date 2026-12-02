@@ -62,7 +62,7 @@ export const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({
                   />
                   {displayList.map((t) => {
                     const isActive = t === activeTeacherName;
-                    const label = t === 'ADMIN' ? 'Hưng (Admin)' : (t === 'Phạm Thị Thu Trang' ? 'Thu Trang' : t);
+                    const label = t === 'ADMIN' ? 'Hùng (Admin)' : (t === 'Phạm Thị Thu Trang' ? 'Thu Trang' : t);
                     return (
                       <button
                         key={t}
