@@ -25,6 +25,7 @@
   --text-main: #09090b;
   --text-muted: #52525b;
   --border-color: rgba(0, 0, 0, 0.08);
+  --border-color-hover: rgba(0, 0, 0, 0.16);
   --slate-250: rgba(0, 0, 0, 0.05);
   --slate-850: #f4f4f5;
 }
@@ -33,12 +34,12 @@
   color-scheme: dark;
   --background: #09090b;
   --foreground: #f4f4f5;
-  --bg-surface: #111216;
-  --bg-subtle: #0d0e12;
-  --bg-sidebar: #0d0e12;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
-  --scrollbar-hover: rgba(255, 255, 255, 0.28);
+  --bg-surface: #121318;
+  --bg-subtle: #0e0f14;
+  --bg-sidebar: #0e0f14;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+  --scrollbar-hover: rgba(255, 255, 255, 0.36);
   --primary: #4f46e5;
   --primary-hover: #6366f1;
   --primary-light: rgba(79, 70, 229, 0.12);
@@ -50,9 +51,10 @@
   --danger-bg: rgba(244, 63, 94, 0.1);
   --text-main: #f4f4f5;
   --text-muted: #a1a1aa;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --slate-250: rgba(255, 255, 255, 0.06);
-  --slate-850: #111216;
+  --border-color: rgba(255, 255, 255, 0.18);
+  --border-color-hover: rgba(255, 255, 255, 0.3);
+  --slate-250: rgba(255, 255, 255, 0.14);
+  --slate-850: #121318;
 }
 
 @theme {
@@ -177,7 +179,7 @@ select {
 }
 
 .gradient-border-card:hover {
-  border-color: var(--border-color);
+  border-color: var(--border-color-hover);
 }
 
 .kpi-card-green,

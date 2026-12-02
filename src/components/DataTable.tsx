@@ -168,7 +168,7 @@ function DraggableHeader({
     <th
       ref={setNodeRef}
       style={style}
-      className={`select-none relative border-b border-r border-zinc-200 dark:border-white/[0.06] last:border-r-0 bg-zinc-50 dark:bg-[#14151a] ${
+      className={`select-none relative border-b border-r border-zinc-200 dark:border-white/[0.15] last:border-r-0 bg-zinc-50 dark:bg-[#14151a] ${
         isPinned ? 'bg-zinc-50 dark:bg-[#14151a]' : ''
       }`}
     >
@@ -236,7 +236,7 @@ function ColumnVisibilityDropdown<TData>({
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white border border-zinc-200 dark:border-white/[0.08] text-xs font-medium transition cursor-pointer"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white border border-zinc-200 dark:border-white/[0.18] text-xs font-medium transition cursor-pointer"
         title="Hiển thị & Căn chỉnh cột"
       >
         <SlidersHorizontal size={13} className="text-zinc-400" />
@@ -245,9 +245,9 @@ function ColumnVisibilityDropdown<TData>({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 z-[9999] w-80 max-h-[85vh] overflow-y-auto bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl p-3 space-y-2.5 animate-mac-dropdown scrollbar-thin">
+        <div className="absolute right-0 top-full mt-2 z-[9999] w-80 max-h-[85vh] overflow-y-auto bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-3 space-y-2.5 animate-mac-dropdown scrollbar-thin">
           {/* TAB SWITCHER */}
-          <div className="flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-lg border border-zinc-200 dark:border-white/[0.06] text-xs font-medium">
+          <div className="flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-lg border border-zinc-200 dark:border-white/[0.15] text-xs font-medium">
             <button
               type="button"
               onClick={() => setActiveTab('visibility')}
@@ -351,7 +351,7 @@ function ColumnVisibilityDropdown<TData>({
 
           {/* RESET BUTTON */}
           {onResetColumnWidths && (
-            <div className="pt-2 border-t border-zinc-200 dark:border-white/10 mt-1">
+            <div className="pt-2 border-t border-zinc-200 dark:border-white/[0.22] mt-1">
               <button
                 type="button"
                 onClick={() => {
@@ -486,7 +486,7 @@ function ExportDropdown<TData>({
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white border border-zinc-200 dark:border-white/[0.08] text-xs font-medium transition cursor-pointer"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white border border-zinc-200 dark:border-white/[0.18] text-xs font-medium transition cursor-pointer"
         title="Xuất dữ liệu"
       >
         <Download size={13} className="text-emerald-400" />
@@ -495,7 +495,7 @@ function ExportDropdown<TData>({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 z-[60] w-44 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl p-1.5 space-y-1 animate-mac-dropdown">
+        <div className="absolute right-0 top-full mt-2 z-[60] w-44 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-1.5 space-y-1 animate-mac-dropdown">
           <button
             type="button"
             onClick={exportExcel}
@@ -892,10 +892,10 @@ export function DataTable<TData>({
   const orderedHeaderIds = table.getHeaderGroups()[0]?.headers.map(h => h.id) ?? [];
 
   return (
-    <div className="flex flex-col min-h-0 w-full font-sans border border-zinc-200 dark:border-white/[0.08] rounded-2xl overflow-hidden bg-white dark:bg-[#111216] shadow-sm dark:shadow-none">
+    <div className="flex flex-col min-h-0 w-full font-sans border border-zinc-200 dark:border-white/[0.18] rounded-2xl overflow-hidden bg-white dark:bg-[#111216] shadow-sm dark:shadow-none">
       {/* ── TOOLBAR ─────────────────────────────────────────────────────────── */}
       {(enableGlobalSearch || enableColumnVisibility || enableExport || toolbarLeft || toolbarRight) && (
-        <div className="flex flex-wrap items-center gap-2 px-3 py-2.5 border-b border-zinc-200 dark:border-white/[0.06] bg-white dark:bg-[#111216] shrink-0">
+        <div className="flex flex-wrap items-center gap-2 px-3 py-2.5 border-b border-zinc-200 dark:border-white/[0.15] bg-white dark:bg-[#111216] shrink-0">
           {/* Left */}
           <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
             {enableGlobalSearch && (
@@ -906,7 +906,7 @@ export function DataTable<TData>({
                   value={globalFilter}
                   onChange={e => setGlobalFilter(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.08] text-zinc-900 dark:text-white text-xs rounded-lg pl-8 pr-8 py-1.5 focus:outline-none focus:border-indigo-500/50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 font-medium transition"
+                  className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.18] text-zinc-900 dark:text-white text-xs rounded-lg pl-8 pr-8 py-1.5 focus:outline-none focus:border-indigo-500/50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 font-medium transition"
                 />
                 {globalFilter && (
                   <button type="button" onClick={() => setGlobalFilter('')}
@@ -1109,7 +1109,7 @@ export function DataTable<TData>({
                                 key={cell.id}
                                 className={`
                                   py-3 ${isSelectCol ? 'px-1' : 'px-3.5'} font-medium text-zinc-700 dark:text-zinc-200 text-xs sm:text-sm
-                                  border-b border-zinc-200 dark:border-white/[0.05]
+                                  border-b border-r border-zinc-200 dark:border-white/[0.14] last:border-r-0
                                   ${isCentered ? 'text-center' : 'text-left'}
                                   ${isPinned ? 'bg-inherit' : ''}
                                   ${isLastRow && isFirstCell ? 'rounded-bl-xl' : ''}
@@ -1136,7 +1136,7 @@ export function DataTable<TData>({
                         </tr>
 
                         {row.getIsExpanded() && renderSubComponent && (
-                          <tr className="bg-zinc-50 dark:bg-[#0c0d10] border-b border-zinc-200 dark:border-white/[0.05]">
+                          <tr className="bg-zinc-50 dark:bg-[#0c0d10] border-b border-zinc-200 dark:border-white/[0.14]">
                             <td colSpan={row.getVisibleCells().length} className="px-5 py-4">
                               {renderSubComponent({ row })}
                             </td>
@@ -1156,7 +1156,7 @@ export function DataTable<TData>({
 
           {/* ── PAGINATION ──────────────────────────────────────────────────── */}
           {showPagination && pageCount > 0 && !useVirt && (
-            <div className="shrink-0 px-4 py-2.5 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+            <div className="shrink-0 px-4 py-2.5 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.15] flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
               <div className="flex items-center gap-3 flex-wrap">
                 <span>
                   Trang <span className="text-zinc-900 dark:text-white font-semibold">{pageIndex + 1}</span> / {pageCount}
@@ -1166,11 +1166,11 @@ export function DataTable<TData>({
 
               <div className="flex items-center gap-1">
                 <button type="button" onClick={() => table.setPageIndex(0)} disabled={!table.getCanPreviousPage()}
-                  className="p-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 disabled:opacity-30 border border-zinc-200 dark:border-white/[0.08] transition cursor-pointer disabled:cursor-not-allowed" title="Trang đầu">
+                  className="p-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 disabled:opacity-30 border border-zinc-200 dark:border-white/[0.18] transition cursor-pointer disabled:cursor-not-allowed" title="Trang đầu">
                   <ChevronsLeft size={13} />
                 </button>
                 <button type="button" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}
-                  className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 disabled:opacity-30 border border-zinc-200 dark:border-white/[0.08] transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed">
+                  className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 disabled:opacity-30 border border-zinc-200 dark:border-white/[0.18] transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed">
                   <ChevronLeft size={13} /><span>Trước</span>
                 </button>
 
@@ -1189,7 +1189,7 @@ export function DataTable<TData>({
                         className={`w-7 h-7 rounded-lg text-[11px] font-semibold border transition cursor-pointer ${
                           pageNum === pageIndex
                             ? 'bg-indigo-600 border-indigo-500 text-white'
-                            : 'bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:bg-white/[0.04] dark:border-white/[0.08] dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white'
+                            : 'bg-white border-zinc-200 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:bg-white/[0.04] dark:border-white/[0.18] dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white'
                         }`}
                       >
                         {pageNum + 1}
@@ -1199,11 +1199,11 @@ export function DataTable<TData>({
                 </div>
 
                 <button type="button" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}
-                  className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 disabled:opacity-30 border border-zinc-200 dark:border-white/[0.08] transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed">
+                  className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 disabled:opacity-30 border border-zinc-200 dark:border-white/[0.18] transition flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed">
                   <span>Sau</span><ChevronRight size={13} />
                 </button>
                 <button type="button" onClick={() => table.setPageIndex(pageCount - 1)} disabled={!table.getCanNextPage()}
-                  className="p-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 disabled:opacity-30 border border-zinc-200 dark:border-white/[0.08] transition cursor-pointer disabled:cursor-not-allowed" title="Trang cuối">
+                  className="p-1.5 rounded-lg bg-white hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-zinc-700 dark:text-zinc-300 disabled:opacity-30 border border-zinc-200 dark:border-white/[0.18] transition cursor-pointer disabled:cursor-not-allowed" title="Trang cuối">
                   <ChevronsRight size={13} />
                 </button>
               </div>
@@ -1211,7 +1211,7 @@ export function DataTable<TData>({
           )}
 
           {useVirt && (
-            <div className="shrink-0 px-4 py-2 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-zinc-500 font-medium">
+            <div className="shrink-0 px-4 py-2 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.15] flex items-center justify-between text-[11px] text-zinc-500 font-medium">
               <div className="flex items-center gap-2">
                 <Zap size={10} className="text-amber-400" />
                 <span>Virtual scroll — {allRows.length.toLocaleString()} hàng</span>

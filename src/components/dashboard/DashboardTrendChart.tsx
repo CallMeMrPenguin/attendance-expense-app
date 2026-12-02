@@ -162,7 +162,7 @@ export function DashboardTrendChart({
   };
 
   return (
-    <div className="p-5 sm:p-6 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] flex flex-col justify-between space-y-5 text-left rounded-2xl shadow-sm dark:shadow-none">
+    <div className="p-5 sm:p-6 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] flex flex-col justify-between space-y-5 text-left rounded-2xl shadow-sm dark:shadow-none">
       {/* CONTROL HEADER */}
       <div className="space-y-4 select-none">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
@@ -170,7 +170,7 @@ export function DashboardTrendChart({
 
           {/* 4 View Modes Animated Sliding Pill Background Switcher */}
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.08] p-1 rounded-xl w-full sm:w-auto min-w-[300px]">
+            <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.18] p-1 rounded-xl w-full sm:w-auto min-w-[300px]">
               <div
                 className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
                 style={{
@@ -210,7 +210,7 @@ export function DashboardTrendChart({
 
             {/* Multi-Year Selection Chips */}
             {(viewMode === 'months' || viewMode === 'years') && (
-              <div className="flex items-center gap-1 border border-zinc-200 dark:border-white/[0.08] rounded-xl p-1 bg-zinc-100 dark:bg-[#09090b]">
+              <div className="flex items-center gap-1 border border-zinc-200 dark:border-white/[0.18] rounded-xl p-1 bg-zinc-100 dark:bg-[#09090b]">
                 <button
                   onClick={() => toggleYearSelection(chartYear - 1)}
                   className="p-1 rounded-lg hover:bg-zinc-200/70 dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
@@ -247,7 +247,7 @@ export function DashboardTrendChart({
             )}
 
             {/* Zoom Buttons */}
-            <div className="flex items-center gap-0.5 bg-zinc-100 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.08] rounded-xl p-1">
+            <div className="flex items-center gap-0.5 bg-zinc-100 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.18] rounded-xl p-1">
               <button
                 onClick={handleZoomIn}
                 className="p-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white rounded-lg hover:bg-zinc-200/70 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
@@ -359,7 +359,7 @@ export function DashboardTrendChart({
                       y1={y}
                       x2={chartWidth - paddingRight}
                       y2={y}
-                      stroke={isDark ? "rgba(255, 255, 255, 0.06)" : "rgba(0, 0, 0, 0.06)"}
+                      stroke={isDark ? "rgba(255, 255, 255, 0.13)" : "rgba(0, 0, 0, 0.06)"}
                       strokeWidth="1"
                       strokeDasharray={ratio === 0 ? "0" : "3 3"}
                     />
@@ -384,7 +384,7 @@ export function DashboardTrendChart({
                   y1={TOP_Y}
                   x2={getXCoordinate(hoveredNodeInfo.pointIndex)}
                   y2={BASE_Y}
-                  stroke={isDark ? "rgba(255, 255, 255, 0.2)" : "rgba(0, 0, 0, 0.16)"}
+                  stroke={isDark ? "rgba(255, 255, 255, 0.32)" : "rgba(0, 0, 0, 0.16)"}
                   strokeWidth="1"
                   strokeDasharray="3 3"
                 />
@@ -471,7 +471,7 @@ export function DashboardTrendChart({
               })}
 
               {/* X-Axis Baseline */}
-              <line x1={paddingLeft} y1={BASE_Y} x2={chartWidth - paddingRight} y2={BASE_Y} stroke={isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.12)"} strokeWidth="1" />
+              <line x1={paddingLeft} y1={BASE_Y} x2={chartWidth - paddingRight} y2={BASE_Y} stroke={isDark ? "rgba(255, 255, 255, 0.24)" : "rgba(0, 0, 0, 0.12)"} strokeWidth="1" />
 
               {/* X-Axis Reference Point Labels */}
               {chartDataModel.xLabels.map((lbl, idx) => {
@@ -496,7 +496,7 @@ export function DashboardTrendChart({
             {/* Floating Tooltip Card */}
             {hoveredNodeInfo && chartDataModel.series.length > 0 && (
               <div
-                className="absolute top-4 bg-white dark:bg-[#181920] border border-zinc-200 dark:border-white/10 rounded-xl p-3.5 shadow-2xl animate-mac-dropdown text-xs space-y-2.5 z-30 pointer-events-none min-w-[200px]"
+                className="absolute top-4 bg-white dark:bg-[#181920] border border-zinc-200 dark:border-white/[0.22] rounded-xl p-3.5 shadow-2xl animate-mac-dropdown text-xs space-y-2.5 z-30 pointer-events-none min-w-[200px]"
                 style={{
                   left: `${Math.min(Math.max(hoveredNodeInfo.svgX, 100), chartWidth - 220)}px`
                 }}
@@ -523,7 +523,7 @@ export function DashboardTrendChart({
                           <span className="text-zinc-500 dark:text-zinc-400">Chi tiêu</span>
                           <span className="text-rose-600 dark:text-rose-400 font-semibold tabular-nums">{formatVND(pt.expense)}</span>
                         </div>
-                        <div className="flex items-center justify-between gap-4 pt-1 border-t border-zinc-200 dark:border-white/[0.06]">
+                        <div className="flex items-center justify-between gap-4 pt-1 border-t border-zinc-200 dark:border-white/[0.15]">
                           <span className="text-zinc-700 dark:text-zinc-300 font-medium">Thặng dư</span>
                           <span className={`font-semibold tabular-nums ${surplus >= 0 ? 'text-zinc-900 dark:text-zinc-100' : 'text-rose-600 dark:text-rose-400'}`}>{formatVND(surplus)}</span>
                         </div>

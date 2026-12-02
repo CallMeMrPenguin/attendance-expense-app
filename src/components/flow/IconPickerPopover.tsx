@@ -118,7 +118,7 @@ export const IconPickerPopover: React.FC<IconPickerPopoverProps> = ({
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-md bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-5 shadow-2xl space-y-4 animate-mac-modal text-zinc-900 dark:text-zinc-100"
+        className="w-full max-w-md bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl p-5 shadow-2xl space-y-4 animate-mac-modal text-zinc-900 dark:text-zinc-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -140,7 +140,7 @@ export const IconPickerPopover: React.FC<IconPickerPopoverProps> = ({
             placeholder="Tìm icon..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl pl-9 pr-3.5 py-2 text-xs font-medium text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl pl-9 pr-3.5 py-2 text-xs font-medium text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500"
             autoFocus
           />
         </div>
@@ -171,7 +171,7 @@ export const IconPickerPopover: React.FC<IconPickerPopoverProps> = ({
                         className={`flex flex-col items-center justify-center p-2.5 rounded-xl border transition-colors cursor-pointer ${
                           isSelected
                             ? 'bg-indigo-600/15 border-indigo-500 text-indigo-700 dark:text-white'
-                            : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] hover:border-zinc-300 dark:hover:border-white/20 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.05]'
+                            : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.15] hover:border-zinc-300 dark:hover:border-white/[0.34] text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.05]'
                         }`}
                       >
                         <div className="relative mb-1">

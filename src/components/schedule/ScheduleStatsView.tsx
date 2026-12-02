@@ -211,7 +211,7 @@ export function ScheduleStatsView({
                 e.stopPropagation();
                 onSelectDetailSchedule(item);
               }}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-white/[0.08] text-[11px] font-medium transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-white/[0.18] text-[11px] font-medium transition-colors cursor-pointer"
             >
               <Eye className="h-3.5 w-3.5" />
               <span>Xem ca</span>
@@ -242,7 +242,7 @@ export function ScheduleStatsView({
         {schedulesSummary.map((item) => (
           <div
             key={item.id}
-            className="bg-white dark:bg-[#111216] rounded-2xl p-5 border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/[0.18] transition-colors flex flex-col justify-between gap-4 text-left"
+            className="bg-white dark:bg-[#111216] rounded-2xl p-5 border border-zinc-200 dark:border-white/[0.18] hover:border-zinc-300 dark:hover:border-white/[0.32] transition-colors flex flex-col justify-between gap-4 text-left"
             style={{ borderLeftColor: item.color, borderLeftWidth: '3.5px' }}
           >
             {/* Card Header */}
@@ -300,7 +300,7 @@ export function ScheduleStatsView({
             </div>
 
             {/* Shift Breakdown Strip */}
-            <div className="grid grid-cols-4 divide-x divide-zinc-200 dark:divide-white/[0.06] rounded-xl bg-zinc-50 dark:bg-white/[0.03] py-2 text-center select-none tabular-nums">
+            <div className="grid grid-cols-4 divide-x divide-zinc-200 dark:divide-white/[0.14] rounded-xl bg-zinc-50 dark:bg-white/[0.03] py-2 text-center select-none tabular-nums">
               <div className="flex flex-col items-center px-1">
                 <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">Tổng</span>
                 <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">{item.totalShifts}</span>
@@ -350,7 +350,7 @@ export function ScheduleStatsView({
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   onClick={() => onSelectDetailSchedule(item)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-white/[0.08] text-[11px] font-medium transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-white/[0.18] text-[11px] font-medium transition-colors cursor-pointer"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   <span>Chi tiết ({item.totalShifts})</span>
@@ -395,7 +395,7 @@ export function ScheduleStatsView({
           renderSubComponent={({ row }) => {
             const item = row.original;
             return (
-              <div className="p-4 bg-white dark:bg-[#111216] rounded-xl border border-zinc-200 dark:border-white/[0.08] space-y-3 text-left">
+              <div className="p-4 bg-white dark:bg-[#111216] rounded-xl border border-zinc-200 dark:border-white/[0.18] space-y-3 text-left">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
                     <span
@@ -423,7 +423,7 @@ export function ScheduleStatsView({
                           onSelectSession(s);
                           onOpenEditModal();
                         }}
-                        className="p-2.5 rounded-lg bg-zinc-50 hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.08] transition-colors cursor-pointer flex flex-col justify-between gap-1.5"
+                        className="p-2.5 rounded-lg bg-zinc-50 hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.18] transition-colors cursor-pointer flex flex-col justify-between gap-1.5"
                         style={{ borderLeftColor: item.color, borderLeftWidth: '3px' }}
                       >
                         <div className="flex items-center justify-between gap-1.5">

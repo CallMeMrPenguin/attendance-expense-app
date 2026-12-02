@@ -107,7 +107,7 @@ export const TrangAccountCard: React.FC<TrangAccountCardProps> = ({
   }, [trangAccountBalance, bankReceipts, manualTransactions, chartSelectedMonths]);
 
   return (
-    <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl space-y-4 shadow-sm dark:shadow-none">
+    <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl space-y-4 shadow-sm dark:shadow-none">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Tài khoản Trang</h3>
@@ -128,7 +128,7 @@ export const TrangAccountCard: React.FC<TrangAccountCardProps> = ({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-white/[0.06] bg-zinc-50 dark:bg-[#0d0e12] rounded-xl border border-zinc-200 dark:border-white/[0.06]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-white/[0.14] bg-zinc-50 dark:bg-[#0d0e12] rounded-xl border border-zinc-200 dark:border-white/[0.15]">
         <div className="p-3.5 flex flex-col justify-center text-left">
           <span className="text-[11px] font-medium text-zinc-500">Số dư ban đầu</span>
           <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mt-1 tabular-nums">{formatVND(trangAccountBalance)}</span>
@@ -161,7 +161,7 @@ export const TrangAccountCard: React.FC<TrangAccountCardProps> = ({
               Không có giao dịch chi trả nào trong {monthLabel || 'kỳ đã chọn'}
             </div>
           ) : (
-            <div className="max-h-60 overflow-y-auto divide-y divide-zinc-200 dark:divide-white/[0.06] pr-1">
+            <div className="max-h-60 overflow-y-auto divide-y divide-zinc-200 dark:divide-white/[0.14] pr-1">
               {trangTxs.map((t: any) => (
                 <div
                   key={t.id}

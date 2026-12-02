@@ -37,7 +37,7 @@ export default function ConfirmModal({
   return createPortal(
     <div className="fixed inset-0 bg-black/85 z-[999999] flex items-center justify-center p-4 overflow-hidden pointer-events-auto animate-mac-backdrop text-zinc-900 dark:text-zinc-100 select-none">
       <div 
-        className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-sm p-6 relative shadow-2xl animate-mac-modal text-center space-y-4"
+        className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl w-full max-w-sm p-6 relative shadow-2xl animate-mac-modal text-center space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <button 

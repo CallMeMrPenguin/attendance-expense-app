@@ -213,7 +213,7 @@ export default function TransactionModal({
   return createPortal(
     <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 overflow-hidden pointer-events-auto animate-mac-backdrop text-zinc-900 dark:text-zinc-100">
       <div 
-        className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-modal"
+        className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
         <button 
@@ -226,7 +226,7 @@ export default function TransactionModal({
         <h3 className="text-base font-semibold text-zinc-900 dark:text-white mb-5">Ghi nhận giao dịch</h3>
 
         {/* Tab switch inside modal */}
-        <div className="relative flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none w-full mb-5">
+        <div className="relative flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.18] text-xs shrink-0 font-medium select-none w-full mb-5">
           {/* Sliding pill background */}
           <div
             className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${
@@ -303,7 +303,7 @@ export default function TransactionModal({
                 placeholder="Ví dụ: Ăn trưa, Nhận lương tháng..."
                 value={modalDesc}
                 onChange={(e) => setModalDesc(e.target.value)}
-                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
+                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
                 required={modalTxType !== 'saving'}
               />
             </div>
@@ -346,7 +346,7 @@ export default function TransactionModal({
                 placeholder="Nhập số tiền..."
                 value={formatNumberDots(modalAmount)}
                 onChange={(e) => setModalAmount(parseNumberDots(e.target.value) ? parseNumberDots(e.target.value).toString() : '')}
-                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600 tabular-nums"
+                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600 tabular-nums"
                 required
               />
             </div>
@@ -377,7 +377,7 @@ export default function TransactionModal({
               className={`flex items-center justify-between p-3 rounded-xl border transition-colors cursor-pointer ${
                 isRecurring 
                   ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-700 dark:text-white' 
-                  : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-white/15'
+                  : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.18] text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-white/[0.32]'
               }`}
             >
               <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200">Giao dịch cố định hằng tháng</span>

@@ -130,7 +130,7 @@ export const SavingTab: React.FC<SavingTabProps> = ({
           savingsHistory={savingsHistory}
         />
 
-        <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-sm dark:shadow-none">
+        <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between space-y-4 shadow-sm dark:shadow-none">
           <div className="space-y-1">
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 block">Tổng số dư tiết kiệm</span>
             <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight tabular-nums leading-none">

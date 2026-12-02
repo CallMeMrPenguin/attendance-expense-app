@@ -166,7 +166,7 @@ export default function SettingsTab({
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         {/* Theme Selector Card */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl flex items-center justify-between gap-4">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {theme === 'dark' ? (
               <Moon className="h-4 w-4 text-indigo-500 shrink-0" />
@@ -179,7 +179,7 @@ export default function SettingsTab({
             </div>
           </div>
 
-          <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs font-medium select-none w-36 shrink-0">
+          <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.18] text-xs font-medium select-none w-36 shrink-0">
             <div
               className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
               style={{
@@ -209,7 +209,7 @@ export default function SettingsTab({
         </div>
 
         {/* Sidebar Pin Setting */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl flex items-center justify-between gap-4">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Pin className="h-4 w-4 text-zinc-500 dark:text-zinc-400 shrink-0" />
             <div>
@@ -238,10 +238,10 @@ export default function SettingsTab({
         </div>
 
         {/* Account Profile Card */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl space-y-4">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl space-y-4">
           <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Tài khoản</h3>
 
-          <div className="divide-y divide-zinc-200 dark:divide-white/[0.06] text-xs">
+          <div className="divide-y divide-zinc-200 dark:divide-white/[0.14] text-xs">
             <div className="flex justify-between py-2.5">
               <span className="text-zinc-500 dark:text-zinc-400">Tên người dùng</span>
               <span className="text-zinc-900 dark:text-zinc-100 font-semibold">{currentUser.username}</span>
@@ -273,7 +273,7 @@ export default function SettingsTab({
         </div>
 
         {/* Delete data card */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl flex flex-col justify-between space-y-4">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl flex flex-col justify-between space-y-4">
           <div className="space-y-1.5">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Đặt lại dữ liệu tài chính</h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -289,7 +289,7 @@ export default function SettingsTab({
         </div>
 
         {/* Backup Restores */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl space-y-4 xl:col-span-2">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl space-y-4 xl:col-span-2">
           <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Sao lưu & khôi phục (JSON)</h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -303,7 +303,7 @@ export default function SettingsTab({
                   history: savingsHistory,
                   budgets: categoryBudgets
                 }, null, 2)}
-                className="w-full h-32 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.08] rounded-xl p-3 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 focus:outline-none scrollbar-thin resize-none"
+                className="w-full h-32 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.18] rounded-xl p-3 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 focus:outline-none scrollbar-thin resize-none"
               />
               <button
                 type="button"
@@ -320,7 +320,7 @@ export default function SettingsTab({
                 value={importStr}
                 onChange={(e) => setImportStr(e.target.value)}
                 placeholder="Dán chuỗi JSON vào đây..."
-                className="w-full h-32 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.08] rounded-xl p-3 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-indigo-500 scrollbar-thin resize-none"
+                className="w-full h-32 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.18] rounded-xl p-3 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-indigo-500 scrollbar-thin resize-none"
               />
               <button
                 type="button"

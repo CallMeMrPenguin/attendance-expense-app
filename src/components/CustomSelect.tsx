@@ -55,7 +55,7 @@ export default function CustomSelect({
         type="button"
         disabled={disabled}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
-        className={`w-full flex items-center justify-between bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/20 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 transition-colors text-left cursor-pointer focus:outline-none focus:border-indigo-500 ${
+        className={`w-full flex items-center justify-between bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] hover:border-zinc-400 dark:hover:border-white/[0.34] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 transition-colors text-left cursor-pointer focus:outline-none focus:border-indigo-500 ${
           disabled ? 'opacity-50 cursor-not-allowed' : ''
         }`}
       >
@@ -71,7 +71,7 @@ export default function CustomSelect({
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1.5 w-full max-h-56 overflow-y-auto z-50 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl p-1 space-y-0.5 animate-mac-dropdown">
+        <div className="absolute top-full left-0 mt-1.5 w-full max-h-56 overflow-y-auto z-50 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-1 space-y-0.5 animate-mac-dropdown">
           {normalizedOptions.map((opt) => {
             const isSelected = opt.value === value;
             return (

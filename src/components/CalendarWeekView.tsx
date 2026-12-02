@@ -172,7 +172,7 @@ export default function CalendarWeekView({
   return (
     <div className="w-full space-y-3">
       {/* Week Navigation & Selector Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-xl p-2 px-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-xl p-2 px-3">
         <div className="flex items-center gap-1.5">
           <button
             type="button"
@@ -201,7 +201,7 @@ export default function CalendarWeekView({
 
         {/* Center: Week Pills Segmented Control (Rule 7) */}
         {weeks.length > 1 && (
-          <div className="relative flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none min-w-[240px] sm:min-w-[300px]">
+          <div className="relative flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.18] text-xs shrink-0 font-medium select-none min-w-[240px] sm:min-w-[300px]">
             <div
               className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
               style={{
@@ -244,11 +244,11 @@ export default function CalendarWeekView({
       </div>
 
       {/* Main Week Calendar Grid */}
-      <div className="w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.08] relative select-none bg-white dark:bg-[#111216]">
+      <div className="w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.18] relative select-none bg-white dark:bg-[#111216]">
         {/* Header Scroll Container */}
-        <div ref={headerRef} className="w-full overflow-hidden bg-zinc-50 dark:bg-[#15161b] border-b border-zinc-200 dark:border-white/[0.08]">
+        <div ref={headerRef} className="w-full overflow-hidden bg-zinc-50 dark:bg-[#15161b] border-b border-zinc-200 dark:border-white/[0.18]">
           <div className="min-w-[1000px] grid grid-cols-[90px_repeat(7,_minmax(0,_1fr))] select-none">
-            <div className="py-3 px-2 flex items-center justify-center gap-1 text-xs font-semibold text-zinc-600 dark:text-zinc-400 border-r border-zinc-200 dark:border-white/[0.06]">
+            <div className="py-3 px-2 flex items-center justify-center gap-1 text-xs font-semibold text-zinc-600 dark:text-zinc-400 border-r border-zinc-200 dark:border-white/[0.15]">
               Giờ
             </div>
             {(currentWeek?.days || []).map((dayInfo, idx) => {
@@ -257,7 +257,7 @@ export default function CalendarWeekView({
               return (
                 <div
                   key={dayInfo.dateStr}
-                  className={`py-3 text-center text-xs flex flex-col items-center justify-center gap-0.5 border-r border-zinc-200 dark:border-white/[0.06] last:border-r-0 transition-colors ${
+                  className={`py-3 text-center text-xs flex flex-col items-center justify-center gap-0.5 border-r border-zinc-200 dark:border-white/[0.15] last:border-r-0 transition-colors ${
                     cellIsToday
                       ? 'bg-indigo-500/10 text-zinc-900 dark:text-white font-semibold'
                       : `${isWeekend ? 'text-rose-600 dark:text-rose-400' : 'text-zinc-700 dark:text-zinc-300'} font-medium`
@@ -284,14 +284,14 @@ export default function CalendarWeekView({
         {/* Body Scroll Container */}
         <div ref={bodyRef} onScroll={handleScroll} className="w-full overflow-auto max-h-[620px] bg-zinc-50 dark:bg-[#0d0e12] custom-scrollbar">
           <div className="min-w-[1000px] relative bg-zinc-50 dark:bg-[#0d0e12]">
-            <div className="divide-y divide-zinc-200 dark:divide-white/[0.08] bg-white dark:bg-[#111216]">
+            <div className="divide-y divide-zinc-200 dark:divide-white/[0.16] bg-white dark:bg-[#111216]">
               {timeSlots.map((slot) => {
                 return (
                   <div
                     key={slot}
                     className="grid grid-cols-[90px_repeat(7,_minmax(0,_1fr))] min-h-[96px]"
                   >
-                    <div className="px-2 flex items-center justify-center font-semibold text-xs text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-[#0d0e12] border-r border-zinc-200 dark:border-white/[0.08] select-none tabular-nums">
+                    <div className="px-2 flex items-center justify-center font-semibold text-xs text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-[#0d0e12] border-r border-zinc-200 dark:border-white/[0.18] select-none tabular-nums">
                       {slot}
                     </div>
 
@@ -304,7 +304,7 @@ export default function CalendarWeekView({
                       return (
                         <div
                           key={`${slot}-${dayInfo.dateStr}`}
-                          className={`p-2 flex flex-col gap-1.5 overflow-y-auto max-h-[155px] custom-scrollbar transition-colors relative group/cell border-r border-zinc-200 dark:border-white/[0.08] last:border-r-0 ${
+                          className={`p-2 flex flex-col gap-1.5 overflow-y-auto max-h-[155px] custom-scrollbar transition-colors relative group/cell border-r border-zinc-200 dark:border-white/[0.18] last:border-r-0 ${
                             cellIsToday
                               ? 'bg-indigo-50/40 dark:bg-indigo-600/[0.06]'
                               : 'bg-white hover:bg-zinc-50 dark:bg-[#111216] dark:hover:bg-[#16181e]'
@@ -381,7 +381,7 @@ export default function CalendarWeekView({
                               <button
                                 type="button"
                                 onClick={() => onAddSessionOnDate(dayInfo.dateStr)}
-                                className="w-full h-full min-h-[52px] flex items-center justify-center rounded-lg opacity-0 group-hover/cell:opacity-100 hover:bg-zinc-100 dark:hover:bg-white/[0.04] border border-dashed border-zinc-300 dark:border-white/10 text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 transition-all cursor-pointer"
+                                className="w-full h-full min-h-[52px] flex items-center justify-center rounded-lg opacity-0 group-hover/cell:opacity-100 hover:bg-zinc-100 dark:hover:bg-white/[0.04] border border-dashed border-zinc-300 dark:border-white/[0.22] text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200 transition-all cursor-pointer"
                                 title={`Thêm ca dạy ngày ${dayInfo.displayDate}`}
                               >
                                 <Plus className="h-4 w-4" />

@@ -163,7 +163,7 @@ export function SyncModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-white dark:bg-[#111216]">
           <div className="flex items-center gap-3">
@@ -219,7 +219,7 @@ export function SyncModal({
 
           {/* Architecture Nodes: Local vs Web */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.06]">
+            <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.15]">
               <div className="flex items-center gap-2 mb-3 text-zinc-800 dark:text-zinc-200 font-semibold text-xs">
                 <HardDrive className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                 <span>Cục bộ (Local)</span>
@@ -244,7 +244,7 @@ export function SyncModal({
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.06]">
+            <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.15]">
               <div className="flex items-center gap-2 mb-3 text-zinc-800 dark:text-zinc-200 font-semibold text-xs">
                 <Server className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>Đám mây (VPS)</span>
@@ -271,7 +271,7 @@ export function SyncModal({
           </div>
 
           {/* Configuration Input for Remote Web URL */}
-          <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.06] space-y-2.5">
+          <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.15] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <label className="text-xs font-medium text-zinc-700 dark:text-zinc-300 flex items-center gap-2">
                 <Globe className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
@@ -284,7 +284,7 @@ export function SyncModal({
                 value={editingUrl}
                 onChange={(e) => setEditingUrl(e.target.value)}
                 placeholder="https://chamcong.upkidscentermanager.io.vn"
-                className="flex-1 px-3 py-2 bg-white dark:bg-[#09090b] border border-zinc-200 dark:border-white/10 rounded-xl text-zinc-900 dark:text-white text-xs font-mono focus:outline-none focus:border-indigo-500"
+                className="flex-1 px-3 py-2 bg-white dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.22] rounded-xl text-zinc-900 dark:text-white text-xs font-mono focus:outline-none focus:border-indigo-500"
               />
               <button
                 onClick={handleSaveUrl}
@@ -296,7 +296,7 @@ export function SyncModal({
               <button
                 onClick={handleTest}
                 disabled={isTesting}
-                className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 text-xs font-medium rounded-xl border border-zinc-200 dark:border-white/10 transition-colors disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-800 dark:text-zinc-200 text-xs font-medium rounded-xl border border-zinc-200 dark:border-white/[0.22] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {isTesting ? 'Đang kiểm...' : 'Kiểm tra'}
               </button>
@@ -315,7 +315,7 @@ export function SyncModal({
 
           {/* Sync Stats Summary if available */}
           {stats && (
-            <div className="grid grid-cols-4 divide-x divide-zinc-200 dark:divide-white/[0.06] rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.06] py-3 text-center tabular-nums">
+            <div className="grid grid-cols-4 divide-x divide-zinc-200 dark:divide-white/[0.14] rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.15] py-3 text-center tabular-nums">
               <div>
                 <div className="text-zinc-500 dark:text-zinc-400 text-[11px]">Nhận về</div>
                 <div className="text-emerald-600 dark:text-emerald-400 font-semibold text-sm mt-0.5">+{stats.appliedRecords}</div>
@@ -344,12 +344,12 @@ export function SyncModal({
               <button
                 onClick={handleExportBackup}
                 disabled={isExporting}
-                className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/10 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
+                className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.22] text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{isExporting ? 'Đang xuất...' : 'Xuất JSON'}</span>
               </button>
-              <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/10 text-indigo-700 dark:text-indigo-300 rounded-xl text-xs font-medium cursor-pointer transition-colors">
+              <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-zinc-200 dark:border-white/[0.22] text-indigo-700 dark:text-indigo-300 rounded-xl text-xs font-medium cursor-pointer transition-colors">
                 <Upload className="w-3.5 h-3.5" />
                 <span>{isImporting ? 'Đang nạp...' : 'Nhập JSON'}</span>
                 <input
@@ -370,11 +370,11 @@ export function SyncModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between px-6 py-4 bg-zinc-50 dark:bg-[#111216] border-t border-zinc-200 dark:border-white/[0.06]">
+        <div className="flex items-center justify-between px-6 py-4 bg-zinc-50 dark:bg-[#111216] border-t border-zinc-200 dark:border-white/[0.15]">
           <button
             onClick={() => handleTriggerSync(true)}
             disabled={isSyncing}
-            className="px-4 py-2 bg-white hover:bg-zinc-100 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-700 dark:text-zinc-300 text-xs font-medium rounded-xl border border-zinc-200 dark:border-white/10 transition-colors disabled:opacity-50 cursor-pointer"
+            className="px-4 py-2 bg-white hover:bg-zinc-100 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-zinc-700 dark:text-zinc-300 text-xs font-medium rounded-xl border border-zinc-200 dark:border-white/[0.22] transition-colors disabled:opacity-50 cursor-pointer"
           >
             Đồng bộ lại toàn bộ
           </button>

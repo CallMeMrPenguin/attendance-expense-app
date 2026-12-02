@@ -77,7 +77,7 @@ export default function Sidebar({
     <div className="flex flex-col h-full select-none text-left relative">
       {/* Brand Header */}
       <div className={`flex items-center py-3 mb-5 transition-all duration-300 ${collapsed ? 'px-0 justify-center' : 'px-1.5 gap-3'}`}>
-        <div className={`bg-indigo-50 border border-indigo-200/80 dark:bg-[#181920] dark:border-white/10 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-all ${
+        <div className={`bg-indigo-50 border border-indigo-200/80 dark:bg-[#181920] dark:border-white/[0.22] rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-all ${
           collapsed ? 'h-9 w-9' : 'h-10 w-10'
         }`}>
           <Wallet className={`transition-all ${collapsed ? 'h-4.5 w-4.5' : 'h-5 w-5'}`} />
@@ -191,7 +191,7 @@ export default function Sidebar({
           className={`flex items-center py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/[0.04] transition-colors text-left w-full cursor-pointer ${collapsed ? 'justify-center px-0' : 'gap-2.5 px-2'}`}
           title={currentUser.teacherName}
         >
-          <div className="h-8 w-8 bg-zinc-100 border border-zinc-200 dark:bg-[#181920] dark:border-white/10 rounded-lg flex items-center justify-center text-zinc-800 dark:text-zinc-200 font-semibold text-xs shrink-0">
+          <div className="h-8 w-8 bg-zinc-100 border border-zinc-200 dark:bg-[#181920] dark:border-white/[0.22] rounded-lg flex items-center justify-center text-zinc-800 dark:text-zinc-200 font-semibold text-xs shrink-0">
             {currentUser.teacherName.charAt(0).toUpperCase()}
           </div>
           <div className={`flex flex-col min-w-0 transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap ${
@@ -208,7 +208,7 @@ export default function Sidebar({
 
         {/* Profile Popover Menu */}
         {profileOpen && (
-          <div className={`absolute z-[250] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl p-1.5 animate-mac-dropdown transition-all ${
+          <div className={`absolute z-[250] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-1.5 animate-mac-dropdown transition-all ${
             collapsed
               ? 'left-full bottom-2 ml-3 w-44 origin-left'
               : 'bottom-full left-0 mb-2 w-full origin-bottom'

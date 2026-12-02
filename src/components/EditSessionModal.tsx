@@ -1486,12 +1486,12 @@ export default function EditSessionModal({
         />
       )}
       <div 
-        className="bg-white dark:bg-[#111216] text-zinc-900 dark:text-zinc-100 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-zinc-200 dark:border-white/10 flex flex-col max-h-[90vh] pointer-events-auto animate-mac-modal"
+        className="bg-white dark:bg-[#111216] text-zinc-900 dark:text-zinc-100 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.22] flex flex-col max-h-[90vh] pointer-events-auto animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Header - Static Sticky Top Actions Bar */}
-        <div className="px-6 py-4 flex items-center justify-between bg-white dark:bg-[#111216] border-b border-zinc-200 dark:border-white/[0.06] shrink-0">
+        <div className="px-6 py-4 flex items-center justify-between bg-white dark:bg-[#111216] border-b border-zinc-200 dark:border-white/[0.15] shrink-0">
           <div className="flex flex-col">
             <h2 className="text-base font-semibold text-zinc-900 dark:text-white">
               Chi tiết lịch trình
@@ -1585,7 +1585,7 @@ export default function EditSessionModal({
                     }
                   }
                 }}
-                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                 placeholder="Nhập tên lịch trình hoặc học sinh..."
               />
             </div>
@@ -1596,7 +1596,7 @@ export default function EditSessionModal({
                 <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
                   Thời điểm áp dụng thay đổi
                 </label>
-                <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none">
+                <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.18] text-xs shrink-0 font-medium select-none">
                   <div
                     className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
                     style={{
@@ -1639,7 +1639,7 @@ export default function EditSessionModal({
                 </div>
 
                 {applyTiming === 'next_week' && (
-                  <div className="p-3 bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] rounded-xl space-y-2">
+                  <div className="p-3 bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18] rounded-xl space-y-2">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <span className="text-xs font-medium text-indigo-300">
                         Từ Thứ 2: {formatDateVN(effectiveNextMondayDate)}
@@ -1662,7 +1662,7 @@ export default function EditSessionModal({
                 )}
 
                 {applyTiming === 'next_month' && (
-                  <div className="p-2.5 bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] rounded-xl">
+                  <div className="p-2.5 bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18] rounded-xl">
                     <span className="text-xs text-indigo-300">
                       Áp dụng từ 01/{nextMonthYearStr.split('-')[1]}/{nextMonthYearStr.split('-')[0]} trở đi.
                     </span>
@@ -1691,7 +1691,7 @@ export default function EditSessionModal({
             <label className="text-zinc-600 dark:text-zinc-400 text-xs font-medium block">
               Trạng thái *
             </label>
-            <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.08] p-1 rounded-xl w-full">
+            <div className="relative flex bg-zinc-200/70 dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.18] p-1 rounded-xl w-full">
               {/* Sliding pill background */}
               <div
                 className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${
@@ -1761,7 +1761,7 @@ export default function EditSessionModal({
                 <label className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   Loại hình
                 </label>
-                <div className="flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08]">
+                <div className="flex bg-zinc-100 dark:bg-[#09090b] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.18]">
                   <button
                     type="button"
                     onClick={() => setLoaiHinh('tam_thoi')}
@@ -1824,7 +1824,7 @@ export default function EditSessionModal({
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border transition-colors text-xs font-medium cursor-pointer ${
                     autoCheckin
                       ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                      : 'bg-zinc-50 dark:bg-[#09090b] border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-zinc-400'
+                      : 'bg-zinc-50 dark:bg-[#09090b] border-zinc-200 dark:border-white/[0.22] text-zinc-600 dark:text-zinc-400'
                   }`}
                 >
                   <span>{autoCheckin ? 'Bật tự động' : 'Thủ công'}</span>
@@ -1855,7 +1855,7 @@ export default function EditSessionModal({
                     style={{ backgroundColor: c }}
                     className={`w-6 h-6 rounded-full transition-all cursor-pointer ${
                       isActive 
-                        ? 'ring-2 ring-white ring-offset-2 ring-offset-[#111216] scale-110' 
+                        ? 'ring-2 ring-zinc-900 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-[#111216] scale-110' 
                         : 'hover:scale-105 opacity-80 hover:opacity-100'
                     }`}
                     title={`Chọn màu ${c}`}
@@ -1870,9 +1870,9 @@ export default function EditSessionModal({
                 style={{
                   backgroundColor: PALETTE.includes(color.toLowerCase()) ? '#27272a' : color,
                 }}
-                className={`w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer border border-zinc-300 dark:border-white/20 ${
+                className={`w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer border border-zinc-300 dark:border-white/[0.30] ${
                   !PALETTE.includes(color.toLowerCase())
-                    ? 'ring-2 ring-white ring-offset-2 ring-offset-[#111216] scale-110'
+                    ? 'ring-2 ring-zinc-900 dark:ring-white ring-offset-2 ring-offset-white dark:ring-offset-[#111216] scale-110'
                     : 'hover:scale-105'
                 }`}
                 title="Màu tùy chỉnh"
@@ -1931,7 +1931,7 @@ export default function EditSessionModal({
                   required
                   value={time}
                   onChange={(e) => handleActiveDayTimeDurationChange(dayOfWeek, e.target.value, duration)}
-                  className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                 />
               </div>
             </div>
@@ -1947,7 +1947,7 @@ export default function EditSessionModal({
                 required
                 value={duration}
                 onChange={(e) => handleActiveDayTimeDurationChange(dayOfWeek, time, parseFloat(e.target.value) || 2)}
-                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
               />
             </div>
 
@@ -1973,7 +1973,7 @@ export default function EditSessionModal({
         </div>
 
           {/* Sticky Bottom Footer */}
-          <div className="px-6 py-3.5 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.06] shrink-0 flex flex-col gap-2">
+          <div className="px-6 py-3.5 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.15] shrink-0 flex flex-col gap-2">
             {error && (
               <div className="p-2.5 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-400 text-xs font-medium">
                 {error}

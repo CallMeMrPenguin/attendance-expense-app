@@ -338,7 +338,7 @@ export default function ManageTeachersModal({
       {/* Custom Delete Confirmation Modal */}
       {showDeleteConfirmModal && (
         <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
-          <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal text-zinc-900 dark:text-zinc-100">
+          <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal text-zinc-900 dark:text-zinc-100">
             <div className="flex items-center gap-2 text-rose-400 font-semibold text-base">
               <Trash2 className="h-5 w-5 shrink-0" />
               <span>Xóa giáo viên</span>
@@ -364,12 +364,12 @@ export default function ManageTeachersModal({
         </div>
       )}
       <div 
-        className="bg-white dark:bg-[#111216] text-zinc-900 dark:text-zinc-100 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden border border-zinc-200 dark:border-white/10 flex flex-col max-h-[85vh] pointer-events-auto animate-mac-modal"
+        className="bg-white dark:bg-[#111216] text-zinc-900 dark:text-zinc-100 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden border border-zinc-200 dark:border-white/[0.22] flex flex-col max-h-[85vh] pointer-events-auto animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
         
         {/* Header */}
-        <div className="px-6 py-4 flex justify-between items-center bg-white dark:bg-[#111216] border-b border-zinc-200 dark:border-white/[0.06] shrink-0">
+        <div className="px-6 py-4 flex justify-between items-center bg-white dark:bg-[#111216] border-b border-zinc-200 dark:border-white/[0.15] shrink-0">
           <h2 className="text-base font-semibold text-zinc-900 dark:text-white flex items-center gap-2">
             <UserCheck className="h-5 w-5 text-indigo-400" />
             Hồ sơ giáo viên
@@ -396,7 +396,7 @@ export default function ManageTeachersModal({
         )}
 
         {/* Modal Main Content Box */}
-        <div className="flex-grow overflow-y-auto flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-zinc-200 dark:divide-white/[0.06]">
+        <div className="flex-grow overflow-y-auto flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-zinc-200 dark:divide-white/[0.14]">
           
           {/* Left Column: Teachers List */}
           <div className="w-full md:w-1/3 p-4 flex flex-col gap-3 min-h-[220px] md:min-h-0 bg-zinc-50 dark:bg-[#0d0e12] shrink-0">
@@ -478,7 +478,7 @@ export default function ManageTeachersModal({
                     value={newTeacherName}
                     onChange={(e) => setNewTeacherName(e.target.value)}
                     placeholder="VD: Nguyễn Văn A"
-                    className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                   />
                 </div>
 
@@ -492,7 +492,7 @@ export default function ManageTeachersModal({
                     value={newTeacherUsername}
                     onChange={(e) => setNewTeacherUsername(e.target.value)}
                     placeholder="Để trống để tự tạo từ họ tên"
-                    className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                   />
                 </div>
 
@@ -523,7 +523,7 @@ export default function ManageTeachersModal({
                       value={newTeacherPassword}
                       onChange={(e) => setNewTeacherPassword(e.target.value)}
                       placeholder="Tối thiểu 6 ký tự"
-                      className="w-full pl-3.5 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                      className="w-full pl-3.5 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
@@ -548,7 +548,7 @@ export default function ManageTeachersModal({
                       value={newTeacherConfirmPassword}
                       onChange={(e) => setNewTeacherConfirmPassword(e.target.value)}
                       placeholder="Nhập lại mật khẩu..."
-                      className="w-full pl-3.5 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                      className="w-full pl-3.5 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                     />
                     <button
                       type="button"
@@ -591,7 +591,7 @@ export default function ManageTeachersModal({
                     value={editUsername}
                     onChange={(e) => setEditUsername(e.target.value)}
                     placeholder="VD: nguyenvana..."
-                    className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm focus:outline-none focus:border-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-700 dark:text-zinc-200"
+                    className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm focus:outline-none focus:border-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-700 dark:text-zinc-200"
                   />
                   {(selectedTeacher === 'Admin' || selectedTeacher === 'admin') && (
                     <div className="flex items-center gap-1.5 text-[11px] text-amber-600 dark:text-amber-400">
@@ -612,7 +612,7 @@ export default function ManageTeachersModal({
                     required
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                   />
                 </div>
 
@@ -648,7 +648,7 @@ export default function ManageTeachersModal({
                         value={editPassword}
                         onChange={(e) => setEditPassword(e.target.value)}
                         placeholder="Mật khẩu mới (tối thiểu 6 ký tự)..."
-                        className="w-full pl-10 pr-10 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                        className="w-full pl-10 pr-10 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                       />
                       <button
                         type="button"
@@ -668,7 +668,7 @@ export default function ManageTeachersModal({
                           value={editConfirmPassword}
                           onChange={(e) => setEditConfirmPassword(e.target.value)}
                           placeholder="Xác nhận mật khẩu mới..."
-                          className="w-full pl-10 pr-10 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                          className="w-full pl-10 pr-10 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
                         />
                         <button
                           type="button"
@@ -711,7 +711,7 @@ export default function ManageTeachersModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.06] flex justify-end shrink-0">
+        <div className="px-6 py-3.5 bg-zinc-50 dark:bg-[#0e0f13] border-t border-zinc-200 dark:border-white/[0.15] flex justify-end shrink-0">
           <button
             onClick={onClose}
             className="px-4 py-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-white/[0.06] rounded-xl text-xs font-medium transition-colors cursor-pointer"

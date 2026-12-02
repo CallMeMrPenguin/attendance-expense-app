@@ -59,7 +59,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
   return (
     <>
       {/* Block 2: Collapsible Sibling Sessions List */}
-      <div className="border border-zinc-200 dark:border-white/[0.08] rounded-xl overflow-hidden bg-zinc-50 dark:bg-white/[0.02]">
+      <div className="border border-zinc-200 dark:border-white/[0.18] rounded-xl overflow-hidden bg-zinc-50 dark:bg-white/[0.02]">
         <button
           type="button"
           onClick={() => setSiblingsCollapsed(!siblingsCollapsed)}
@@ -83,7 +83,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                     className={`flex items-center justify-between gap-2.5 p-2 rounded-lg border ${
                       isCurrent
                         ? 'bg-indigo-500/10 border-indigo-500/30'
-                        : 'bg-white dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] hover:bg-zinc-100 dark:hover:bg-white/[0.05]'
+                        : 'bg-white dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.15] hover:bg-zinc-100 dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <label className="flex items-center gap-2.5 cursor-pointer flex-grow overflow-hidden">
@@ -124,7 +124,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                   <span>Thêm buổi bù / buổi lẻ</span>
                 </button>
               ) : (
-                <div className="p-3 bg-white dark:bg-[#09090b] border border-zinc-200 dark:border-white/10 rounded-xl space-y-2.5">
+                <div className="p-3 bg-white dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.22] rounded-xl space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-indigo-300">
                       Thêm 1 buổi lẻ
@@ -152,7 +152,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                         type="time"
                         value={extraTime}
                         onChange={(e) => setExtraTime(e.target.value)}
-                        className="w-full px-2.5 py-2 bg-zinc-50 dark:bg-[#111216] border border-zinc-300 dark:border-white/10 rounded-xl text-xs font-medium text-zinc-900 dark:text-white"
+                        className="w-full px-2.5 py-2 bg-zinc-50 dark:bg-[#111216] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-xs font-medium text-zinc-900 dark:text-white"
                       />
                     </div>
                     <div className="space-y-1">
@@ -163,7 +163,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                         min="0.5"
                         value={extraDuration}
                         onChange={(e) => setExtraDuration(parseFloat(e.target.value) || 2)}
-                        className="w-full px-2.5 py-2 bg-zinc-50 dark:bg-[#111216] border border-zinc-300 dark:border-white/10 rounded-xl text-xs font-medium text-zinc-900 dark:text-white text-center"
+                        className="w-full px-2.5 py-2 bg-zinc-50 dark:bg-[#111216] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-xs font-medium text-zinc-900 dark:text-white text-center"
                       />
                     </div>
                   </div>
@@ -191,7 +191,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
       </div>
 
       {/* Block 3: Collapsible Recurring Week Schedule */}
-      <div className="border border-zinc-200 dark:border-white/[0.08] rounded-xl overflow-hidden bg-zinc-50 dark:bg-white/[0.02]">
+      <div className="border border-zinc-200 dark:border-white/[0.18] rounded-xl overflow-hidden bg-zinc-50 dark:bg-white/[0.02]">
         <button
           type="button"
           onClick={() => setRecurringCollapsed(!recurringCollapsed)}
@@ -215,7 +215,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                   className={`flex flex-wrap items-center gap-3 p-2.5 rounded-lg border transition-colors ${
                     config.checked
                       ? 'bg-indigo-500/10 border-indigo-500/30'
-                      : 'bg-white dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06]'
+                      : 'bg-white dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.15]'
                   }`}
                 >
                   <label className="flex items-center gap-2 cursor-pointer font-medium text-xs min-w-[80px]">
@@ -236,7 +236,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                       value={config.time}
                       disabled={!config.checked}
                       onChange={(e) => onRecurringTimeChange(day, e.target.value)}
-                      className="px-2 py-1 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg text-xs font-medium disabled:opacity-50 w-[100px] text-zinc-900 dark:text-white"
+                      className="px-2 py-1 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-lg text-xs font-medium disabled:opacity-50 w-[100px] text-zinc-900 dark:text-white"
                     />
 
                     <span className="text-[11px] text-zinc-500 dark:text-zinc-400">Số giờ</span>
@@ -247,7 +247,7 @@ export const SessionRecurringConfigsSection: React.FC<SessionRecurringConfigsSec
                       value={config.duration}
                       disabled={!config.checked}
                       onChange={(e) => onRecurringDurationChange(day, parseFloat(e.target.value) || 2)}
-                      className="px-2 py-1 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg text-xs font-medium disabled:opacity-50 w-[60px] text-center text-zinc-900 dark:text-white"
+                      className="px-2 py-1 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-lg text-xs font-medium disabled:opacity-50 w-[60px] text-center text-zinc-900 dark:text-white"
                     />
                   </div>
                 </div>

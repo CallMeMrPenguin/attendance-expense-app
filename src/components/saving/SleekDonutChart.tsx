@@ -25,7 +25,7 @@ export const SleekDonutChart: React.FC<SleekDonutChartProps> = ({ emergencyAmoun
             cx="70"
             cy="70"
             r={radius}
-            className="stroke-zinc-200 dark:stroke-white/[0.06]"
+            className="stroke-zinc-200 dark:stroke-white/[0.14]"
             strokeWidth="12"
             fill="transparent"
           />
@@ -67,7 +67,7 @@ export const SleekDonutChart: React.FC<SleekDonutChartProps> = ({ emergencyAmoun
       </div>
 
       {/* Clean Flat Legend */}
-      <div className="w-full divide-y divide-zinc-200 dark:divide-white/[0.06] pt-1">
+      <div className="w-full divide-y divide-zinc-200 dark:divide-white/[0.14] pt-1">
         <div className="py-2 flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />

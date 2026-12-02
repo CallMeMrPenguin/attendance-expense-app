@@ -39,7 +39,7 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl text-left"
+        className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl w-full max-w-md p-6 relative shadow-2xl text-left"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-5">
@@ -73,7 +73,7 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
               value={formatNumberDots(quickAmount)}
               onChange={(e) => setQuickAmount(parseNumberDots(e.target.value) ? parseNumberDots(e.target.value).toString() : '')}
               placeholder="5.000.000"
-              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-base font-semibold text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-base font-semibold text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
             />
           </div>
 
@@ -96,7 +96,7 @@ export const SavingTransactionModal: React.FC<SavingTransactionModalProps> = ({
               value={quickNote}
               onChange={(e) => setQuickNote(e.target.value)}
               placeholder={quickAction === 'deposit' ? 'Chuyển tiền vào quỹ...' : 'Rút chi tiêu phát sinh...'}
-              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500"
             />
           </div>
 

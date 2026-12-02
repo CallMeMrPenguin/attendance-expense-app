@@ -31,7 +31,7 @@ export const DeleteScheduleModal: React.FC<DeleteScheduleModalProps> = ({
         className="fixed inset-0 bg-black/85 transition-opacity cursor-pointer"
         onClick={() => !isDeleting && onClose()}
       />
-      <div className="relative w-full max-w-md bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-6 shadow-2xl z-10 flex flex-col gap-4 text-left animate-mac-dropdown">
+      <div className="relative w-full max-w-md bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl p-6 shadow-2xl z-10 flex flex-col gap-4 text-left animate-mac-dropdown">
         <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-semibold text-base">
           <Trash2 className="h-5 w-5 shrink-0" />
           <span>Xóa lịch trình</span>
@@ -48,7 +48,7 @@ export const DeleteScheduleModal: React.FC<DeleteScheduleModalProps> = ({
             className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
               scope === 'month'
                 ? 'bg-rose-500/10 border-rose-500/40 text-zinc-900 dark:text-white'
-                : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.15] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
             <input
@@ -73,7 +73,7 @@ export const DeleteScheduleModal: React.FC<DeleteScheduleModalProps> = ({
             className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
               scope === 'all'
                 ? 'bg-rose-500/10 border-rose-500/40 text-zinc-900 dark:text-white'
-                : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.15] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
             <input

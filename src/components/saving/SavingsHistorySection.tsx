@@ -102,7 +102,7 @@ export const SavingsHistorySection: React.FC<SavingsHistorySectionProps> = ({
         <div className="relative">
           <button
             onClick={() => setFilterDropdownOpen(o => !o)}
-            className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 text-xs font-medium text-zinc-700 dark:text-zinc-300 rounded-xl cursor-pointer transition-colors shadow-sm dark:shadow-none"
+            className="flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] hover:border-zinc-300 dark:hover:border-white/[0.34] text-xs font-medium text-zinc-700 dark:text-zinc-300 rounded-xl cursor-pointer transition-colors shadow-sm dark:shadow-none"
           >
             <span>
               {historyFilter === 'all' && 'Tất cả'}
@@ -115,7 +115,7 @@ export const SavingsHistorySection: React.FC<SavingsHistorySectionProps> = ({
           </button>
 
           {filterDropdownOpen && (
-            <div className="absolute top-full right-0 mt-1.5 z-50 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl p-1.5 w-44 shadow-2xl space-y-0.5 animate-mac-dropdown origin-top-right">
+            <div className="absolute top-full right-0 mt-1.5 z-50 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl p-1.5 w-44 shadow-2xl space-y-0.5 animate-mac-dropdown origin-top-right">
               {[
                 { id: 'all', label: 'Tất cả' },
                 { id: 'emergency', label: 'Quỹ Dự Phòng' },

@@ -31,7 +31,7 @@ export const SavingFundCards: React.FC<SavingFundCardsProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       {/* Quỹ Dự Phòng */}
-      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between space-y-5 text-left shadow-sm dark:shadow-none">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between space-y-5 text-left shadow-sm dark:shadow-none">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Quỹ dự phòng</span>
@@ -54,7 +54,7 @@ export const SavingFundCards: React.FC<SavingFundCardsProps> = ({
                   onChange={(e) => {
                     saveEmergencyTarget(userId, parseNumberDots(e.target.value));
                   }}
-                  className="w-28 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg px-2 py-1 text-xs font-semibold text-zinc-900 dark:text-zinc-100 text-right tabular-nums focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 transition-colors"
+                  className="w-28 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-lg px-2 py-1 text-xs font-semibold text-zinc-900 dark:text-zinc-100 text-right tabular-nums focus:outline-none focus:border-emerald-500 dark:focus:border-emerald-400 transition-colors"
                 />
                 <span className="text-xs text-zinc-500">đ</span>
               </div>
@@ -85,7 +85,7 @@ export const SavingFundCards: React.FC<SavingFundCardsProps> = ({
       </div>
 
       {/* Quỹ Tích Lũy */}
-      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between space-y-5 text-left shadow-sm dark:shadow-none">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between space-y-5 text-left shadow-sm dark:shadow-none">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Quỹ tích lũy</span>
@@ -108,7 +108,7 @@ export const SavingFundCards: React.FC<SavingFundCardsProps> = ({
                   onChange={(e) => {
                     saveAccumulationTarget(userId, parseNumberDots(e.target.value));
                   }}
-                  className="w-28 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg px-2 py-1 text-xs font-semibold text-zinc-900 dark:text-zinc-100 text-right tabular-nums focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 transition-colors"
+                  className="w-28 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-lg px-2 py-1 text-xs font-semibold text-zinc-900 dark:text-zinc-100 text-right tabular-nums focus:outline-none focus:border-sky-500 dark:focus:border-sky-400 transition-colors"
                 />
                 <span className="text-xs text-zinc-500">đ</span>
               </div>

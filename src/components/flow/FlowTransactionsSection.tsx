@@ -269,7 +269,7 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
           await handleSyncReceipts();
         }
       }}
-      className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 text-xs font-medium rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+      className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] border border-zinc-200 dark:border-white/[0.22] text-zinc-700 dark:text-zinc-200 text-xs font-medium rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
     >
       <span>{isSyncing ? 'Đang đồng bộ...' : 'Đồng bộ Gmail'}</span>
     </button>
@@ -283,7 +283,7 @@ export const FlowTransactionsSection: React.FC<FlowTransactionsSectionProps> = (
         </span>
 
         {/* Segmented Control sliding indicator */}
-        <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none min-w-[480px] max-w-full overflow-x-auto">
+        <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.18] text-xs shrink-0 font-medium select-none min-w-[480px] max-w-full overflow-x-auto">
           <div
             className={`absolute top-1 bottom-1 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none ${indicatorBg}`}
             style={{

@@ -29,7 +29,7 @@ export const TrangBalanceModal: React.FC<TrangBalanceModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-6 w-full max-w-md space-y-4 shadow-2xl animate-mac-modal">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl p-6 w-full max-w-md space-y-4 shadow-2xl animate-mac-modal">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Wallet className="h-5 w-5 text-indigo-400" />
@@ -54,7 +54,7 @@ export const TrangBalanceModal: React.FC<TrangBalanceModalProps> = ({
               value={trangInputVal}
               onChange={(e) => setTrangInputVal(formatNumberDots(parseNumberDots(e.target.value)))}
               placeholder="Ví dụ: 5.000.000"
-              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-base font-semibold text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-base font-semibold text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 tabular-nums"
             />
           </div>
         </div>

@@ -141,7 +141,7 @@ export const AppModals: React.FC<AppModalsProps> = ({
             className="fixed inset-0 bg-black/85 transition-opacity cursor-pointer"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative flex flex-col w-[260px] max-w-xs bg-white dark:bg-[#0d0e12] border-r border-zinc-200 dark:border-white/[0.08] p-5 animate-slide-in h-full shadow-2xl">
+          <div className="relative flex flex-col w-[260px] max-w-xs bg-white dark:bg-[#0d0e12] border-r border-zinc-200 dark:border-white/[0.18] p-5 animate-slide-in h-full shadow-2xl">
             <button
               onClick={() => setMobileMenuOpen(false)}
               className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"

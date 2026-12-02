@@ -56,7 +56,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
 
   return createPortal(
     <div className="fixed inset-0 bg-black/85 z-[99999] flex items-center justify-center p-4 text-zinc-900 dark:text-zinc-100">
-      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl w-full max-w-md p-6 relative shadow-2xl animate-mac-dropdown">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer"
@@ -76,7 +76,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               placeholder="Ví dụ: Thưởng dự án, Tiền điện..."
               value={newCatName}
               onChange={(e) => setNewCatName(e.target.value)}
-              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
               required
               autoFocus
             />
@@ -89,7 +89,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               placeholder="Mô tả ngắn..."
               value={newCatNote}
               onChange={(e) => setNewCatNote(e.target.value)}
-              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
@@ -102,7 +102,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               placeholder="0"
               value={newCatBudget}
               onChange={(e) => setNewCatBudget(formatNumberDots(parseNumberDots(e.target.value)))}
-              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
@@ -113,7 +113,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               placeholder="xang, grab, an uong..."
               value={newCatKeywords}
               onChange={(e) => setNewCatKeywords(e.target.value)}
-              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
+              className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
             />
           </div>
 
@@ -135,12 +135,12 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
                 placeholder="Tên icon..."
                 value={newCatIcon || ''}
                 onChange={(e) => setNewCatIcon(e.target.value)}
-                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
+                className="w-full bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] text-xs font-medium text-zinc-900 dark:text-white rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-indigo-500 placeholder-zinc-400 dark:placeholder-zinc-600"
               />
               <button
                 type="button"
                 onClick={() => setShowIconPicker(true)}
-                className="h-10 w-10 rounded-xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-300 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-colors cursor-pointer"
+                className="h-10 w-10 rounded-xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-300 dark:border-white/[0.22] hover:border-zinc-400 dark:hover:border-white/[0.34] flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-colors cursor-pointer"
                 title="Chọn icon"
               >
                 <CategoryIcon iconName={newCatIcon} className="h-5 w-5" />

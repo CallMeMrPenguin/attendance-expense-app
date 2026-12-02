@@ -66,7 +66,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
       onClick={(e) => e.stopPropagation()}
     >
       <div 
-        className="bg-white dark:bg-[#111216] text-zinc-900 dark:text-zinc-100 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-zinc-200 dark:border-white/10 pointer-events-auto animate-mac-modal"
+        className="bg-white dark:bg-[#111216] text-zinc-900 dark:text-zinc-100 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-zinc-200 dark:border-white/[0.22] pointer-events-auto animate-mac-modal"
         onClick={(e) => e.stopPropagation()}
       >
         
@@ -111,7 +111,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Tối thiểu 6 ký tự..."
-                  className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
+                  className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
                 />
                 <button
                   type="button"
@@ -137,7 +137,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Nhập lại mật khẩu mới..."
-                  className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
+                  className="w-full pl-10 pr-10 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-indigo-500"
                 />
                 <button
                   type="button"

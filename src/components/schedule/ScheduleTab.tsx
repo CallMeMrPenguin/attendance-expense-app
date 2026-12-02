@@ -326,7 +326,7 @@ export default function ScheduleTab({
               <button
                 type="button"
                 onClick={onOpenTrash}
-                className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-100 dark:bg-[#111216] dark:hover:bg-[#191b22] text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white font-medium text-xs rounded-xl border border-zinc-200 dark:border-white/[0.08] transition-colors cursor-pointer select-none"
+                className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-100 dark:bg-[#111216] dark:hover:bg-[#191b22] text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white font-medium text-xs rounded-xl border border-zinc-200 dark:border-white/[0.18] transition-colors cursor-pointer select-none"
                 title="Mục đã xóa trong 30 ngày"
               >
                 <Trash2 className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
@@ -343,7 +343,7 @@ export default function ScheduleTab({
             <div className="relative" data-picker>
               <button
                 onClick={() => { setMonthPickerOpen(o => !o); setPickerYear(parseInt(selectedMonth.split('-')[0])); }}
-                className="flex items-center gap-2 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 text-zinc-900 dark:text-zinc-100 text-xs font-medium rounded-xl px-3 py-1.5 cursor-pointer transition-colors"
+                className="flex items-center gap-2 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] hover:border-zinc-300 dark:hover:border-white/[0.34] text-zinc-900 dark:text-zinc-100 text-xs font-medium rounded-xl px-3 py-1.5 cursor-pointer transition-colors"
               >
                 <CalendarIcon className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400 shrink-0" />
                 <span className="font-semibold">
@@ -352,7 +352,7 @@ export default function ScheduleTab({
                 <ChevronDown className={`h-3.5 w-3.5 text-zinc-500 transition-transform duration-200 ${monthPickerOpen ? 'rotate-180' : ''}`}/>
               </button>
               {monthPickerOpen && (
-                <div className="absolute top-full mt-1.5 right-0 z-[200] w-60 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl p-3 animate-mac-dropdown origin-top-right">
+                <div className="absolute top-full mt-1.5 right-0 z-[200] w-60 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-3 animate-mac-dropdown origin-top-right">
                   <div className="flex items-center justify-between mb-2">
                     <button onClick={() => setPickerYear(y => y-1)} className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"><ChevronLeft className="h-4 w-4"/></button>
                     <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">{pickerYear}</span>
@@ -380,7 +380,7 @@ export default function ScheduleTab({
             </div>
 
             {/* 3-Way Sliding Pill Indicator Segmented Control (Rule #7) */}
-            <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] p-1 rounded-xl text-xs shrink-0 font-medium select-none min-w-[250px]">
+            <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] p-1 rounded-xl text-xs shrink-0 font-medium select-none min-w-[250px]">
               <div
                 className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
                 style={{
@@ -423,7 +423,7 @@ export default function ScheduleTab({
               <button
                 key={item.id}
                 onClick={() => setSelectedDetailSchedule(item)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-50 dark:bg-[#111216] dark:hover:bg-[#191b22] border border-zinc-200 dark:border-white/[0.08] transition-colors text-xs shrink-0 cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-50 dark:bg-[#111216] dark:hover:bg-[#191b22] border border-zinc-200 dark:border-white/[0.18] transition-colors text-xs shrink-0 cursor-pointer"
                 style={{ borderLeftColor: item.color, borderLeftWidth: '3px' }}
                 title="Xem chi tiết lịch"
               >
@@ -444,12 +444,12 @@ export default function ScheduleTab({
 
         {/* Content Area */}
         {loading ? (
-          <div className="flex flex-col items-center justify-center p-16 text-zinc-500 dark:text-zinc-400 gap-3 min-h-[380px] bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl">
+          <div className="flex flex-col items-center justify-center p-16 text-zinc-500 dark:text-zinc-400 gap-3 min-h-[380px] bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl">
             <RefreshCw className="h-6 w-6 text-indigo-600 dark:text-indigo-400 animate-spin" />
             <span className="font-medium text-xs text-zinc-500 dark:text-zinc-400">Đang tải...</span>
           </div>
         ) : sessions.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 px-6 text-center min-h-[380px] bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl">
+          <div className="flex flex-col items-center justify-center py-20 px-6 text-center min-h-[380px] bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl">
             <AlertCircle className="h-8 w-8 text-zinc-400 dark:text-zinc-600 mb-3" />
             <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">
               Chưa có lịch nào trong tháng {selectedMonth}

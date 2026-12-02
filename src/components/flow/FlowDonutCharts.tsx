@@ -34,7 +34,7 @@ export const FlowDonutCharts: React.FC<FlowDonutChartsProps> = ({
   expenseSlices,
 }) => {
   const { isDark } = useTheme();
-  const trackStroke = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.07)';
+  const trackStroke = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.07)';
 
   return (
     <div className="space-y-4 text-left">
@@ -42,7 +42,7 @@ export const FlowDonutCharts: React.FC<FlowDonutChartsProps> = ({
         <span className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">Phân bổ danh mục</span>
         <div className="flex items-center gap-2 flex-wrap">
           {/* Sliding Pill Indicator Segmented Control */}
-          <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none">
+          <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.18] text-xs shrink-0 font-medium select-none">
             <div
               className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
               style={{
@@ -71,7 +71,7 @@ export const FlowDonutCharts: React.FC<FlowDonutChartsProps> = ({
           </div>
 
           {distMode === 'avg_year' && (
-            <div className="flex items-center gap-1 bg-white dark:bg-[#111216] px-2 py-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs font-medium text-zinc-700 dark:text-zinc-200 shadow-sm dark:shadow-none">
+            <div className="flex items-center gap-1 bg-white dark:bg-[#111216] px-2 py-1 rounded-xl border border-zinc-200 dark:border-white/[0.18] text-xs font-medium text-zinc-700 dark:text-zinc-200 shadow-sm dark:shadow-none">
               <button
                 type="button"
                 onClick={() => setDistYear(y => y - 1)}
@@ -94,7 +94,7 @@ export const FlowDonutCharts: React.FC<FlowDonutChartsProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Income Distribution Pie Chart */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Thu nhập theo danh mục</h3>
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
@@ -159,7 +159,7 @@ export const FlowDonutCharts: React.FC<FlowDonutChartsProps> = ({
         </div>
 
         {/* Expense Distribution Pie Chart */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Chi tiêu theo danh mục</h3>
             <span className="text-xs font-semibold text-rose-600 dark:text-rose-400 tabular-nums">

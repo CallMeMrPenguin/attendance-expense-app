@@ -39,7 +39,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
 }) => {
   return (
     <div className="space-y-4 pt-2">
-      <div className="p-4 bg-zinc-50 dark:bg-white/[0.02] rounded-xl border border-zinc-200 dark:border-white/[0.08] space-y-4">
+      <div className="p-4 bg-zinc-50 dark:bg-white/[0.02] rounded-xl border border-zinc-200 dark:border-white/[0.18] space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-indigo-400" />
@@ -65,7 +65,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
               min={1}
               value={originalStudentCount}
               onChange={(e) => onOriginalCountChange(parseInt(e.target.value) || 1)}
-              className="w-full px-3 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-xs font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-xs font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -78,7 +78,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
               value={pricePerStudent ? formatNumberDots(pricePerStudent) : ''}
               onChange={(e) => onPricePerStudentChange(e.target.value)}
               placeholder="VD: 100.000"
-              className="w-full px-3 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-xl text-xs font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 tabular-nums"
+              className="w-full px-3 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-xl text-xs font-medium text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 tabular-nums"
             />
           </div>
         </div>
@@ -98,7 +98,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
                     value={studentNames[idx] || ''}
                     onChange={(e) => onStudentNameIndexChange(idx, e.target.value)}
                     placeholder={`Học sinh ${idx + 1}`}
-                    className="flex-1 px-2.5 py-1.5 bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 font-medium"
+                    className="flex-1 px-2.5 py-1.5 bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-lg text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-indigo-500 font-medium"
                   />
                 </div>
               ))}
@@ -183,7 +183,7 @@ export const SessionStudentRosterSection: React.FC<SessionStudentRosterSectionPr
               >
                 -
               </button>
-              <div className="px-3 py-1.5 min-w-[60px] text-center font-semibold text-xs bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 rounded-lg text-zinc-900 dark:text-white tabular-nums">
+              <div className="px-3 py-1.5 min-w-[60px] text-center font-semibold text-xs bg-white dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] rounded-lg text-zinc-900 dark:text-white tabular-nums">
                 {studentCount} HS
               </div>
               <button

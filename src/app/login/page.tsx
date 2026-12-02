@@ -192,16 +192,16 @@ export default function LoginPage() {
       <button
         type="button"
         onClick={toggleTheme}
-        className="fixed top-4 right-4 p-2 rounded-xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#181920] transition-colors cursor-pointer z-20"
+        className="fixed top-4 right-4 p-2 rounded-xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-[#181920] transition-colors cursor-pointer z-20"
         title={isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối'}
       >
         {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-indigo-600" />}
       </button>
 
-      <div className="w-full max-w-sm bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl shadow-xl dark:shadow-2xl p-7 animate-mac-dropdown text-zinc-900 dark:text-zinc-100 relative z-10">
+      <div className="w-full max-w-sm bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl shadow-xl dark:shadow-2xl p-7 animate-mac-dropdown text-zinc-900 dark:text-zinc-100 relative z-10">
         {/* Header/Logo */}
         <div className="flex flex-col items-center mb-7 text-center">
-          <div className="bg-indigo-50 border border-indigo-200 dark:bg-[#181920] dark:border-white/10 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 h-12 w-12 mb-3">
+          <div className="bg-indigo-50 border border-indigo-200 dark:bg-[#181920] dark:border-white/[0.22] rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 h-12 w-12 mb-3">
             <Wallet className="h-6 w-6" />
           </div>
           <h1 className="font-bold text-lg text-zinc-900 dark:text-zinc-100 leading-tight">Finance Dashboard</h1>
@@ -232,7 +232,7 @@ export default function LoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Nhập tên đăng nhập..."
-                className="w-full pl-9 pr-4 py-2.5 bg-zinc-50 dark:bg-[#0d0e12] border border-zinc-200 dark:border-white/10 rounded-xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
+                className="w-full pl-9 pr-4 py-2.5 bg-zinc-50 dark:bg-[#0d0e12] border border-zinc-200 dark:border-white/[0.22] rounded-xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
               />
             </div>
           </div>
@@ -251,7 +251,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Nhập mật khẩu..."
-                className="w-full pl-9 pr-10 py-2.5 bg-zinc-50 dark:bg-[#0d0e12] border border-zinc-200 dark:border-white/10 rounded-xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
+                className="w-full pl-9 pr-10 py-2.5 bg-zinc-50 dark:bg-[#0d0e12] border border-zinc-200 dark:border-white/[0.22] rounded-xl text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50 text-xs font-medium"
               />
               <button
                 type="button"
@@ -271,7 +271,7 @@ export default function LoginPage() {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-zinc-300 dark:border-white/10 accent-indigo-500 cursor-pointer"
+                className="h-3.5 w-3.5 rounded border-zinc-300 dark:border-white/[0.22] accent-indigo-500 cursor-pointer"
               />
               <span>Ghi nhớ đăng nhập</span>
             </label>

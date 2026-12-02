@@ -200,7 +200,7 @@ export const TrashModal: React.FC<TrashModalProps> = ({
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-4xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col text-left animate-mac-dropdown">
+      <div className="relative w-full max-w-4xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl p-5 sm:p-6 shadow-2xl z-10 max-h-[92vh] flex flex-col text-left animate-mac-dropdown">
         {/* Header Bar */}
         <div className="flex items-start justify-between pb-4 shrink-0">
           <div className="flex items-center gap-2.5">

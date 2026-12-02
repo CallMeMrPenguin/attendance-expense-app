@@ -57,7 +57,7 @@ export function DashboardDistributionSection({
       {/* --- SECTION 2: Income & Expense Distribution Pie Charts Grid --- */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-left">
         {/* Income Distribution Pie Chart */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Phân bổ thu nhập</h3>
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
@@ -73,7 +73,7 @@ export function DashboardDistributionSection({
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="relative shrink-0 w-32 h-32">
                 <svg className="w-full h-full transform -rotate-90 overflow-visible" viewBox="-12 -12 144 144">
-                  <circle cx="60" cy="60" r="50" fill="transparent" className="stroke-zinc-200 dark:stroke-white/[0.06]" strokeWidth="10" />
+                  <circle cx="60" cy="60" r="50" fill="transparent" className="stroke-zinc-200 dark:stroke-white/[0.14]" strokeWidth="10" />
                   {incomeSlices.map((s, idx) => (
                     <circle
                       key={idx}
@@ -122,7 +122,7 @@ export function DashboardDistributionSection({
         </div>
 
         {/* Expense Distribution Pie Chart */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Phân bổ chi tiêu</h3>
             <span className="text-xs font-semibold text-rose-600 dark:text-rose-400 tabular-nums">
@@ -138,7 +138,7 @@ export function DashboardDistributionSection({
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="relative shrink-0 w-32 h-32">
                 <svg className="w-full h-full transform -rotate-90 overflow-visible" viewBox="-12 -12 144 144">
-                  <circle cx="60" cy="60" r="50" fill="transparent" className="stroke-zinc-200 dark:stroke-white/[0.06]" strokeWidth="10" />
+                  <circle cx="60" cy="60" r="50" fill="transparent" className="stroke-zinc-200 dark:stroke-white/[0.14]" strokeWidth="10" />
                   {expenseSlices.map((s, idx) => (
                     <circle
                       key={idx}
@@ -190,7 +190,7 @@ export function DashboardDistributionSection({
       {/* --- SECTION 3: Savings Ratio & Budget Limit --- */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-left">
         {/* Savings & Accumulation Allocation Ring */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] space-y-5 rounded-2xl shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Tỉ lệ tiết kiệm</h3>
             <button
@@ -205,7 +205,7 @@ export function DashboardDistributionSection({
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <div className="relative shrink-0 w-32 h-32">
               <svg className="w-full h-full transform -rotate-90 overflow-visible" viewBox="-12 -12 144 144">
-                <circle cx="60" cy="60" r="50" fill="transparent" className="stroke-zinc-200 dark:stroke-white/[0.06]" strokeWidth="10" />
+                <circle cx="60" cy="60" r="50" fill="transparent" className="stroke-zinc-200 dark:stroke-white/[0.14]" strokeWidth="10" />
                 <circle
                   cx="60"
                   cy="60"
@@ -234,7 +234,7 @@ export function DashboardDistributionSection({
               </div>
             </div>
 
-            <div className="flex-1 divide-y divide-zinc-200 dark:divide-white/[0.06] w-full">
+            <div className="flex-1 divide-y divide-zinc-200 dark:divide-white/[0.14] w-full">
               <div className="py-2.5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0" />
@@ -261,7 +261,7 @@ export function DashboardDistributionSection({
         </div>
 
         {/* Budget Allocation Gauge */}
-        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] flex flex-col justify-between space-y-4 rounded-2xl shadow-sm dark:shadow-none">
+        <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] flex flex-col justify-between space-y-4 rounded-2xl shadow-sm dark:shadow-none">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Hạn mức ngân sách</h3>
             <span className={`text-xs font-semibold tabular-nums ${isOverBudget ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>

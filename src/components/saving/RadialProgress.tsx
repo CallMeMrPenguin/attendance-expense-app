@@ -18,7 +18,7 @@ export const RadialProgress: React.FC<RadialProgressProps> = ({ percentage, colo
           cx="40"
           cy="40"
           r={radius}
-          className="stroke-zinc-200 dark:stroke-white/[0.06]"
+          className="stroke-zinc-200 dark:stroke-white/[0.14]"
           strokeWidth="6"
           fill="transparent"
         />

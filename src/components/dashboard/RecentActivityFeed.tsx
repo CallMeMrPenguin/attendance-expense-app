@@ -23,7 +23,7 @@ export function RecentActivityFeed({
   if (recentTransactions.length === 0) return null;
 
   return (
-    <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] space-y-3 text-left rounded-2xl shadow-sm dark:shadow-none">
+    <div className="p-5 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] space-y-3 text-left rounded-2xl shadow-sm dark:shadow-none">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Giao dịch gần đây</h3>
         <button
@@ -35,7 +35,7 @@ export function RecentActivityFeed({
         </button>
       </div>
 
-      <div className="divide-y divide-zinc-200 dark:divide-white/[0.06]">
+      <div className="divide-y divide-zinc-200 dark:divide-white/[0.14]">
         {recentTransactions.map(t => {
           const isInc = t.type === 'income';
           const isExchange = t.type === 'exchange';

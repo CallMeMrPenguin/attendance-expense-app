@@ -84,7 +84,7 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
         className="fixed inset-0 bg-black/85 transition-opacity cursor-pointer"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col text-left animate-mac-dropdown">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl p-6 shadow-2xl z-10 max-h-[90vh] flex flex-col text-left animate-mac-dropdown">
         {/* Modal Header */}
         <div className="flex items-start justify-between pb-4 shrink-0 gap-3">
           <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -196,7 +196,7 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
         </div>
 
         {/* Unified 4-metric strip */}
-        <div className="grid grid-cols-4 divide-x divide-zinc-200 dark:divide-white/[0.06] bg-zinc-50 dark:bg-[#0d0e12] border border-zinc-200 dark:border-white/[0.06] rounded-xl my-3 shrink-0 select-none text-center">
+        <div className="grid grid-cols-4 divide-x divide-zinc-200 dark:divide-white/[0.14] bg-zinc-50 dark:bg-[#0d0e12] border border-zinc-200 dark:border-white/[0.15] rounded-xl my-3 shrink-0 select-none text-center">
           <div className="py-2.5 px-2">
             <span className="text-[11px] font-medium text-zinc-500 block">Tổng số ca</span>
             <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100 mt-0.5 block tabular-nums">{schedule.totalShifts}</span>
@@ -217,7 +217,7 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
 
         {/* Multi-Student Tuition Breakdown Section */}
         {schedule.student_breakdowns && schedule.student_breakdowns.length > 1 && (
-          <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] space-y-2.5 shrink-0 my-2">
+          <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18] space-y-2.5 shrink-0 my-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
@@ -259,7 +259,7 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
               </button>
             </div>
 
-            <div className="divide-y divide-zinc-200 dark:divide-white/[0.06] bg-white dark:bg-[#0d0e12] rounded-lg border border-zinc-200 dark:border-white/[0.06]">
+            <div className="divide-y divide-zinc-200 dark:divide-white/[0.14] bg-white dark:bg-[#0d0e12] rounded-lg border border-zinc-200 dark:border-white/[0.15]">
               {schedule.student_breakdowns.map((st, i) => {
                 const studentId = `st_copy_${i}`;
                 const isCopied = copiedId === studentId;
@@ -327,7 +327,7 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
         )}
 
         {/* Sessions List */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar divide-y divide-zinc-200 dark:divide-white/[0.06] pr-1 my-2">
+        <div className="flex-1 overflow-y-auto custom-scrollbar divide-y divide-zinc-200 dark:divide-white/[0.14] pr-1 my-2">
           {schedule.sessions.map((s, idx) => {
             const isDone = s.status === 'Đã làm' || s.status === 'Đã dạy';
             const isCancel = s.status === 'Hủy';
@@ -384,7 +384,7 @@ export const ScheduleDetailModal: React.FC<ScheduleDetailModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="pt-4 border-t border-zinc-200 dark:border-white/[0.06] flex flex-wrap justify-between items-center gap-3 shrink-0">
+        <div className="pt-4 border-t border-zinc-200 dark:border-white/[0.15] flex flex-wrap justify-between items-center gap-3 shrink-0">
           {onOpenDeleteScheduleModal && (
             <button
               type="button"

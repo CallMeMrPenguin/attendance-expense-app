@@ -16,14 +16,14 @@ export function SyncStatusBadge() {
         return {
           icon: <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />,
           label: 'Đã đồng bộ',
-          pillClass: 'bg-zinc-100 hover:bg-zinc-200/80 border-zinc-200 text-zinc-700 dark:bg-[#15171d] dark:border-white/[0.08] dark:text-zinc-300 dark:hover:bg-[#1c1e26]',
+          pillClass: 'bg-zinc-100 hover:bg-zinc-200/80 border-zinc-200 text-zinc-700 dark:bg-[#15171d] dark:border-white/[0.18] dark:text-zinc-300 dark:hover:bg-[#1c1e26]',
           dotClass: 'bg-emerald-500 dark:bg-emerald-400',
         };
       case 'syncing':
         return {
           icon: <RefreshCw className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-spin" />,
           label: 'Đang sync...',
-          pillClass: 'bg-zinc-100 hover:bg-zinc-200/80 border-zinc-200 text-zinc-700 dark:bg-[#15171d] dark:border-white/[0.08] dark:text-zinc-300 dark:hover:bg-[#1c1e26]',
+          pillClass: 'bg-zinc-100 hover:bg-zinc-200/80 border-zinc-200 text-zinc-700 dark:bg-[#15171d] dark:border-white/[0.18] dark:text-zinc-300 dark:hover:bg-[#1c1e26]',
           dotClass: 'bg-indigo-500 dark:bg-indigo-400',
         };
       case 'offline':
@@ -44,7 +44,7 @@ export function SyncStatusBadge() {
         return {
           icon: <Cloud className="w-3.5 h-3.5 text-zinc-500 dark:text-zinc-400" />,
           label: 'Chờ sync',
-          pillClass: 'bg-zinc-100 hover:bg-zinc-200/80 border-zinc-200 text-zinc-600 dark:bg-[#15171d] dark:border-white/[0.08] dark:text-zinc-400 dark:hover:bg-[#1c1e26]',
+          pillClass: 'bg-zinc-100 hover:bg-zinc-200/80 border-zinc-200 text-zinc-600 dark:bg-[#15171d] dark:border-white/[0.18] dark:text-zinc-400 dark:hover:bg-[#1c1e26]',
           dotClass: 'bg-zinc-400 dark:bg-zinc-500',
         };
     }
@@ -72,7 +72,7 @@ export function SyncStatusBadge() {
           }}
           disabled={status === 'syncing'}
           title="Đồng bộ dữ liệu ngay"
-          className="p-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-[#15171d] border border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white dark:hover:bg-[#1c1e26] transition-colors disabled:opacity-40 cursor-pointer"
+          className="p-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-[#15171d] border border-zinc-200 dark:border-white/[0.18] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white dark:hover:bg-[#1c1e26] transition-colors disabled:opacity-40 cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${status === 'syncing' ? 'animate-spin' : ''}`} />
         </button>

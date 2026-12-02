@@ -45,12 +45,12 @@ export const SessionOverlapDeleteModals: React.FC<SessionOverlapDeleteModalsProp
       {/* Overlap Warning Custom Modal */}
       {showOverlapModal && (
         <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
-          <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal text-zinc-900 dark:text-zinc-100">
+          <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal text-zinc-900 dark:text-zinc-100">
             <div className="flex items-center gap-2 text-amber-400 font-semibold text-base">
               <AlertTriangle className="h-5 w-5 shrink-0" />
               <span>Trùng / gần lịch dạy</span>
             </div>
-      <pre className="text-xs text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-[#09090b] p-3.5 rounded-xl whitespace-pre-wrap font-sans leading-relaxed max-h-[220px] overflow-y-auto border border-zinc-200 dark:border-white/[0.08]">
+      <pre className="text-xs text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-[#09090b] p-3.5 rounded-xl whitespace-pre-wrap font-sans leading-relaxed max-h-[220px] overflow-y-auto border border-zinc-200 dark:border-white/[0.18]">
         {warningMsg}
       </pre>
       <div className="flex justify-end gap-2 pt-2">
@@ -76,7 +76,7 @@ export const SessionOverlapDeleteModals: React.FC<SessionOverlapDeleteModalsProp
 {/* Delete Sessions Custom Modal with Scope Selection */}
 {showDeleteConfirmModal && (
   <div className="fixed inset-0 bg-black/85 z-[120] flex items-center justify-center p-4 animate-mac-backdrop">
-    <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal text-zinc-900 dark:text-zinc-100">
+    <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-2xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 text-left animate-mac-modal text-zinc-900 dark:text-zinc-100">
       <div className="flex items-center gap-2 text-rose-400 font-semibold text-base">
         <Trash2 className="h-5 w-5 shrink-0" />
         <span>Xóa ca dạy</span>
@@ -93,7 +93,7 @@ export const SessionOverlapDeleteModals: React.FC<SessionOverlapDeleteModalsProp
           className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
             deleteScope === 'single'
               ? 'bg-rose-500/10 border-rose-500/40 text-zinc-900 dark:text-white'
-              : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+              : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.15] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
           }`}
         >
           <input
@@ -118,7 +118,7 @@ export const SessionOverlapDeleteModals: React.FC<SessionOverlapDeleteModalsProp
           className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
             deleteScope === 'month'
               ? 'bg-rose-500/10 border-rose-500/40 text-zinc-900 dark:text-white'
-              : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+              : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.15] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
           }`}
         >
           <input
@@ -143,7 +143,7 @@ export const SessionOverlapDeleteModals: React.FC<SessionOverlapDeleteModalsProp
           className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
             deleteScope === 'all'
               ? 'bg-rose-500/10 border-rose-500/40 text-zinc-900 dark:text-white'
-              : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+              : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.15] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
           }`}
         >
           <input

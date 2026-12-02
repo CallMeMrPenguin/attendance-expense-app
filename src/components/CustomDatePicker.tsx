@@ -109,7 +109,7 @@ export default function CustomDatePicker({ value, onChange }: CustomDatePickerPr
       <button
         type="button"
         onClick={() => setIsOpen(o => !o)}
-        className="w-full flex items-center justify-between bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/20 text-zinc-900 dark:text-white text-xs font-medium rounded-xl px-3.5 py-2.5 cursor-pointer transition-colors text-left"
+        className="w-full flex items-center justify-between bg-zinc-50 dark:bg-[#09090b] border border-zinc-300 dark:border-white/[0.22] hover:border-zinc-400 dark:hover:border-white/[0.34] text-zinc-900 dark:text-white text-xs font-medium rounded-xl px-3.5 py-2.5 cursor-pointer transition-colors text-left"
       >
         <div className="flex items-center gap-2">
           <CalendarIcon className="h-4 w-4 text-zinc-700 dark:text-white shrink-0" />
@@ -120,7 +120,7 @@ export default function CustomDatePicker({ value, onChange }: CustomDatePickerPr
 
       {isOpen && (
         <div 
-          className="absolute top-full mt-2 left-0 z-[200] w-64 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl p-4 animate-mac-dropdown origin-top-left text-center"
+          className="absolute top-full mt-2 left-0 z-[200] w-64 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-4 animate-mac-dropdown origin-top-left text-center"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}

@@ -52,7 +52,7 @@ export const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({
 
             return (
               <div className="flex items-center gap-2 select-none">
-                <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.08] text-xs shrink-0 font-medium select-none min-w-[240px]">
+                <div className="relative flex bg-zinc-200/70 dark:bg-[#111216] p-1 rounded-xl border border-zinc-200 dark:border-white/[0.18] text-xs shrink-0 font-medium select-none min-w-[240px]">
                   <div
                     className="absolute top-1 bottom-1 rounded-lg bg-white shadow-sm dark:bg-[#27272a] dark:shadow-none transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] pointer-events-none"
                     style={{
@@ -91,7 +91,7 @@ export const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({
                       className={`flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${
                         otherTeachers.includes(activeTeacherName)
                           ? 'bg-indigo-600/15 border-indigo-500/40 text-indigo-700 dark:text-indigo-300'
-                          : 'bg-white dark:bg-[#111216] border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                          : 'bg-white dark:bg-[#111216] border-zinc-200 dark:border-white/[0.18] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                       }`}
                       title="Giáo viên khác"
                     >
@@ -100,7 +100,7 @@ export const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({
                       <ChevronDown className={`h-3 w-3 text-zinc-500 transition-transform ${heroTeacherDropOpen ? 'rotate-180' : ''}`} />
                     </button>
                     {heroTeacherDropOpen && (
-                      <div className="absolute top-full mt-1.5 right-0 z-[200] min-w-[160px] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden animate-mac-dropdown origin-top-right p-1">
+                      <div className="absolute top-full mt-1.5 right-0 z-[200] min-w-[160px] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl overflow-hidden animate-mac-dropdown origin-top-right p-1">
                         {otherTeachers.map(t => (
                           <button
                             key={t}
@@ -132,7 +132,7 @@ export const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({
 
       {/* 3 Clean KPI Cards */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-        <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Tổng số buổi</span>
             <CalendarIcon className="h-4 w-4 text-zinc-400 dark:text-zinc-500 shrink-0" />
@@ -147,7 +147,7 @@ export const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Đã hoàn thành</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400/80 shrink-0" />
@@ -164,7 +164,7 @@ export const ScheduleHeader: React.FC<ScheduleHeaderProps> = ({
           </div>
         </div>
 
-        <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-3">
+        <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between gap-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Thực nhận</span>
             <Coins className="h-4 w-4 text-zinc-400 dark:text-zinc-500 shrink-0" />

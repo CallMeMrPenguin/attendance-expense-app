@@ -56,8 +56,8 @@ export function getPremiumVioletStyle(timeStr: string, status: string, hexColor:
   if (isCancel) {
     return isDark
       ? {
-          bg: 'rgba(244, 63, 94, 0.08)',
-          border: 'rgba(244, 63, 94, 0.28)',
+          bg: 'rgba(244, 63, 94, 0.09)',
+          border: 'rgba(244, 63, 94, 0.38)',
           accent: '#f43f5e',
           dot: '#fb7185',
           color: '#a1a1aa',
@@ -77,9 +77,9 @@ export function getPremiumVioletStyle(timeStr: string, status: string, hexColor:
     if (isDone) {
       return {
         bg: `hsla(${hue}, ${sat}%, 48%, 0.18)`,
-        border: `hsla(${hue}, ${sat}%, 60%, 0.36)`,
-        accent: `hsl(${hue}, ${sat}%, 64%)`,
-        dot: `hsl(${hue}, ${sat}%, 68%)`,
+        border: `hsla(${hue}, ${sat}%, 64%, 0.48)`,
+        accent: `hsl(${hue}, ${sat}%, 66%)`,
+        dot: `hsl(${hue}, ${sat}%, 70%)`,
         color: '#e4e4e7',
         titleColor: '#ffffff',
       };
@@ -87,9 +87,9 @@ export function getPremiumVioletStyle(timeStr: string, status: string, hexColor:
 
     return {
       bg: `hsla(${hue}, ${sat}%, 52%, 0.24)`,
-      border: `hsla(${hue}, ${sat}%, 64%, 0.50)`,
-      accent: `hsl(${hue}, ${sat}%, 68%)`,
-      dot: `hsl(${hue}, ${sat}%, 72%)`,
+      border: `hsla(${hue}, ${sat}%, 66%, 0.60)`,
+      accent: `hsl(${hue}, ${sat}%, 70%)`,
+      dot: `hsl(${hue}, ${sat}%, 74%)`,
       color: `hsl(${hue}, 82%, 86%)`,
       titleColor: '#ffffff',
     };
@@ -189,10 +189,10 @@ export default function CalendarMonthView({
   };
 
   return (
-    <div className="w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.08] relative select-none bg-white dark:bg-[#111216]">
+    <div className="w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.18] relative select-none bg-white dark:bg-[#111216]">
       {/* 1. Header Scroll Container (Horizontal only, no scrollbar shown) */}
-      <div ref={headerRef} className="w-full overflow-hidden bg-zinc-50 dark:bg-[#15161b] border-b border-zinc-200 dark:border-white/[0.08]">
-        <div className="min-w-[1000px] grid grid-cols-7 select-none">
+      <div ref={headerRef} className="w-full overflow-hidden bg-zinc-50 dark:bg-[#15161b] border-b border-zinc-200 dark:border-white/[0.18]">
+        <div className="min-w-[1000px] grid grid-cols-7 divide-x divide-zinc-200 dark:divide-white/[0.15] select-none">
           {DAYS.map((day, idx) => {
             const isWeekend = idx === 5 || idx === 6;
             return (
@@ -213,7 +213,7 @@ export default function CalendarMonthView({
       <div ref={bodyRef} onScroll={handleScroll} className="w-full overflow-auto max-h-[620px] bg-zinc-100 dark:bg-[#0d0e12]">
         <div className="min-w-[1000px] relative">
           {/* Days Grid */}
-          <div className="grid grid-cols-7 gap-[1px] bg-zinc-200 dark:bg-white/[0.08]">
+          <div className="grid grid-cols-7 gap-[1px] bg-zinc-200 dark:bg-white/[0.18]">
             {cells.map((cell) => {
               if (!cell.inMonth) {
                 return (
@@ -347,7 +347,7 @@ export default function CalendarMonthView({
             top: contextMenu.y,
             left: contextMenu.x
           }}
-          className="fixed z-[999] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl shadow-2xl py-1 min-w-[160px] animate-mac-dropdown"
+          className="fixed z-[999] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl py-1 min-w-[160px] animate-mac-dropdown"
         >
           <button
             onClick={() => {

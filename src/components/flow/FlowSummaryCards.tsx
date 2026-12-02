@@ -24,7 +24,7 @@ export const FlowSummaryCards: React.FC<FlowSummaryCardsProps> = ({
 }) => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left shadow-sm dark:shadow-none">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left shadow-sm dark:shadow-none">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Thu nhập dự kiến</span>
           <MaterialSymbol icon="monitoring" size={18} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
@@ -32,7 +32,7 @@ export const FlowSummaryCards: React.FC<FlowSummaryCardsProps> = ({
         <span className="text-xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight tabular-nums leading-none">{formatVND(projectedIncome)}</span>
       </div>
 
-      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left shadow-sm dark:shadow-none">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left shadow-sm dark:shadow-none">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Thu nhập</span>
           <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400/80 shrink-0" />
@@ -47,7 +47,7 @@ export const FlowSummaryCards: React.FC<FlowSummaryCardsProps> = ({
         </div>
       </div>
 
-      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left shadow-sm dark:shadow-none">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left shadow-sm dark:shadow-none">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Chi tiêu</span>
           <TrendingDown className="h-4 w-4 text-rose-600 dark:text-rose-400/80 shrink-0" />
@@ -62,7 +62,7 @@ export const FlowSummaryCards: React.FC<FlowSummaryCardsProps> = ({
         </div>
       </div>
 
-      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left shadow-sm dark:shadow-none">
+      <div className="bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] rounded-2xl p-5 flex flex-col justify-between gap-4 text-left shadow-sm dark:shadow-none">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Thặng dư</span>
           <DollarSign className="h-4 w-4 text-zinc-400 dark:text-zinc-500 shrink-0" />

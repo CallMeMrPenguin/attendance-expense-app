@@ -35,7 +35,7 @@ export const MonthPickerDropdown: React.FC<MonthPickerDropdownProps> = ({
       <button
         type="button"
         onClick={() => setMonthPickerOpen(o => !o)}
-        className="flex items-center gap-2 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 text-zinc-700 dark:text-zinc-200 text-xs font-medium rounded-xl px-3.5 py-2 cursor-pointer transition-colors shadow-sm dark:shadow-none"
+        className="flex items-center gap-2 bg-white dark:bg-[#111216] border border-zinc-200 dark:border-white/[0.18] hover:border-zinc-300 dark:hover:border-white/[0.34] text-zinc-700 dark:text-zinc-200 text-xs font-medium rounded-xl px-3.5 py-2 cursor-pointer transition-colors shadow-sm dark:shadow-none"
       >
         <CalendarIcon className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400 shrink-0" />
         <span>
@@ -48,7 +48,7 @@ export const MonthPickerDropdown: React.FC<MonthPickerDropdownProps> = ({
       </button>
 
       {monthPickerOpen && (
-        <div className="absolute top-full mt-2 right-0 z-50 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/10 rounded-xl p-3 shadow-2xl w-64 animate-mac-dropdown">
+        <div className="absolute top-full mt-2 right-0 z-50 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl p-3 shadow-2xl w-64 animate-mac-dropdown">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Chọn tháng</span>
             <div className="flex items-center gap-1">
