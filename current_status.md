@@ -77,7 +77,7 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - **Root clutter**: 5 shell scripts, stale `new_session_default_rules.md`, duplicate `RULE.md`, 0-byte `CLAUDE.md`, legacy `backup/`, and one-off JSON/JS files in `scratch/` remain pending approved cleanup. Also default `create-next-app` `README.md` has never been replaced with project documentation.
 
 ## 5. Active Runtime, Data & Integration Dependencies
-- Port `9000` (Windows Startup via `py start.py --background`, alongside `Quizizz Creator` on `7000` and external `Center_Manager_App` on `8000`).
+- Port `9000` (Windows Startup via `ChamCongServer.vbs` -> `py start.py --background`, alongside `Quizizz Creator` on `7000` and `Center_Manager_App` on `8000`; workspace relocated to `C:\Users\ACER\Desktop\Mr.P Projects\CHẤM CÔNG` on `2026-12-13`).
 - Local SQLite runtime: `data/local.db`, `data/local.db-wal`, `data/local.db-shm` (never separate WAL/SHM from DB while running).
 - Remote VPS sync endpoint: `chamcong.upkidscentermanager.io.vn` (Cloudflare Tunnel + PM2).
 - Gmail IMAP credentials & VPS settings: `.env.local`, `vps_config.json`, `THONG_TIN_TRIEN_KHAI_VPS.txt` (all untracked secrets — never stage/commit/print).

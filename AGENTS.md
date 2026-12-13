@@ -12,7 +12,7 @@ Personal tutoring attendance, recurring schedule, tuition/cash-flow, savings fun
 - **Archetype**: Full-stack local + VPS Next.js web app (SQLite + custom sync, NOT hosted Supabase)
 - **Stack**: Next.js `16.2.10`, React `19.2.4`, TypeScript `5`, Tailwind CSS `4`, `better-sqlite3` (`data/local.db`), `imapflow` + `mailparser`, `@tanstack/react-table` v8, `@dnd-kit`, `lucide-react`, Material Symbols font, `xlsx`, `jspdf`
 - **Entrypoint / Launch**: `py start.py` (supports `--background` for silent Windows boot startup; auto-resolves `npm.cmd`)
-- **Local Port**: `9000` (runs at Windows Startup alongside `Quizizz Creator` on `7000` and external `Center_Manager_App` on `8000`)
+- **Local Port**: `9000` (runs at Windows Startup via `ChamCongServer.vbs` alongside `Quizizz Creator` on `7000` and `Center_Manager_App` on `8000`)
 - **Deploy Target**: Linux VPS (`chamcong.upkidscentermanager.io.vn`) via `.github/workflows/deploy.yml` running `bash auto_update.sh` on every push to `main`
 - **Git Remote**: `origin` -> `https://github.com/CallMeMrPenguin/attendance-expense-app.git` (`main`, **auto-deploys to VPS on push**)
 - **Status**: Active
