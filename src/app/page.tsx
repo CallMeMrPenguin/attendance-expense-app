@@ -80,6 +80,16 @@ export default function Dashboard() {
     }
   };
 
+  // Close mobile sidebar drawer on Escape key
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   // Enforce role permission on tab switching
   useEffect(() => {
     if (currentUser && currentUser.role !== 'admin' && activeTab !== 'schedule') {
@@ -198,14 +208,8 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen transition-colors duration-300 ambient-bg-dark text-zinc-900 dark:text-zinc-100 relative overflow-hidden select-none flex">
       {/* Desktop Sidebar */}
-      <aside 
-        onMouseEnter={() => {
-          if (!isSidebarPinned) setSidebarCollapsed(false);
-        }}
-        onMouseLeave={() => {
-          if (!isSidebarPinned) setSidebarCollapsed(true);
-        }}
-        className={`hidden lg:flex flex-col sidebar-glass-glow fixed left-3 top-3 bottom-3 z-50 p-4 rounded-2xl transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'w-[74px]' : 'w-[244px]'}`}
+      <aside
+        className={`hidden lg:flex flex-col sidebar-glass-glow fixed left-3 top-3 bottom-3 z-50 p-3.5 rounded-2xl transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'w-[74px]' : 'w-[244px]'}`}
       >
         <Sidebar
           activeTab={activeTab}
@@ -218,6 +222,7 @@ export default function Dashboard() {
           onChangePassword={() => setPasswordModalOpen(true)}
           collapsed={sidebarCollapsed}
           setCollapsed={setSidebarCollapsed}
+          onToggleCollapse={() => handleSetSidebarPinned(sidebarCollapsed)}
         />
       </aside>
 

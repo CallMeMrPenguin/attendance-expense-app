@@ -3,13 +3,13 @@ import {
   Wallet, 
   Plus, 
   LayoutDashboard, 
-  Activity, 
   PiggyBank, 
   Calendar as CalendarIcon, 
   Settings, 
   LogOut,
-  ChevronLeft,
-  ChevronRight,
+  PanelLeftClose,
+  PanelLeftOpen,
+  X,
   Key,
   Sun,
   Moon
@@ -35,6 +35,7 @@ interface SidebarProps {
   onChangePassword?: () => void;
   collapsed?: boolean;
   setCollapsed?: (val: boolean) => void;
+  onToggleCollapse?: () => void;
 }
 
 export default function Sidebar({
@@ -48,7 +49,8 @@ export default function Sidebar({
   isMobile = false,
   onChangePassword,
   collapsed = false,
-  setCollapsed
+  setCollapsed,
+  onToggleCollapse
 }: SidebarProps) {
   const tabs = [
     { id: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard, materialIcon: null },
@@ -76,16 +78,54 @@ export default function Sidebar({
   return (
     <div className="flex flex-col h-full select-none text-left relative">
       {/* Brand Header */}
-      <div className={`flex items-center py-3 mb-5 transition-all duration-300 ${collapsed ? 'px-0 justify-center' : 'px-1.5 gap-3'}`}>
-        <div className={`bg-indigo-50 border border-indigo-200/80 dark:bg-[#181920] dark:border-white/[0.22] rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-all ${
-          collapsed ? 'h-9 w-9' : 'h-10 w-10'
-        }`}>
-          <Wallet className={`transition-all ${collapsed ? 'h-4.5 w-4.5' : 'h-5 w-5'}`} />
+      <div className={`flex items-center py-2 mb-4 transition-all duration-300 ${collapsed ? 'flex-col gap-2 px-0 justify-center' : 'px-1.5 gap-2.5 justify-between'}`}>
+        <div className={`flex items-center min-w-0 ${collapsed ? 'justify-center' : 'gap-2.5'}`}>
+          <div className={`bg-indigo-50 border border-indigo-200/80 dark:bg-[#181920] dark:border-white/[0.22] rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-all ${
+            collapsed ? 'h-9 w-9' : 'h-10 w-10'
+          }`}>
+            <Wallet className={`transition-all ${collapsed ? 'h-4.5 w-4.5' : 'h-5 w-5'}`} />
+          </div>
+          {!collapsed && (
+            <div className="flex flex-col min-w-0 whitespace-nowrap">
+              <span className="font-bold text-sm tracking-tight text-zinc-900 dark:text-zinc-100 leading-none">Finance</span>
+              <span className="font-medium text-[11px] text-zinc-500 mt-1 leading-none">Lịch dạy & Thu chi</span>
+            </div>
+          )}
         </div>
-        <div className={`flex flex-col transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap ${collapsed ? 'w-0 opacity-0 max-w-0' : 'w-auto opacity-100 max-w-44'}`}>
-          <span className="font-bold text-sm tracking-tight text-zinc-900 dark:text-zinc-100 leading-none">Finance</span>
-          <span className="font-medium text-[11px] text-zinc-500 mt-1 leading-none">Lịch dạy & Thu chi</span>
-        </div>
+
+        {isMobile ? (
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            title="Đóng thanh điều hướng"
+            aria-label="Đóng thanh điều hướng"
+          >
+            <X className="h-4.5 w-4.5" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              if (onToggleCollapse) {
+                onToggleCollapse();
+              } else {
+                setCollapsed?.(!collapsed);
+              }
+            }}
+            className={`flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0 ${
+              collapsed ? 'w-9 h-8' : 'p-1.5'
+            }`}
+            title={collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
+            aria-label={collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="h-4 w-4" />
+            ) : (
+              <PanelLeftClose className="h-4 w-4" />
+            )}
+          </button>
+        )}
       </div>
 
       {/* Primary Add CTA */}
@@ -181,7 +221,7 @@ export default function Sidebar({
 
       {/* Real-time Bidirectional Sync Status Badge */}
       <div className={`pt-2 ${collapsed ? 'flex justify-center' : 'px-0.5'}`}>
-        <SyncStatusBadge />
+        <SyncStatusBadge collapsed={collapsed} />
       </div>
 
       {/* User profile section with popup dropdown menu */}

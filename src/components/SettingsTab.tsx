@@ -222,7 +222,7 @@ export default function SettingsTab({
             onClick={() => {
               if (setIsSidebarPinned) {
                 setIsSidebarPinned(!isSidebarPinned);
-                showToast(!isSidebarPinned ? 'Đã ghim sidebar' : 'Đã bật tự thu gọn sidebar', 'info');
+                showToast(!isSidebarPinned ? 'Đã mở rộng thanh điều hướng' : 'Đã thu gọn thanh điều hướng', 'info');
               }
             }}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer shrink-0 ${

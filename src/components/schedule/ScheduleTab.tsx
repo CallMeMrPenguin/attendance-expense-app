@@ -9,7 +9,9 @@ import {
   AlertCircle,
   BarChart3,
   Trash2,
+  FileSpreadsheet,
 } from 'lucide-react';
+import { useToast } from '@/context/ToastContext';
 import { 
   Session, 
   ScheduleWorkSummary, 
@@ -80,12 +82,14 @@ export default function ScheduleTab({
   trashCount,
   onOpenTrash
 }: ScheduleTabProps) {
+  const { showToast } = useToast();
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
   const [pickerYear, setPickerYear] = useState(() => new Date().getFullYear());
   const [selectedDetailSchedule, setSelectedDetailSchedule] = useState<ScheduleWorkSummary | null>(null);
   const [showDeleteScheduleModal, setShowDeleteScheduleModal] = useState(false);
   const [deleteScheduleScope, setDeleteScheduleScope] = useState<'month' | 'all'>('month');
   const [isDeletingSchedule, setIsDeletingSchedule] = useState(false);
+  const [isExportingExcel, setIsExportingExcel] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleCopyText = (text: string, id: string) => {
@@ -289,6 +293,50 @@ export default function ScheduleTab({
     }
   };
 
+  const handleExportScheduleExcel = async () => {
+    if (isExportingExcel || sessions.length === 0) return;
+    setIsExportingExcel(true);
+    try {
+      const res = await fetch('/api/schedule/export', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          selectedMonth,
+          teacherName: activeTeacherName || currentUser.teacherName,
+          schedules: schedulesSummary,
+          sessions,
+        }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error || `Xuất Excel thất bại (HTTP ${res.status})`);
+      }
+
+      const blob = await res.blob();
+      const disposition = res.headers.get('Content-Disposition') || '';
+      const fileMatch = disposition.match(/filename="?([^"]+)"?/i);
+      const filename = fileMatch?.[1] || `Lich_Day_${selectedMonth}.xlsx`;
+
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+
+      showToast(`Đã xuất ${schedulesSummary.length + 1} sheet lịch trình ra file Excel.`, 'success');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Lỗi khi xuất file Excel.';
+      console.error('Export schedule Excel error:', err);
+      showToast(message, 'error');
+    } finally {
+      setIsExportingExcel(false);
+    }
+  };
+
   return (
     <div className="space-y-6 animate-mac-dropdown">
       {/* Scheduler Header & KPI Cards */}
@@ -319,6 +367,22 @@ export default function ScheduleTab({
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Thêm lịch</span>
+            </button>
+
+            {/* Export Schedule to Excel Button */}
+            <button
+              type="button"
+              onClick={handleExportScheduleExcel}
+              disabled={isExportingExcel || sessions.length === 0}
+              className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold text-xs rounded-xl border border-emerald-200 dark:border-emerald-500/30 transition-colors cursor-pointer select-none disabled:opacity-45 disabled:cursor-not-allowed"
+              title={sessions.length === 0 ? 'Chưa có lịch trình trong tháng để xuất' : 'Xuất toàn bộ lịch trình ra Excel (1 sheet Tổng hợp + mỗi lớp 1 sheet)'}
+            >
+              {isExportingExcel ? (
+                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <FileSpreadsheet className="h-3.5 w-3.5" />
+              )}
+              <span>{isExportingExcel ? 'Đang xuất...' : 'Xuất Excel'}</span>
             </button>
 
             {/* Trash / Recently Deleted Button */}

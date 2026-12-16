@@ -5,7 +5,7 @@ import { RefreshCw, Cloud, CloudOff, CheckCircle2, AlertCircle } from 'lucide-re
 import { useSyncManager } from '@/hooks/useSyncManager';
 import { SyncModal } from './SyncModal';
 
-export function SyncStatusBadge() {
+export function SyncStatusBadge({ collapsed = false }: { collapsed?: boolean } = {}) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const syncManager = useSyncManager();
   const { status, lastSyncTime, message, stats, remoteUrl, tableCounts, syncNow, testConnection, saveRemoteUrl } = syncManager;
@@ -54,29 +54,46 @@ export function SyncStatusBadge() {
 
   return (
     <>
-      <div className="flex items-center gap-1.5">
+      {collapsed ? (
         <button
+          type="button"
           onClick={() => setIsModalOpen(true)}
-          title={`Trạng thái đồng bộ: ${message}`}
-          className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${badge.pillClass}`}
+          title={`Trạng thái đồng bộ: ${badge.label} (${message})`}
+          aria-label={`Trạng thái đồng bộ: ${badge.label}`}
+          className={`relative w-10 h-10 flex items-center justify-center rounded-xl border transition-colors cursor-pointer ${badge.pillClass}`}
         >
-          <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${badge.dotClass}`} />
-          <span className="hidden sm:inline">{badge.label}</span>
           {badge.icon}
+          <span className={`absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full ${badge.dotClass}`} />
         </button>
+      ) : (
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            title={`Trạng thái đồng bộ: ${message}`}
+            className={`flex-1 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer min-w-0 ${badge.pillClass}`}
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${badge.dotClass}`} />
+              <span className="truncate">{badge.label}</span>
+            </span>
+            <span className="shrink-0">{badge.icon}</span>
+          </button>
 
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            syncNow(false);
-          }}
-          disabled={status === 'syncing'}
-          title="Đồng bộ dữ liệu ngay"
-          className="p-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-[#15171d] border border-zinc-200 dark:border-white/[0.18] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white dark:hover:bg-[#1c1e26] transition-colors disabled:opacity-40 cursor-pointer"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${status === 'syncing' ? 'animate-spin' : ''}`} />
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              syncNow(false);
+            }}
+            disabled={status === 'syncing'}
+            title="Đồng bộ dữ liệu ngay"
+            className="p-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-[#15171d] border border-zinc-200 dark:border-white/[0.18] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white dark:hover:bg-[#1c1e26] transition-colors disabled:opacity-40 cursor-pointer shrink-0"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${status === 'syncing' ? 'animate-spin' : ''}`} />
+          </button>
+        </div>
+      )}
 
       <SyncModal
         isOpen={isModalOpen}

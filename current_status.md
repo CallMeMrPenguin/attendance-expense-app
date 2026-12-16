@@ -2,14 +2,14 @@
 
 - **Last Updated**: 2026-12-16
 - **Status**: Active (runs daily locally at Windows Startup and live on VPS)
-- **Primary Stack**: Next.js `16.2.10`, React `19.2.4`, TypeScript `5`, Tailwind CSS `4`, `better-sqlite3` (WAL mode, `data/local.db`), `imapflow` + `mailparser` (Gmail IMAP), `@tanstack/react-table` v8, `@dnd-kit`, `lucide-react`, Material Symbols, `xlsx`, `jspdf`
+- **Primary Stack**: Next.js `16.2.10`, React `19.2.4`, TypeScript `5`, Tailwind CSS `4`, `better-sqlite3` (WAL mode, `data/local.db`), `imapflow` + `mailparser` (Gmail IMAP), `@tanstack/react-table` v8, `@dnd-kit`, `lucide-react`, Material Symbols, `exceljs`, `xlsx`, `jspdf`
 - **Launch / Port**: `py start.py` (supports `--background` for Windows Startup) -> `http://localhost:9000`
 - **Deploy Target**: Linux VPS (`chamcong.upkidscentermanager.io.vn`) via `.github/workflows/deploy.yml` running `bash auto_update.sh` on every push to `main`
-- **Git**: Branch `main` | Remote `origin` (`https://github.com/CallMeMrPenguin/attendance-expense-app.git`) | Latest commit `fe6f1c9` (2026-12-13) prior to current `start.py` fix commit | Runtime-only local modification: `data/local.db` (never staged)
+- **Git**: Branch `main` | Remote `origin` (`https://github.com/CallMeMrPenguin/attendance-expense-app.git`) | Latest commit `9e94b37` (2026-12-16) prior to sidebar + schedule Excel export commit | Runtime-only local modification: `data/local.db` (never staged)
 
 ## 1. Purpose & Core Capabilities
 Personal tutoring attendance, recurring weekly/monthly schedule management, tuition/cash-flow accounting, savings funds, and Gmail IMAP bank-receipt auto-classification web app. Runs locally on port `9000` with SQLite (`data/local.db`) so it works fully offline (including local Gmail IMAP syncing when the web/VPS host is unreachable) and synchronizes bidirectionally with the production VPS instance.
-- **Core tabs**: Dashboard (KPIs, trend chart, distribution, recent activity), Lịch trình / Schedule (month & week calendars, recurring fixed schedules with permanent next-week/next-month updates, auto-attendance, 30-day trash bin), Dòng tiền / Flow (categories, budgets, manual transactions, Vietcombank Gmail receipt import & credit-account classification, Trang account card), Quỹ tích lũy / Saving (funds, radial progress, history), and Cài đặt / Settings (teachers, sync controls, theme toggle).
+- **Core tabs**: Dashboard (KPIs, trend chart, distribution, recent activity), Lịch trình / Schedule (month & week calendars, recurring fixed schedules with permanent next-week/next-month updates, auto-attendance, 30-day trash bin, styled multi-sheet Excel export via `exceljs`), Dòng tiền / Flow (categories, budgets, manual transactions, Vietcombank Gmail receipt import & credit-account classification, Trang account card), Quỹ tích lũy / Saving (funds, radial progress, history), and Cài đặt / Settings (teachers, sync controls, theme toggle).
 - **Theme & UI**: Clean obsidian dark theme (high-contrast outlines/calendar grids) + light mode toggle; zero neon glows, zero nested card-in-card, zero pipe clutter, zero emojis. Admin display name is `Hùng`.
 
 ## 2. Complete File & Module Map
@@ -34,6 +34,7 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - `src/app/api/sync/route.ts` (`204L`) — Bidirectional local <-> VPS sync endpoint with tombstones.
 - `src/app/api/finance/route.ts` (`282L`) — Aggregated financial dataset GET/POST API.
 - `src/app/api/teachers/route.ts` (`219L`) — Teacher roster CRUD (`POST`, `PUT`, `DELETE`).
+- `src/app/api/schedule/export/route.ts` (`58L`) — Styled multi-sheet Excel (`.xlsx`) schedule export endpoint (`POST`).
 - `src/app/api/bank-receipts/route.ts` (`303L`), `sync/route.ts` (`89L`), `sync-cron/route.ts` (`20L`) — Gmail IMAP bank receipt fetch, rule classification, and scheduled sync routes.
 - `src/app/api/migrate/route.ts` (`104L`), `rebuild-sqlite/route.ts` (`47L`) — Migration and SQLite recovery/rebuild routes.
 - `src/app/api/diag/route.ts`, `diagnostics/route.ts`, `safe-diag/route.ts`, `test-node/route.ts`, `version/route.ts` — Health, diagnostics, and version inspection endpoints.
@@ -44,6 +45,7 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - `src/lib/supabase.ts` (`529L`) & `supabase-server.ts` (`440L`) — **Local SQLite compatibility query-builder shims** (kept under original filenames for import compatibility after migrating off hosted Supabase).
 - `src/lib/sync-engine.ts` (`420L`) — Bidirectional sync engine (`SYNC_TABLES`), tombstones (`sync_deletions`), 30-day trash (`trash_items`), and automatic DNS fallback wrapper for `*.upkidscentermanager.io.vn`.
 - `src/lib/imap-service.ts` (`668L`) — Gmail IMAP listener & Vietcombank email parser (`imapflow` + `mailparser`), works standalone locally.
+- `src/lib/export-schedule-excel.ts` (`723L`) — `exceljs` styled multi-sheet workbook builder (`Tổng hợp` main sheet + 1 color-themed sheet per schedule, colored canvas/banners/KPI cards, semantic status fills, internal hyperlinks, `SUM`/`SUMIF` totals).
 - `src/lib/utils.ts` (`365L`) & `src/lib/constants/categories.ts` (`65L`) — Date/weekday math, session time helpers, default cash-flow category icons/keywords.
 - `src/hooks/` — `useAuthSession.ts` (`158L`), `useBackgroundSave.ts` (`21L`), `useBankReceipts.ts` (`418L`), `useFinanceData.ts` (`817L`), `useScheduleData.ts` (`1213L`), `useSyncManager.ts` (`188L`), `useTrashBin.ts` (`250L`).
 - `src/context/` — `ThemeContext.tsx` (`79L`), `ToastContext.tsx` (`81L`).
@@ -66,7 +68,8 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 
 ## 3. Current State & Recently Completed Work
 - Local SQLite + VPS bidirectional sync (0ms tombstone/conflict cleanup + DNS fallback), 30-day trash bin, standalone local Gmail IMAP receipt syncing, recurring schedule template normalization with permanent next-week/next-month edit options, silent `--background` Windows Startup launch on port `9000`, obsidian dark + light mode toggle with boosted outlines, and admin name fix (`Hùng`) are all live on `main`.
-- **2026-12-16 recovery & launcher hardening**: After relocating the workspace into `C:\Users\ACER\Desktop\Mr.P Projects\CHẤM CÔNG`, cached `.next/node_modules/better-sqlite3-*` NTFS junctions still pointed to the pre-move path (`Desktop\RANDOM PROJECT\CHẤM CÔNG`), causing all SQLite API routes (`/api/db`, `/api/sync`) to return `500` and the schedule UI to look empty (all 486 sessions in `data/local.db` remained intact). Hardened `start.py` (`is_server_healthy` now checks `/api/sync` in addition to `/api/version`, plus `has_stale_or_broken_next_build` + `clean_next_build_dir` + `.next/.build_root` marker), rebuilt `.next` cleanly, and restored the live local server on port `9000`.
+- **2026-12-16 recovery & launcher hardening (`9e94b37`)**: Rebuilt stale post-move `.next` junctions (`better-sqlite3-*`, `pino-*`) and hardened `start.py` (`is_server_healthy` checks `/api/sync`, plus `has_stale_or_broken_next_build` + `.next/.build_root`).
+- **2026-12-16 sidebar closing & styled multi-sheet Excel export**: Fixed desktop sidebar collapse toggle (`PanelLeftClose`/`PanelLeftOpen` in `Sidebar.tsx`, removed fighting hover auto-expand in `page.tsx`, added compact icon-only collapsed mode in `SyncStatusBadge.tsx`), fixed blocked mobile drawer close button (`X` now renders cleanly inside `Sidebar.tsx` header + `Escape` key handler in `page.tsx`), and implemented styled multi-sheet Schedule Excel export (`exceljs`, `src/lib/export-schedule-excel.ts`, `POST /api/schedule/export`, `Xuất Excel` toolbar button in `ScheduleTab.tsx`) with a colored `Tổng hợp` master sheet + one color-themed sheet per schedule/class.
 
 ## 4. Known Issues, Gaps & What Is Missing
 - **Monolithic modal & hook files**: `EditSessionModal.tsx` (`2008L`), `AddSessionModal.tsx` (`1175L`), `useScheduleData.ts` (`1213L`), and `DataTable.tsx` (`1229L`) are large and should be broken down further when touched.
@@ -89,7 +92,8 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - Audit public protection on `src/app/api/rebuild-sqlite` and `diag*` routes on the VPS deployment.
 
 ## 7. Recent Change Log
-- 2026-12-16: Fixed broken post-move `.next/node_modules` NTFS junctions (`better-sqlite3-*`, `pino-*`) that caused HTTP 500 on `/api/db` and `/api/sync`, hardened `start.py` to detect stale `.next` builds and verify SQLite health on startup, rebuilt `.next`, and restarted local server on port `9000`.
+- 2026-12-16: Fixed desktop sidebar collapse toggle, compact collapsed `SyncStatusBadge`, and mobile drawer close (`X` + `Escape`); added `exceljs` styled multi-sheet schedule Excel export (`Tổng hợp` + per-schedule colored sheets) via `/api/schedule/export` and `ScheduleTab.tsx`.
+- 2026-12-16 (`9e94b37`): Fixed broken post-move `.next/node_modules` NTFS junctions (`better-sqlite3-*`, `pino-*`) that caused HTTP 500 on `/api/db` and `/api/sync`, hardened `start.py` to detect stale `.next` builds and verify SQLite health on startup, rebuilt `.next`, and restarted local server on port `9000`.
 - 2026-12-13 (`fe6f1c9`, `c00a92b`): Updated `AGENTS.md`, added `.agents/skills.json` and `current_status.md`, and updated workspace relocation path (`Mr.P Projects`).
 - 2026-12-12: Created initial `current_status.md` baseline from full codebase and git audit.
 - 2026-12-10: Updated `AGENTS.md` from stale Supabase instructions to actual SQLite + VPS sync architecture and added `.agents/skills.json`.
