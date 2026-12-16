@@ -1,29 +1,24 @@
 import { useState, useEffect, useCallback } from 'react';
-import { dbClient } from '@/lib/sqlite-client';
+import { useRouter } from 'next/navigation';
+import { dbClient, invalidateClientCache } from '@/lib/sqlite-client';
 import { UserProfile } from '@/types/auth';
 import { useToast } from '@/context/ToastContext';
 
-export const DEFAULT_ADMIN: UserProfile = {
-  id: '2d3a11e1-4d71-474c-b8df-abb85394e9c8',
-  username: 'buiduchung2004',
-  teacherName: 'ADMIN',
-  userName: 'ADMIN',
-  role: 'admin',
-  token: 'local_token_admin_auto'
-};
+const EXPLICIT_LOGOUT_KEY = 'explicit_logout';
+
+function isLocalHostname(): boolean {
+  if (typeof window === 'undefined') return false;
+  const h = window.location.hostname;
+  return h === 'localhost' || h === '127.0.0.1';
+}
 
 export function useAuthSession() {
+  const router = useRouter();
   const { showToast } = useToast();
-  const [currentUser, setCurrentUser] = useState<UserProfile>(DEFAULT_ADMIN);
-  const [loading, setLoading] = useState(false);
+  const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  // Always force dark mode (night mode)
-  useEffect(() => {
-    localStorage.setItem('theme', 'dark');
-    document.documentElement.classList.add('dark');
-  }, []);
-
-  // Auto-reload client when a new local build is updated
+  // Auto-reload client when a new build is deployed
   useEffect(() => {
     let currentVersion: string | null = null;
 
@@ -36,13 +31,10 @@ export function useAuthSession() {
           if (currentVersion === null) {
             currentVersion = data.version;
           } else if (currentVersion !== data.version) {
-            console.log('New deployment detected! Auto reloading...');
             window.location.reload();
           }
         }
-      } catch (e) {
-        // Ignore network check errors
-      }
+      } catch {}
     };
 
     checkVersion();
@@ -56,26 +48,18 @@ export function useAuthSession() {
     };
   }, []);
 
-  // Authenticate and fetch session on load
+  // Authenticate and restore persisted session on load
   useEffect(() => {
     let isMounted = true;
-
-    // Safety timeout: never let loading hang more than 1.5s under any circumstance
-    const timeoutId = setTimeout(() => {
-      if (isMounted) {
-        setCurrentUser(prev => prev || DEFAULT_ADMIN);
-        setLoading(false);
-      }
-    }, 1500);
 
     const fetchSession = async () => {
       setLoading(true);
       try {
+        const { data: { session } } = await dbClient.auth.getSession();
         let profile: any = null;
         let userToken = '';
 
-        const { data: { session } } = await dbClient.auth.getSession();
-        if (session) {
+        if (session?.user?.id) {
           const { data: p } = await dbClient
             .from('profiles')
             .select('*')
@@ -83,11 +67,15 @@ export function useAuthSession() {
             .maybeSingle();
           if (p) {
             profile = p;
-            userToken = session.access_token;
+            userToken = session.access_token || `local_token_${p.id}`;
           }
         }
 
-        if (!profile) {
+        // On localhost only: auto-sign-in as default admin unless user explicitly logged out
+        const explicitlyLoggedOut =
+          typeof window !== 'undefined' && localStorage.getItem(EXPLICIT_LOGOUT_KEY) === 'true';
+
+        if (!profile && isLocalHostname() && !explicitlyLoggedOut) {
           const { data: adminProf } = await dbClient
             .from('profiles')
             .select('*')
@@ -97,41 +85,38 @@ export function useAuthSession() {
           if (adminProf) {
             profile = adminProf;
             userToken = `local_token_${adminProf.id}_auto`;
-          } else {
-            const { data: anyProf } = await dbClient
-              .from('profiles')
-              .select('*')
-              .order('role', { ascending: true })
-              .limit(1)
-              .maybeSingle();
-            profile = anyProf;
-            userToken = `local_token_${anyProf?.id || 'admin'}_auto`;
           }
         }
 
-        if (isMounted) {
-          if (profile) {
-            const uName = (profile as any).user_name || profile.teacher_name || 'Admin';
-            setCurrentUser({
-              id: profile.id,
-              username: profile.username,
-              teacherName: uName,
-              userName: uName,
-              role: profile.role as any,
-              token: userToken,
-            });
-          } else {
-            setCurrentUser(DEFAULT_ADMIN);
+        if (!profile) {
+          if (session) await dbClient.auth.signOut();
+          if (isMounted) {
+            setCurrentUser(null);
+            setLoading(false);
+            router.replace('/login');
           }
+          return;
+        }
+
+        if (isMounted) {
+          const uName = (profile as any).user_name || profile.teacher_name || profile.username;
+          setCurrentUser({
+            id: profile.id,
+            username: profile.username,
+            teacherName: uName,
+            userName: uName,
+            role: profile.role as UserProfile['role'],
+            token: userToken,
+          });
         }
       } catch (err) {
         console.error('Error fetching auth session:', err);
         if (isMounted) {
-          setCurrentUser(DEFAULT_ADMIN);
+          setCurrentUser(null);
+          router.replace('/login');
         }
       } finally {
         if (isMounted) {
-          clearTimeout(timeoutId);
           setLoading(false);
         }
       }
@@ -141,13 +126,26 @@ export function useAuthSession() {
 
     return () => {
       isMounted = false;
-      clearTimeout(timeoutId);
     };
-  }, []);
+  }, [router]);
 
   const handleLogout = useCallback(async () => {
-    showToast('Hệ thống đang chạy chế độ Local không cần đăng nhập.', 'info');
-  }, [showToast]);
+    try {
+      await dbClient.auth.signOut();
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(EXPLICIT_LOGOUT_KEY, 'true');
+        localStorage.removeItem('custom_teacher_session');
+        localStorage.removeItem('preferred_schedule_teacher');
+      }
+      invalidateClientCache();
+      setCurrentUser(null);
+      showToast('Đã đăng xuất thành công.', 'info');
+      router.replace('/login');
+    } catch (err) {
+      console.error('Logout error:', err);
+      showToast('Có lỗi khi đăng xuất.', 'error');
+    }
+  }, [router, showToast]);
 
   return {
     currentUser,

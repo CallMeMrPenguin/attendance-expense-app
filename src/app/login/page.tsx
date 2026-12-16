@@ -28,11 +28,29 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
 
-  // Local mode: Auto redirect to home dashboard immediately
+  // If already logged in, redirect to home; otherwise prefill remembered username
   useEffect(() => {
-    router.replace('/');
-  }, [router]);
+    let active = true;
+    const checkExistingSession = async () => {
+      try {
+        const { data: { session } } = await dbClient.auth.getSession();
+        if (active && session?.user?.id) {
+          router.replace('/');
+          return;
+        }
+      } catch {}
 
+      if (active && typeof window !== 'undefined') {
+        const savedUser = localStorage.getItem('remembered_username');
+        if (savedUser) {
+          setUsername(savedUser);
+          setRememberMe(true);
+        }
+      }
+    };
+    checkExistingSession();
+    return () => { active = false; };
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,139 +64,49 @@ export default function LoginPage() {
 
     try {
       const cleanInput = username.trim().toLowerCase();
-      let loginEmail = cleanInput;
-      let authData: any = null;
-      let authError: any = null;
+      const result = await dbClient.auth.signInWithPassword({
+        email: cleanInput,
+        password,
+      });
 
-      // 1. Try to sync via server-side secure credentials sync API first
-      let syncedEmail = null;
-      try {
-        const syncRes = await fetch('/api/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: cleanInput, password })
-        });
-        if (syncRes.ok) {
-          const syncJson = await syncRes.json();
-          if (syncJson.status === 'success' && syncJson.email) {
-            syncedEmail = syncJson.email;
-          }
-        }
-      } catch (syncErr) {
-        console.warn('API credentials sync failed/unavailable:', syncErr);
-      }
-
-      if (syncedEmail) {
-        // Auth is synced on server, now sign in client-side using the resolved email
-        const result = await dbClient.auth.signInWithPassword({
-          email: syncedEmail,
-          password: password,
-        });
-        authData = result.data;
-        authError = result.error;
-      } else {
-        // 2. Fallback to client-side email resolution if API sync failed/local
-        if (!cleanInput.includes('@')) {
-          let resolvedEmail = null;
-          try {
-            const { data, error: rpcError } = await dbClient.rpc('resolve_username_email', { p_username: cleanInput });
-            if (!rpcError && data) {
-              resolvedEmail = data;
-            }
-          } catch (rpcErr) {
-            console.warn('RPC resolve_username_email failed:', rpcErr);
-          }
-
-          if (!resolvedEmail) {
-            try {
-              const { data: matchedProfile } = await dbClient
-                .from('profiles')
-                .select('email')
-                .eq('username', cleanInput)
-                .maybeSingle();
-              if (matchedProfile?.email) {
-                resolvedEmail = matchedProfile.email;
-              }
-            } catch (dbErr) {
-              console.warn('Direct profile lookup failed:', dbErr);
-            }
-          }
-
-          if (resolvedEmail) {
-            loginEmail = resolvedEmail;
-          } else {
-            loginEmail = `${cleanInput}@giasupro.com`;
-          }
-        }
-
-        const result = await dbClient.auth.signInWithPassword({
-          email: loginEmail,
-          password: password,
-        });
-
-        if (!result.error && result.data?.user) {
-          authData = result.data;
-        } else {
-          authError = result.error;
-          if (!cleanInput.includes('@') && loginEmail.endsWith('@giasupro.com')) {
-            const secondResult = await dbClient.auth.signInWithPassword({
-              email: `${cleanInput}@gmail.com`,
-              password: password,
-            });
-            if (!secondResult.error && secondResult.data?.user) {
-              authData = secondResult.data;
-              authError = null;
-            } else {
-              authError = secondResult.error;
-            }
-          }
-        }
-      }
-
-      if (authError || !authData?.user) {
-        setError(
-          authError?.message?.includes('Invalid login')
-            ? 'Tên đăng nhập hoặc mật khẩu không chính xác!'
-            : `Đăng nhập thất bại: ${authError?.message || 'Không rõ nguyên nhân'}`
-        );
+      if (result.error || !result.data?.user) {
+        setError(result.error?.message || 'Tên đăng nhập hoặc mật khẩu không chính xác!');
         setLoading(false);
         return;
       }
 
-      // 3. Auth succeeded - read the profile (session is active, RLS passes)
       const { data: userProfile } = await dbClient
         .from('profiles')
         .select('*')
-        .eq('id', authData.user.id)
+        .eq('id', result.data.user.id)
         .maybeSingle();
 
       if (!userProfile) {
+        await dbClient.auth.signOut();
         setError('Tài khoản tồn tại nhưng chưa có hồ sơ. Vui lòng liên hệ quản trị viên.');
         setLoading(false);
         return;
       }
 
-      const uName = (userProfile as any).user_name || userProfile.teacher_name || 'User';
+      const uName = (userProfile as any).user_name || userProfile.teacher_name || userProfile.username;
 
-      // Store custom teacher session in localStorage for seamless dashboard access
+      localStorage.removeItem('explicit_logout');
       localStorage.setItem('custom_teacher_session', JSON.stringify({
         username: userProfile.username,
         teacherName: uName,
         userName: uName,
         role: userProfile.role
       }));
+      localStorage.setItem('preferred_schedule_teacher', uName);
 
-      // Save credentials if Remember Me is checked
       if (rememberMe) {
         localStorage.setItem('remembered_username', username.trim());
-        localStorage.setItem('remembered_password', password);
       } else {
         localStorage.removeItem('remembered_username');
-        localStorage.removeItem('remembered_password');
       }
+      localStorage.removeItem('remembered_password');
 
-      // Redirect to dashboard
-      router.push('/');
+      router.replace('/');
     } catch (err: any) {
       setError('Có lỗi xảy ra: ' + (err.message || 'Không rõ nguyên nhân'));
       setLoading(false);

@@ -229,16 +229,16 @@ export default function Sidebar({
         <button
           onClick={() => setProfileOpen(!profileOpen)}
           className={`flex items-center py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/[0.04] transition-colors text-left w-full cursor-pointer ${collapsed ? 'justify-center px-0' : 'gap-2.5 px-2'}`}
-          title={currentUser.teacherName}
+          title={currentUser.teacherName === 'ADMIN' ? 'Hùng' : currentUser.teacherName}
         >
           <div className="h-8 w-8 bg-zinc-100 border border-zinc-200 dark:bg-[#181920] dark:border-white/[0.22] rounded-lg flex items-center justify-center text-zinc-800 dark:text-zinc-200 font-semibold text-xs shrink-0">
-            {currentUser.teacherName.charAt(0).toUpperCase()}
+            {(currentUser.teacherName === 'ADMIN' ? 'H' : currentUser.teacherName.charAt(0)).toUpperCase()}
           </div>
           <div className={`flex flex-col min-w-0 transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap ${
             collapsed ? 'w-0 opacity-0 max-w-0 pointer-events-none' : 'w-auto opacity-100 max-w-40 ml-0.5'
           }`}>
             <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate leading-tight">
-              {currentUser.teacherName}
+              {currentUser.teacherName === 'ADMIN' ? 'Hùng' : currentUser.teacherName}
             </span>
             <span className="text-[11px] font-medium text-zinc-500 leading-none mt-0.5">
               {currentUser.role === 'admin' ? 'Quản trị' : 'Giáo viên'}

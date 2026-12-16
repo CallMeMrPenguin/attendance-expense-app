@@ -195,8 +195,8 @@ export default function Dashboard() {
     setBankReceiptsPlaceholder(receipts.bankReceipts);
   }, [receipts.bankReceipts]);
 
-  // Loading Screen Guard - only show while auth is actively resolving and currentUser is not yet set
-  if (authLoading && !currentUser) {
+  // Loading / Auth Guard - wait until auth resolves and currentUser is signed in
+  if (authLoading || !currentUser) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#f4f4f5] dark:bg-[#09090b] gap-3">
         <div className="h-8 w-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
