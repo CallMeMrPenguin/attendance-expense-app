@@ -18,7 +18,7 @@ Personal tutoring attendance, recurring schedule, tuition/cash-flow, savings fun
 - **Status**: Active
 
 ## 2. Architecture Map
-- `src/app/` — App Router entry (`page.tsx`, `layout.tsx`, `globals.css`, `login/`, `api/`). When `CLOUDFLARE_EXPORT=1`, `next.config.ts` compiles `.tsx` pages into `./out` using isolated `distDir: ".next-cf"` without clobbering local `.next/`.
+- `src/app/` — App Router entry (`page.tsx`, `layout.tsx`, `globals.css`, `login/`, `api/`). When `CLOUDFLARE_EXPORT=1`, `next.config.ts` compiles `.tsx` pages directly into `./out` (`distDir: "out"`) without clobbering local `.next/`.
 - `src/worker.ts` — Canonical Cloudflare Worker (`nodejs_compat`) serving `/api/*` (`db`, `sync`, `login`, `teachers`, `bank-receipts`, `bank-receipts/sync`, `schedule/export`, `version`) backed by D1 binding `DB` (`chamcong-db`) plus `ASSETS` static export (`./out`).
 - `src/lib/db.ts` — Local SQLite (`better-sqlite3`, WAL mode) singleton, statement/query caching, auto-recovery, and `VALID_TABLES` whitelist.
 - `src/lib/sqlite-client.ts` & `src/lib/sqlite-server.ts` — Standard SQLite client/server query & auth helpers (browser calls `/api/db` seamlessly on both Local SQLite and Cloudflare D1; server routes use local `better-sqlite3`).
@@ -68,7 +68,7 @@ Personal tutoring attendance, recurring schedule, tuition/cash-flow, savings fun
 
 ## 6. Verification Checklist (PowerShell 5.1)
 1. Local production build: `npm run build` (0 TypeScript/Next.js errors).
-2. Cloudflare static build + deploy (when changing frontend/worker/schema): `py deploy_cloudflare.py` (uses `CLOUDFLARE_EXPORT=1`, `distDir: ".next-cf"`, outputs `./out`, runs `wrangler deploy`).
+2. Cloudflare static build + deploy (when changing frontend/worker/schema): `py deploy_cloudflare.py` (uses `CLOUDFLARE_EXPORT=1`, `distDir: "out"`, outputs `./out`, runs `wrangler deploy`).
 3. Lint modified areas: `npm run lint` (when editing TS/TSX).
 4. If DB or sync code changed: run `node scratch/check_db_sync.cjs` and verify clean output.
 5. Git: after every verified change, update `current_status.md`, stage modified tracked files explicitly (`git add <files>` — never stage `.env.local`, `.dev.vars`, `.wrangler/`, or `data/local.db*`), commit, and automatically push to `origin main`.

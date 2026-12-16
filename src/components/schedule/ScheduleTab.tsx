@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { 
   ChevronDown, 
   ChevronLeft, 
@@ -90,7 +90,21 @@ export default function ScheduleTab({
   const [deleteScheduleScope, setDeleteScheduleScope] = useState<'month' | 'all'>('month');
   const [isDeletingSchedule, setIsDeletingSchedule] = useState(false);
   const [isExportingExcel, setIsExportingExcel] = useState(false);
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const [exportIncludeStudents, setExportIncludeStudents] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!exportMenuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as Node)) {
+        setExportMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [exportMenuOpen]);
 
   const handleCopyText = (text: string, id: string) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -293,8 +307,10 @@ export default function ScheduleTab({
     }
   };
 
-  const handleExportScheduleExcel = async () => {
+  const handleExportScheduleExcel = async (includeStudentsOverride?: boolean) => {
     if (isExportingExcel || sessions.length === 0) return;
+    const includeStudents = includeStudentsOverride ?? exportIncludeStudents;
+    setExportMenuOpen(false);
     setIsExportingExcel(true);
     try {
       const res = await fetch('/api/schedule/export', {
@@ -305,6 +321,7 @@ export default function ScheduleTab({
           teacherName: activeTeacherName || currentUser.teacherName,
           schedules: schedulesSummary,
           sessions,
+          includeStudents,
         }),
       });
 
@@ -369,21 +386,55 @@ export default function ScheduleTab({
               <span>Thêm lịch</span>
             </button>
 
-            {/* Export Schedule to Excel Button */}
-            <button
-              type="button"
-              onClick={handleExportScheduleExcel}
-              disabled={isExportingExcel || sessions.length === 0}
-              className="flex items-center justify-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold text-xs rounded-xl border border-emerald-200 dark:border-emerald-500/30 transition-colors cursor-pointer select-none disabled:opacity-45 disabled:cursor-not-allowed"
-              title={sessions.length === 0 ? 'Chưa có lịch trình trong tháng để xuất' : 'Xuất toàn bộ lịch trình ra Excel (1 sheet Tổng hợp + mỗi lớp 1 sheet)'}
-            >
-              {isExportingExcel ? (
-                <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <FileSpreadsheet className="h-3.5 w-3.5" />
+            {/* Export Schedule to Excel Split Button */}
+            <div className="relative flex items-center" ref={exportMenuRef}>
+              <button
+                type="button"
+                onClick={() => handleExportScheduleExcel()}
+                disabled={isExportingExcel || sessions.length === 0}
+                className="flex items-center justify-center gap-1.5 pl-3 pr-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold text-xs rounded-l-xl border border-emerald-200 dark:border-emerald-500/30 transition-colors cursor-pointer select-none disabled:opacity-45 disabled:cursor-not-allowed"
+                title={sessions.length === 0 ? 'Chưa có lịch trình trong tháng để xuất' : 'Xuất toàn bộ lịch trình ra Excel (1 sheet Tổng hợp + mỗi lớp 1 sheet)'}
+              >
+                {isExportingExcel ? (
+                  <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <FileSpreadsheet className="h-3.5 w-3.5" />
+                )}
+                <span>{isExportingExcel ? 'Đang xuất...' : 'Xuất Excel'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setExportMenuOpen((o) => !o)}
+                disabled={isExportingExcel || sessions.length === 0}
+                aria-label="Tùy chọn xuất Excel"
+                title="Tùy chọn cột xuất Excel"
+                className="flex items-center justify-center px-1.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 rounded-r-xl border border-l-0 border-emerald-200 dark:border-emerald-500/30 transition-colors cursor-pointer select-none disabled:opacity-45 disabled:cursor-not-allowed self-stretch"
+              >
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-150 ${exportMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {exportMenuOpen && (
+                <div className="absolute top-full mt-1.5 right-0 z-[200] w-60 bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-3 animate-mac-dropdown origin-top-right text-left space-y-2.5">
+                  <label className="flex items-center gap-2.5 cursor-pointer text-xs font-medium text-zinc-700 dark:text-zinc-200 select-none">
+                    <input
+                      type="checkbox"
+                      checked={exportIncludeStudents}
+                      onChange={(e) => setExportIncludeStudents(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded border-zinc-300 dark:border-white/[0.25] accent-emerald-600 cursor-pointer"
+                    />
+                    <span>Hiển thị cột Học sinh</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => handleExportScheduleExcel(exportIncludeStudents)}
+                    className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                  >
+                    <FileSpreadsheet className="h-3.5 w-3.5" />
+                    <span>Xuất file Excel</span>
+                  </button>
+                </div>
               )}
-              <span>{isExportingExcel ? 'Đang xuất...' : 'Xuất Excel'}</span>
-            </button>
+            </div>
 
             {/* Trash / Recently Deleted Button */}
             {onOpenTrash && (

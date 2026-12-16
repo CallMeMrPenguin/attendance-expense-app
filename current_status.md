@@ -5,7 +5,7 @@
 - **Primary Stack**: Next.js `16.2.10`, React `19.2.4`, TypeScript `5`, Tailwind CSS `4`, `better-sqlite3` (WAL mode, `data/local.db`), Cloudflare Worker (`src/worker.ts`) + D1 SQLite (`chamcong-db`), `imapflow` + `mailparser` (Gmail IMAP), `@tanstack/react-table` v8, `@dnd-kit`, `lucide-react`, Material Symbols, `exceljs`, `xlsx`, `jspdf`
 - **Launch / Port**: `py start.py` (supports `--background` for Windows Startup) -> `http://localhost:9000`
 - **Deploy Target**: Cloudflare Workers + Static Assets (`./out`) + D1 (`chamcong-db`, APAC) -> `https://chamcong.buiduchung2004.workers.dev` via `py deploy_cloudflare.py` (`npm run deploy:cf`)
-- **Git**: Branch `main` | Remote `origin` (`https://github.com/CallMeMrPenguin/attendance-expense-app.git`) | Latest commit `028cf53` (2026-12-16) prior to Cloudflare + SQLite refactor commit | Runtime-only local modification: `data/local.db` (never staged)
+- **Git**: Branch `main` | Remote `origin` (`https://github.com/CallMeMrPenguin/attendance-expense-app.git`) | Latest commit `159c994` (2026-12-16) prior to Excel export refinement commit | Runtime-only local file: `data/local.db` (gitignored)
 
 ## 1. Purpose & Core Capabilities
 Personal tutoring attendance, recurring weekly/monthly schedule management, tuition/cash-flow accounting, savings funds, and Gmail IMAP bank-receipt auto-classification web app. Runs locally on port `9000` with standard SQLite (`data/local.db`) so it works fully offline (including local Gmail IMAP syncing) and synchronizes bidirectionally with the live Cloudflare Workers + D1 SQLite deployment (`https://chamcong.buiduchung2004.workers.dev`).
@@ -19,7 +19,7 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - `deploy_cloudflare.py` (`126L`) — One-command Cloudflare Worker + Static Assets (`./out`) + D1 deployment script with UTF-8 subprocess handling and automatic `schema.sql` application.
 - `wrangler.toml` (`14L`) — Cloudflare Worker `chamcong`, `main = "src/worker.ts"`, `nodejs_compat`, `[assets] directory = "./out"`, `run_worker_first = ["/api/*"]`, D1 binding `DB` (`chamcong-db`, `5035f99e-a1cc-4799-be70-0af2044a866d`).
 - `schema.sql` (`198L`) — Pure standard SQLite DDL (13 tables + 26 indexes) compatible with local SQLite (`data/local.db`) and Cloudflare D1 (`chamcong-db`).
-- `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `postcss.config.mjs`, `package.json`, `.env.example` — Next.js 16 build/lint config (`CLOUDFLARE_EXPORT=1` builds static export `./out` using isolated `distDir: ".next-cf"` and `pageExtensions: ["tsx"]`).
+- `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `postcss.config.mjs`, `package.json`, `.env.example` — Next.js 16 build/lint config (`CLOUDFLARE_EXPORT=1` builds static export directly to `distDir: "out"` with `pageExtensions: ["tsx"]`, leaving local `.next/` untouched).
 - `AGENTS.md`, `.agents/skills.json`, `current_status.md` — Agent rules, 13 allowed shared skills (including `cf-worker-d1`), and this living status file.
 - **Untracked local secrets / runtime (never commit/print)**: `.env.local`, `.dev.vars`, `.wrangler/`, `.next/`, `.next-cf/`, `out/`, `data/local.db*`.
 - **Stale cleanup candidates at root**: `new_session_default_rules.md` (`494L`, outdated `Center_Manager_App` copy), `RULE.md` (`65L`), empty `CLAUDE.md` (`1L`), default `README.md`.
@@ -42,7 +42,7 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - `src/lib/sqlite-client.ts` (`391L`) & `sqlite-server.ts` (`325L`) — Standard SQLite browser/server query and auth helpers (replaced legacy `supabase.ts` & `supabase-server.ts`).
 - `src/lib/sync-engine.ts` (`391L`) — Bidirectional sync engine (`SYNC_TABLES`), tombstones (`sync_deletions`), 30-day trash (`trash_items`), defaulting to `https://chamcong.buiduchung2004.workers.dev`.
 - `src/lib/imap-service.ts` (`668L`) — Gmail IMAP listener & Vietcombank email parser (`imapflow` + `mailparser`), works standalone locally.
-- `src/lib/export-schedule-excel.ts` (`723L`) — `exceljs` styled multi-sheet workbook builder (`Tổng hợp` main sheet + 1 color-themed sheet per schedule, colored canvas/banners/KPI cards, semantic status fills, internal hyperlinks, `SUM`/`SUMIF` totals).
+- `src/lib/export-schedule-excel.ts` (`789L`) — `exceljs` styled multi-sheet workbook builder (`Tổng hợp` main sheet + 1 color-themed sheet per schedule, colored canvas/banners/KPI cards, omits `Học sinh` column by default with opt-in `includeStudents` toggle, full-row red background + red strikethrough on cancelled `'Hủy'` sessions, internal hyperlinks, `SUM`/`SUMIF` totals).
 - `src/lib/utils.ts` (`365L`) & `src/lib/constants/categories.ts` (`65L`) — Date/weekday math, session time helpers, default cash-flow category icons/keywords.
 - `src/hooks/` — `useAuthSession.ts` (`158L`), `useBackgroundSave.ts` (`21L`), `useBankReceipts.ts` (`418L`), `useFinanceData.ts` (`817L`), `useScheduleData.ts` (`1213L`), `useSyncManager.ts` (`188L`), `useTrashBin.ts` (`250L`).
 - `src/context/` — `ThemeContext.tsx` (`79L`), `ToastContext.tsx` (`81L`).
@@ -85,7 +85,8 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - Optional: remove remaining non-VPS stale files (`new_session_default_rules.md`, `RULE.md`, empty `CLAUDE.md`) once approved.
 
 ## 7. Recent Change Log
-- 2026-12-16: Migrated `CHẤM CÔNG` to Cloudflare Workers + D1 SQLite (`https://chamcong.buiduchung2004.workers.dev`, `chamcong-db` with 1,261 live rows), removed all VPS scripts/configs/workflows/dead routes, replaced `supabase*.ts` shims with standard `sqlite-client.ts`/`sqlite-server.ts`, converted `schema.sql` to standard SQLite DDL, and verified bidirectional Local <-> Cloudflare sync.
+- 2026-12-16: Updated Schedule Excel export to omit the `Học sinh` column by default (with split-button opt-in checkbox in `ScheduleTab.tsx`), highlight entire cancelled (`Hủy`) rows in red with full-row strikethrough, fixed `next.config.ts` static export `distDir: "out"` so fresh assets upload cleanly to Cloudflare without touching local `.next/`, and re-deployed to `https://chamcong.buiduchung2004.workers.dev`.
+- 2026-12-16 (`4fdb924`, `159c994`): Migrated `CHẤM CÔNG` to Cloudflare Workers + D1 SQLite (`https://chamcong.buiduchung2004.workers.dev`, `chamcong-db` with 1,261 live rows), removed all VPS scripts/configs/workflows/dead routes, replaced `supabase*.ts` shims with standard `sqlite-client.ts`/`sqlite-server.ts`, converted `schema.sql` to standard SQLite DDL, and verified bidirectional Local <-> Cloudflare sync.
 - 2026-12-16 (`028cf53`): Fixed desktop sidebar collapse toggle, compact collapsed `SyncStatusBadge`, and mobile drawer close (`X` + `Escape`); added `exceljs` styled multi-sheet schedule Excel export.
 - 2026-12-16 (`9e94b37`): Fixed broken post-move `.next/node_modules` NTFS junctions and hardened `start.py` to detect stale `.next` builds and verify SQLite health on startup.
 - 2026-12-13 (`fe6f1c9`, `c00a92b`): Updated `AGENTS.md`, added `.agents/skills.json` and `current_status.md`, and updated workspace relocation path (`Mr.P Projects`).

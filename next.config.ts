@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   ...(isCloudflareExport
     ? {
         output: "export",
-        distDir: ".next-cf",
+        distDir: "out",
         pageExtensions: ["tsx"],
         images: { unoptimized: true },
       }

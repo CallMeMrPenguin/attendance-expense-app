@@ -1316,6 +1316,7 @@ async function handleApiScheduleExport(request: Request): Promise<Response> {
       teacherName,
       schedules: body.schedules,
       sessions: body.sessions,
+      includeStudents: Boolean(body.includeStudents),
     });
 
     const displayTeacher =

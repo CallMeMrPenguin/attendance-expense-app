@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
       teacherName: String(body.teacherName || 'ADMIN'),
       schedules: body.schedules,
       sessions: body.sessions,
+      includeStudents: Boolean(body.includeStudents),
     });
 
     const filename = buildSafeFilename(
