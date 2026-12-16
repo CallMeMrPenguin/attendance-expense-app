@@ -17,7 +17,7 @@ export function useSyncManager() {
   const [lastSyncTime, setLastSyncTime] = useState<string | null>(null);
   const [message, setMessage] = useState<string>('Sẵn sàng đồng bộ');
   const [stats, setStats] = useState<SyncStats | null>(null);
-  const [remoteUrl, setRemoteUrl] = useState<string>('https://chamcong.upkidscentermanager.io.vn');
+  const [remoteUrl, setRemoteUrl] = useState<string>('https://chamcong.buiduchung2004.workers.dev');
   const [tableCounts, setTableCounts] = useState<Record<string, number>>({});
   const isSyncingRef = useRef(false);
 
