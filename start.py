@@ -57,13 +57,62 @@ def is_port_in_use(port=PORT, host=HOST) -> bool:
 
 
 def is_server_healthy(url=APP_URL) -> bool:
-    """Kiểm tra server có phản hồi HTTP bình thường hay không."""
+    """Kiểm tra server và kết nối SQLite có phản hồi HTTP 200 bình thường hay không."""
+    for path in ("/api/version", "/api/sync"):
+        try:
+            req = urllib.request.Request(f"{url}{path}", headers={"User-Agent": "LauncherHealthCheck"})
+            with urllib.request.urlopen(req, timeout=2.0) as resp:
+                if resp.status != 200:
+                    return False
+        except Exception:
+            return False
+    return True
+
+
+def has_stale_or_broken_next_build(next_build_path: str, script_dir: str) -> bool:
+    """Phát hiện bản build .next bị hỏng junction/symlink sau khi di chuyển thư mục dự án."""
+    expected_root = os.path.normcase(os.path.realpath(script_dir))
+    marker_path = os.path.join(next_build_path, ".build_root")
+    if os.path.exists(marker_path):
+        try:
+            with open(marker_path, "r", encoding="utf-8", errors="replace") as f:
+                recorded_root = os.path.normcase(f.read().strip())
+            if recorded_root and recorded_root != expected_root:
+                return True
+        except Exception:
+            return True
+
+    next_node_modules = os.path.join(next_build_path, "node_modules")
+    if os.path.isdir(next_node_modules):
+        try:
+            for entry in os.listdir(next_node_modules):
+                entry_path = os.path.join(next_node_modules, entry)
+                if not os.path.exists(entry_path):
+                    return True
+                resolved = os.path.normcase(os.path.realpath(entry_path))
+                if not (resolved == expected_root or resolved.startswith(expected_root + os.sep)):
+                    return True
+        except Exception:
+            return True
+    return False
+
+
+def clean_next_build_dir(next_build_path: str):
+    """Xóa sạch thư mục .next (an toàn với Windows NTFS junctions bị đứt)."""
+    if not os.path.exists(next_build_path):
+        return
     try:
-        req = urllib.request.Request(f"{url}/api/version", headers={"User-Agent": "LauncherHealthCheck"})
-        with urllib.request.urlopen(req, timeout=1.5) as resp:
-            return resp.status == 200
+        if os.name == "nt":
+            subprocess.run(
+                ["cmd", "/c", "rmdir", "/s", "/q", next_build_path],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+        if os.path.exists(next_build_path):
+            shutil.rmtree(next_build_path, ignore_errors=True)
     except Exception:
-        return False
+        pass
 
 
 def kill_process_on_port(port=PORT):
@@ -185,7 +234,12 @@ def main():
     src_dir_path = os.path.join(SCRIPT_DIR, "src")
     is_dev = os.environ.get("NEXT_DEV", "").strip().lower() in ("1", "true", "yes")
 
-    needs_build = not os.path.exists(build_id_path)
+    broken_build = has_stale_or_broken_next_build(next_build_path, SCRIPT_DIR)
+    needs_build = (not os.path.exists(build_id_path)) or broken_build
+    if broken_build:
+        print("[CANH BAO] Phat hien ban build .next cu/hong duong dan (sau khi doi thu muc). Dang xoa va build lai...")
+        clean_next_build_dir(next_build_path)
+
     if not is_dev and not needs_build and os.path.exists(src_dir_path):
         try:
             build_mtime = os.path.getmtime(build_id_path)
@@ -207,6 +261,11 @@ def main():
         print("[INFO] Dang tao build production toi uu (.next)...")
         try:
             subprocess.run([npm_cmd, "run", "build"], cwd=SCRIPT_DIR, check=True, creationflags=hidden_flags)
+            try:
+                with open(os.path.join(next_build_path, ".build_root"), "w", encoding="utf-8") as f:
+                    f.write(os.path.realpath(SCRIPT_DIR))
+            except Exception:
+                pass
             print("[OK] Dong goi ung dung thanh cong.")
         except Exception as e:
             print(f"[CANH BAO] Build that bai, chuyen sang che do dev: {e}")

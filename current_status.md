@@ -1,11 +1,11 @@
 # Current Status - CHẤM CÔNG (`attendance-expense-app`)
 
-- **Last Updated**: 2026-12-13
+- **Last Updated**: 2026-12-16
 - **Status**: Active (runs daily locally at Windows Startup and live on VPS)
 - **Primary Stack**: Next.js `16.2.10`, React `19.2.4`, TypeScript `5`, Tailwind CSS `4`, `better-sqlite3` (WAL mode, `data/local.db`), `imapflow` + `mailparser` (Gmail IMAP), `@tanstack/react-table` v8, `@dnd-kit`, `lucide-react`, Material Symbols, `xlsx`, `jspdf`
 - **Launch / Port**: `py start.py` (supports `--background` for Windows Startup) -> `http://localhost:9000`
 - **Deploy Target**: Linux VPS (`chamcong.upkidscentermanager.io.vn`) via `.github/workflows/deploy.yml` running `bash auto_update.sh` on every push to `main`
-- **Git**: Branch `main` | Remote `origin` (`https://github.com/CallMeMrPenguin/attendance-expense-app.git`) | Latest commit `79dcd81` (2026-12-02) | Uncommitted: modified `AGENTS.md`, untracked `.agents/`, `current_status.md`
+- **Git**: Branch `main` | Remote `origin` (`https://github.com/CallMeMrPenguin/attendance-expense-app.git`) | Latest commit `fe6f1c9` (2026-12-13) prior to current `start.py` fix commit | Runtime-only local modification: `data/local.db` (never staged)
 
 ## 1. Purpose & Core Capabilities
 Personal tutoring attendance, recurring weekly/monthly schedule management, tuition/cash-flow accounting, savings funds, and Gmail IMAP bank-receipt auto-classification web app. Runs locally on port `9000` with SQLite (`data/local.db`) so it works fully offline (including local Gmail IMAP syncing when the web/VPS host is unreachable) and synchronizes bidirectionally with the production VPS instance.
@@ -15,7 +15,7 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 ## 2. Complete File & Module Map
 
 ### Root Launchers, Ops Scripts & Config
-- `start.py` (`283L`) & `start.bat` (`25L`) — Windows launcher (resolves `npm.cmd`, checks port `9000` health, supports `--background` silent boot startup).
+- `start.py` (`342L`) & `start.bat` (`25L`) — Windows launcher (resolves `npm.cmd`, verifies `/api/version` + `/api/sync` SQLite health on port `9000`, detects stale/broken `.next/node_modules` NTFS junctions or `.build_root` mismatches after folder moves and auto-cleans/rebuilds `.next`, supports `--background` silent boot startup).
 - `auto_update.sh` (`143L`) — VPS auto-update script executed by `.github/workflows/deploy.yml` on push to `main`.
 - `deploy_vps.sh` (`150L`), `ecosystem.config.cjs` (`26L`), `fix.sh` (`78L`), `install_cloudflared.sh` (`59L`), `setup_tunnel.sh` (`59L`) — VPS provisioning, PM2 config, and Cloudflare Tunnel setup scripts.
 - `.github/workflows/deploy.yml` — GitHub Actions SSH auto-deploy workflow triggered on push to `main`.
@@ -65,8 +65,8 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - `backup/` — Legacy API route backups (`backup/api/data/teachers/route.ts`, `backup/api/sessions/route.ts`).
 
 ## 3. Current State & Recently Completed Work
-- Local SQLite + VPS bidirectional sync (0ms tombstone/conflict cleanup + DNS fallback), 30-day trash bin, standalone local Gmail IMAP receipt syncing, recurring schedule template normalization with permanent next-week/next-month edit options, silent `--background` Windows Startup launch on port `9000`, obsidian dark + light mode toggle with boosted outlines, and admin name fix (`Hùng`) are all live on `main` (`79dcd81`).
-- Stale hosted-Supabase text in `AGENTS.md` was fixed and `.agents/skills.json` was added (uncommitted locally to avoid triggering `.github/workflows/deploy.yml` before approval).
+- Local SQLite + VPS bidirectional sync (0ms tombstone/conflict cleanup + DNS fallback), 30-day trash bin, standalone local Gmail IMAP receipt syncing, recurring schedule template normalization with permanent next-week/next-month edit options, silent `--background` Windows Startup launch on port `9000`, obsidian dark + light mode toggle with boosted outlines, and admin name fix (`Hùng`) are all live on `main`.
+- **2026-12-16 recovery & launcher hardening**: After relocating the workspace into `C:\Users\ACER\Desktop\Mr.P Projects\CHẤM CÔNG`, cached `.next/node_modules/better-sqlite3-*` NTFS junctions still pointed to the pre-move path (`Desktop\RANDOM PROJECT\CHẤM CÔNG`), causing all SQLite API routes (`/api/db`, `/api/sync`) to return `500` and the schedule UI to look empty (all 486 sessions in `data/local.db` remained intact). Hardened `start.py` (`is_server_healthy` now checks `/api/sync` in addition to `/api/version`, plus `has_stale_or_broken_next_build` + `clean_next_build_dir` + `.next/.build_root` marker), rebuilt `.next` cleanly, and restored the live local server on port `9000`.
 
 ## 4. Known Issues, Gaps & What Is Missing
 - **Monolithic modal & hook files**: `EditSessionModal.tsx` (`2008L`), `AddSessionModal.tsx` (`1175L`), `useScheduleData.ts` (`1213L`), and `DataTable.tsx` (`1229L`) are large and should be broken down further when touched.
@@ -89,7 +89,8 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - Audit public protection on `src/app/api/rebuild-sqlite` and `diag*` routes on the VPS deployment.
 
 ## 7. Recent Change Log
-- 2026-12-13: Aligned `AGENTS.md` with universal `git-auto-push.md` rule and prepared explicit commit/push of `AGENTS.md`, `.agents/skills.json`, and `current_status.md` to `origin main`.
+- 2026-12-16: Fixed broken post-move `.next/node_modules` NTFS junctions (`better-sqlite3-*`, `pino-*`) that caused HTTP 500 on `/api/db` and `/api/sync`, hardened `start.py` to detect stale `.next` builds and verify SQLite health on startup, rebuilt `.next`, and restarted local server on port `9000`.
+- 2026-12-13 (`fe6f1c9`, `c00a92b`): Updated `AGENTS.md`, added `.agents/skills.json` and `current_status.md`, and updated workspace relocation path (`Mr.P Projects`).
 - 2026-12-12: Created initial `current_status.md` baseline from full codebase and git audit.
 - 2026-12-10: Updated `AGENTS.md` from stale Supabase instructions to actual SQLite + VPS sync architecture and added `.agents/skills.json`.
 - 2026-12-02 (`79dcd81`, `ecc560c`): Fixed admin display name (`Hùng`) and boosted dark-theme outlines, borders, and calendar grid contrast.
