@@ -1,23 +1,26 @@
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Wallet, 
-  Plus, 
-  LayoutDashboard, 
-  PiggyBank, 
-  Calendar as CalendarIcon, 
-  Settings, 
+import {
+  Wallet,
+  Plus,
+  LayoutDashboard,
+  PiggyBank,
+  Calendar as CalendarIcon,
+  Settings,
   LogOut,
-  PanelLeftClose,
-  PanelLeftOpen,
+  ChevronLeft,
+  ChevronRight,
   X,
   Key,
   Sun,
-  Moon
+  Moon,
 } from 'lucide-react';
 
 import MaterialSymbol from './MaterialSymbol';
 import { SyncStatusBadge } from './sync/SyncStatusBadge';
 import { useTheme } from '@/context/ThemeContext';
+import { Dock, DockItem, DockIcon, DockLabel } from './ui/dock';
 
 interface SidebarProps {
   activeTab: 'dashboard' | 'flow' | 'saving' | 'schedule' | 'settings';
@@ -41,7 +44,6 @@ interface SidebarProps {
 export default function Sidebar({
   activeTab,
   setActiveTab,
-  mobileMenuOpen,
   setMobileMenuOpen,
   currentUser,
   handleLogout,
@@ -50,7 +52,7 @@ export default function Sidebar({
   onChangePassword,
   collapsed = false,
   setCollapsed,
-  onToggleCollapse
+  onToggleCollapse,
 }: SidebarProps) {
   const tabs = [
     { id: 'dashboard', label: 'Tổng quan', icon: LayoutDashboard, materialIcon: null },
@@ -59,6 +61,12 @@ export default function Sidebar({
     { id: 'schedule', label: 'Lịch trình', icon: CalendarIcon, materialIcon: null },
     { id: 'settings', label: 'Cài đặt', icon: Settings, materialIcon: null },
   ] as const;
+
+  const visibleTabs =
+    currentUser.role === 'admin' ? tabs : tabs.filter((t) => t.id === 'schedule');
+  const displayName =
+    currentUser.teacherName === 'ADMIN' ? 'Hùng' : currentUser.teacherName;
+  const isExpanded = isMobile || !collapsed;
 
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -75,25 +83,60 @@ export default function Sidebar({
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
+  const handleToggle = () => {
+    if (onToggleCollapse) {
+      onToggleCollapse();
+    } else {
+      setCollapsed?.(!collapsed);
+    }
+  };
+
   return (
-    <div className="flex flex-col h-full select-none text-left relative">
-      {/* Brand Header */}
-      <div className={`flex items-center py-2 mb-4 transition-all duration-300 ${collapsed ? 'flex-col gap-2 px-0 justify-center' : 'px-1.5 gap-2.5 justify-between'}`}>
-        <div className={`flex items-center min-w-0 ${collapsed ? 'justify-center' : 'gap-2.5'}`}>
-          <div className={`bg-indigo-50 border border-indigo-200/80 dark:bg-[#181920] dark:border-white/[0.22] rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 transition-all ${
-            collapsed ? 'h-9 w-9' : 'h-10 w-10'
-          }`}>
-            <Wallet className={`transition-all ${collapsed ? 'h-4.5 w-4.5' : 'h-5 w-5'}`} />
-          </div>
-          {!collapsed && (
-            <div className="flex flex-col min-w-0 whitespace-nowrap">
-              <span className="font-bold text-sm tracking-tight text-zinc-900 dark:text-zinc-100 leading-none">Finance</span>
-              <span className="font-medium text-[11px] text-zinc-500 mt-1 leading-none">Lịch dạy & Thu chi</span>
-            </div>
+    <div className="flex flex-col h-full w-full select-none text-left relative">
+      {/* Floating Edge Collapse / Expand Pill (Desktop Only — matches Center Manager) */}
+      {!isMobile && (
+        <button
+          type="button"
+          onClick={handleToggle}
+          className="absolute -right-3 top-6 w-6 h-6 rounded-full bg-white dark:bg-[#1c1c21] hover:bg-indigo-600 text-zinc-600 dark:text-zinc-300 hover:text-white border border-zinc-200 dark:border-white/[0.18] shadow-md flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer z-50 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-events-none group-hover:pointer-events-auto focus-visible:pointer-events-auto"
+          title={isExpanded ? 'Thu gọn thanh điều hướng' : 'Mở rộng thanh điều hướng'}
+          aria-label={isExpanded ? 'Thu gọn thanh điều hướng' : 'Mở rộng thanh điều hướng'}
+        >
+          {isExpanded ? (
+            <ChevronLeft size={13} strokeWidth={2.5} />
+          ) : (
+            <ChevronRight size={13} strokeWidth={2.5} />
           )}
+        </button>
+      )}
+
+      {/* Brand Header */}
+      <div
+        className={`flex items-center ${
+          isExpanded ? 'px-3 justify-between' : 'justify-center px-0'
+        } py-3.5 shrink-0 border-b border-zinc-100 dark:border-white/[0.08] min-w-0`}
+      >
+        <div className={`flex items-center min-w-0 ${isExpanded ? '' : 'justify-center'}`}>
+          <div className="h-8.5 w-8.5 bg-indigo-50 border border-indigo-200/80 dark:bg-[#181920] dark:border-white/[0.2] rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+            <Wallet className="h-4.5 w-4.5" />
+          </div>
+          <div
+            className={`whitespace-nowrap overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+              isExpanded
+                ? 'opacity-100 max-w-[9.5rem] ml-2.5 translate-x-0'
+                : 'opacity-0 max-w-0 ml-0 -translate-x-3 pointer-events-none'
+            }`}
+          >
+            <span className="font-bold text-xs tracking-tight text-zinc-900 dark:text-zinc-100 block leading-none">
+              Finance
+            </span>
+            <span className="font-medium text-[10.5px] text-zinc-500 block mt-1 leading-none">
+              Lịch dạy & Thu chi
+            </span>
+          </div>
         </div>
 
-        {isMobile ? (
+        {isMobile && (
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
@@ -103,164 +146,214 @@ export default function Sidebar({
           >
             <X className="h-4.5 w-4.5" />
           </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              if (onToggleCollapse) {
-                onToggleCollapse();
-              } else {
-                setCollapsed?.(!collapsed);
-              }
-            }}
-            className={`flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0 ${
-              collapsed ? 'w-9 h-8' : 'p-1.5'
-            }`}
-            title={collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
-            aria-label={collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
-          >
-            {collapsed ? (
-              <PanelLeftOpen className="h-4 w-4" />
-            ) : (
-              <PanelLeftClose className="h-4 w-4" />
-            )}
-          </button>
         )}
       </div>
 
-      {/* Primary Add CTA */}
-      {currentUser.role === 'admin' && (
-        <button
-          onClick={() => handleOpenTxModal('expense')}
-          className={`mb-5 flex items-center justify-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition-colors cursor-pointer select-none shrink-0 ${
-            collapsed ? 'w-10 h-10 p-0 mx-auto' : 'w-full py-2.5 text-xs gap-2'
-          }`}
-          title="Thêm giao dịch"
-        >
-          <Plus className="h-4 w-4" />
-          <span className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap ${
-            collapsed ? 'w-0 opacity-0 max-w-0' : 'w-auto opacity-100 max-w-40'
-          }`}>
-            Thêm giao dịch
-          </span>
-        </button>
-      )}
+      {/* Navigation Body */}
+      <div
+        className={`flex-1 overflow-y-auto min-h-0 ${
+          isExpanded ? 'px-2.5 py-3' : 'px-1 py-2.5 overflow-x-visible'
+        } flex flex-col gap-1`}
+      >
+        {isExpanded ? (
+          /* EXPANDED SIDEBAR VIEW */
+          <>
+            {currentUser.role === 'admin' && (
+              <button
+                type="button"
+                onClick={() => {
+                  handleOpenTxModal('expense');
+                  if (isMobile) setMobileMenuOpen(false);
+                }}
+                className="mb-2.5 w-full h-9 px-3 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-semibold text-xs rounded-xl transition-all cursor-pointer shrink-0 shadow-sm shadow-indigo-500/20"
+              >
+                <Plus className="h-4 w-4 shrink-0" />
+                <span>Thêm giao dịch</span>
+              </button>
+            )}
 
-      {/* Navigation list */}
-      <nav className="flex flex-col gap-1 flex-1">
-        {(currentUser.role === 'admin' ? tabs : tabs.filter(t => t.id === 'schedule')).map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => {
-                setActiveTab(tab.id);
-                if (isMobile) setMobileMenuOpen(false);
-              }}
-              className={`group flex items-center rounded-xl text-[13px] font-medium transition-colors cursor-pointer text-left ${
-                collapsed ? 'justify-center p-2.5' : 'px-3 py-2.5 gap-3'
-              } ${
-                isActive
-                  ? 'bg-indigo-50 text-indigo-700 font-semibold dark:bg-white/[0.08] dark:text-white'
-                  : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-zinc-200'
-              }`}
-              title={tab.label}
-            >
-              {tab.materialIcon ? (
-                <MaterialSymbol
-                  icon={tab.materialIcon}
-                  size={18}
-                  className={`shrink-0 transition-colors ${
-                    isActive
-                      ? 'text-indigo-600 dark:text-indigo-400'
-                      : 'text-zinc-500 group-hover:text-zinc-700 dark:group-hover:text-zinc-300'
-                  }`}
-                />
-              ) : Icon ? (
-                <Icon className={`h-4 w-4 shrink-0 transition-colors ${
-                  isActive
-                    ? 'text-indigo-600 dark:text-indigo-400'
-                    : 'text-zinc-500 group-hover:text-zinc-700 dark:group-hover:text-zinc-300'
-                }`} />
-              ) : null}
-              <span className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap ${
-                collapsed ? 'w-0 opacity-0 max-w-0 pointer-events-none' : 'w-auto opacity-100 max-w-40'
-              }`}>
-                {tab.label}
-              </span>
-            </button>
-          );
-        })}
-      </nav>
+            <nav className="flex flex-col gap-1 flex-1">
+              {visibleTabs.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                      if (isMobile) setMobileMenuOpen(false);
+                    }}
+                    className={`group/item flex items-center w-full h-9 px-2.5 gap-2.5 rounded-xl text-xs transition-all duration-150 ease-out cursor-pointer text-left shrink-0 active:scale-[0.98] ${
+                      isActive
+                        ? 'bg-indigo-600 text-white font-semibold shadow-sm shadow-indigo-500/25'
+                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white font-medium'
+                    }`}
+                  >
+                    {tab.materialIcon ? (
+                      <MaterialSymbol
+                        icon={tab.materialIcon}
+                        size={17}
+                        className={`shrink-0 transition-colors ${
+                          isActive
+                            ? 'text-white'
+                            : 'text-zinc-500 dark:text-zinc-400 group-hover/item:text-zinc-900 dark:group-hover/item:text-white'
+                        }`}
+                      />
+                    ) : Icon ? (
+                      <Icon
+                        className={`h-4 w-4 shrink-0 transition-colors ${
+                          isActive
+                            ? 'text-white'
+                            : 'text-zinc-500 dark:text-zinc-400 group-hover/item:text-zinc-900 dark:group-hover/item:text-white'
+                        }`}
+                      />
+                    ) : null}
+                    <span className="truncate">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
 
-      {/* Light / Dark Theme Toggle */}
-      <div className="pt-2">
+            {/* Theme & Sync Controls (Expanded) */}
+            <div className="pt-2 mt-auto space-y-1.5">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="w-full h-9 px-2.5 flex items-center gap-2.5 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100 transition-colors cursor-pointer"
+                title={isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+              >
+                {isDark ? (
+                  <Sun className="h-4 w-4 text-amber-400 shrink-0" />
+                ) : (
+                  <Moon className="h-4 w-4 text-indigo-600 shrink-0" />
+                )}
+                <span className="truncate">{isDark ? 'Giao diện tối' : 'Giao diện sáng'}</span>
+              </button>
+
+              <SyncStatusBadge collapsed={false} />
+            </div>
+          </>
+        ) : (
+          /* COLLAPSED SIDEBAR VIEW — MACOS VERTICAL DOCK MAGNIFICATION */
+          <Dock
+            orientation="vertical"
+            magnification={52}
+            distance={85}
+            className="w-full bg-transparent border-0 shadow-none p-0 gap-1.5"
+          >
+            {currentUser.role === 'admin' && (
+              <>
+                <DockItem
+                  variant="primary"
+                  onClick={() => handleOpenTxModal('expense')}
+                >
+                  <DockIcon isActive>
+                    <Plus size={18} />
+                  </DockIcon>
+                  <DockLabel>Thêm giao dịch</DockLabel>
+                </DockItem>
+                <div className="w-7 h-[1.5px] bg-zinc-200 dark:bg-white/[0.14] mx-auto my-0.5 shrink-0 rounded-full" />
+              </>
+            )}
+
+            {visibleTabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <DockItem
+                  key={tab.id}
+                  isActive={isActive}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  <DockIcon isActive={isActive}>
+                    {tab.materialIcon ? (
+                      <MaterialSymbol
+                        icon={tab.materialIcon}
+                        size={18}
+                        className={isActive ? 'text-white' : ''}
+                      />
+                    ) : Icon ? (
+                      <Icon size={18} />
+                    ) : null}
+                  </DockIcon>
+                  <DockLabel>{tab.label}</DockLabel>
+                </DockItem>
+              );
+            })}
+
+            <div className="w-7 h-[1.5px] bg-zinc-200 dark:bg-white/[0.14] mx-auto my-0.5 shrink-0 rounded-full" />
+
+            <DockItem onClick={toggleTheme}>
+              <DockIcon>
+                {isDark ? (
+                  <Sun size={18} className="text-amber-400" />
+                ) : (
+                  <Moon size={18} className="text-indigo-600" />
+                )}
+              </DockIcon>
+              <DockLabel>{isDark ? 'Chuyển giao diện sáng' : 'Chuyển giao diện tối'}</DockLabel>
+            </DockItem>
+          </Dock>
+        )}
+      </div>
+
+      {/* Footer: Sync (collapsed) + User Profile */}
+      <div
+        className={`shrink-0 mt-auto border-t border-zinc-100 dark:border-white/[0.08] relative ${
+          isExpanded ? 'p-2' : 'p-1.5 flex flex-col items-center gap-1.5'
+        }`}
+        ref={profileRef}
+      >
+        {!isExpanded && <SyncStatusBadge collapsed={true} />}
+
         <button
           type="button"
-          onClick={toggleTheme}
-          className={`w-full flex items-center rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-zinc-100 transition-colors cursor-pointer ${
-            collapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2'
+          onClick={() => setProfileOpen((prev) => !prev)}
+          className={`flex items-center rounded-xl hover:bg-zinc-100 dark:hover:bg-white/[0.06] transition-colors text-left cursor-pointer ${
+            isExpanded ? 'w-full px-2 py-1.5 gap-2.5 justify-start' : 'w-10 h-10 p-0 justify-center'
           }`}
-          title={isDark ? 'Chuyển sang giao diện Sáng' : 'Chuyển sang giao diện Tối'}
+          title={displayName}
         >
-          <span className="flex items-center gap-2.5">
-            {isDark ? (
-              <Sun className="h-4 w-4 text-amber-400 shrink-0" />
-            ) : (
-              <Moon className="h-4 w-4 text-indigo-600 shrink-0" />
-            )}
-            <span className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap ${
-              collapsed ? 'w-0 opacity-0 max-w-0 pointer-events-none' : 'w-auto opacity-100 max-w-36'
-            }`}>
-              {isDark ? 'Giao diện tối' : 'Giao diện sáng'}
-            </span>
-          </span>
-        </button>
-      </div>
-
-      {/* Real-time Bidirectional Sync Status Badge */}
-      <div className={`pt-2 ${collapsed ? 'flex justify-center' : 'px-0.5'}`}>
-        <SyncStatusBadge collapsed={collapsed} />
-      </div>
-
-      {/* User profile section with popup dropdown menu */}
-      <div className="pt-2 flex flex-col shrink-0 relative" ref={profileRef}>
-        <button
-          onClick={() => setProfileOpen(!profileOpen)}
-          className={`flex items-center py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/[0.04] transition-colors text-left w-full cursor-pointer ${collapsed ? 'justify-center px-0' : 'gap-2.5 px-2'}`}
-          title={currentUser.teacherName === 'ADMIN' ? 'Hùng' : currentUser.teacherName}
-        >
-          <div className="h-8 w-8 bg-zinc-100 border border-zinc-200 dark:bg-[#181920] dark:border-white/[0.22] rounded-lg flex items-center justify-center text-zinc-800 dark:text-zinc-200 font-semibold text-xs shrink-0">
-            {(currentUser.teacherName === 'ADMIN' ? 'H' : currentUser.teacherName.charAt(0)).toUpperCase()}
+          <div className="h-7.5 w-7.5 bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 rounded-lg flex items-center justify-center font-bold text-xs shrink-0">
+            {displayName.charAt(0).toUpperCase()}
           </div>
-          <div className={`flex flex-col min-w-0 transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap ${
-            collapsed ? 'w-0 opacity-0 max-w-0 pointer-events-none' : 'w-auto opacity-100 max-w-40 ml-0.5'
-          }`}>
-            <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate leading-tight">
-              {currentUser.teacherName === 'ADMIN' ? 'Hùng' : currentUser.teacherName}
-            </span>
-            <span className="text-[11px] font-medium text-zinc-500 leading-none mt-0.5">
-              {currentUser.role === 'admin' ? 'Quản trị' : 'Giáo viên'}
-            </span>
-          </div>
+          {isExpanded && (
+            <div className="flex flex-col min-w-0">
+              <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate leading-tight">
+                {displayName}
+              </span>
+              <span className="text-[10.5px] font-medium text-zinc-500 leading-none mt-0.5">
+                {currentUser.role === 'admin' ? 'Quản trị' : 'Giáo viên'}
+              </span>
+            </div>
+          )}
         </button>
 
         {/* Profile Popover Menu */}
         {profileOpen && (
-          <div className={`absolute z-[250] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-1.5 animate-mac-dropdown transition-all ${
-            collapsed
-              ? 'left-full bottom-2 ml-3 w-44 origin-left'
-              : 'bottom-full left-0 mb-2 w-full origin-bottom'
-          }`}>
-            {!collapsed && (
-              <div className="px-3 py-2 select-none mb-1 text-left">
-                <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">{currentUser.username}</p>
-              </div>
-            )}
+          <div
+            className={`absolute z-[250] bg-white dark:bg-[#14151a] border border-zinc-200 dark:border-white/[0.22] rounded-xl shadow-2xl p-1.5 animate-mac-dropdown ${
+              !isExpanded
+                ? 'left-full bottom-1.5 ml-2.5 w-48 origin-left'
+                : 'bottom-full left-2 right-2 mb-2 origin-bottom'
+            }`}
+          >
+            <div className="px-3 py-2 border-b border-zinc-100 dark:border-white/[0.08] select-none mb-1 text-left">
+              <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                {displayName}
+              </p>
+              <p className="text-[10.5px] font-mono text-indigo-600 dark:text-indigo-400 truncate mt-0.5">
+                @{currentUser.username}
+              </p>
+            </div>
 
             <button
-              onClick={() => { onChangePassword?.(); setProfileOpen(false); }}
+              type="button"
+              onClick={() => {
+                onChangePassword?.();
+                setProfileOpen(false);
+              }}
               className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/[0.06] hover:text-zinc-900 dark:hover:text-white rounded-lg transition-colors cursor-pointer text-left"
             >
               <Key className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400 shrink-0" />
@@ -268,7 +361,11 @@ export default function Sidebar({
             </button>
 
             <button
-              onClick={() => { handleLogout(); setProfileOpen(false); }}
+              type="button"
+              onClick={() => {
+                handleLogout();
+                setProfileOpen(false);
+              }}
               className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer text-left mt-0.5"
             >
               <LogOut className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400 shrink-0" />

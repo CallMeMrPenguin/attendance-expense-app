@@ -206,10 +206,13 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen transition-colors duration-300 ambient-bg-dark text-zinc-900 dark:text-zinc-100 relative overflow-hidden select-none flex">
-      {/* Desktop Sidebar */}
+    <div className="h-screen w-full transition-colors duration-300 ambient-bg-dark text-zinc-900 dark:text-zinc-100 relative overflow-hidden select-none flex">
+      {/* Desktop Docked Sidebar (Center Manager style: w-56 <-> w-16 + floating edge pill + macOS Dock) */}
       <aside
-        className={`hidden lg:flex flex-col sidebar-glass-glow fixed left-3 top-3 bottom-3 z-50 p-3.5 rounded-2xl transition-all duration-300 ease-in-out ${sidebarCollapsed ? 'w-[74px]' : 'w-[244px]'}`}
+        style={{ overscrollBehaviorX: 'contain' }}
+        className={`hidden lg:flex group relative shrink-0 z-30 overflow-visible bg-white dark:bg-[#0e0f14] border-r border-zinc-200 dark:border-white/[0.16] flex-col transition-all duration-300 ease-in-out ${
+          sidebarCollapsed ? 'w-16' : 'w-56'
+        }`}
       >
         <Sidebar
           activeTab={activeTab}
@@ -227,7 +230,7 @@ export default function Dashboard() {
       </aside>
 
       {/* Main Content Area */}
-      <div className={`flex-1 flex flex-col min-w-0 h-screen overflow-y-auto transition-all duration-300 ${sidebarCollapsed ? 'lg:pl-[98px]' : 'lg:pl-[268px]'}`}>
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
         
         {/* Floating Mobile Header */}
         <MobileHeader

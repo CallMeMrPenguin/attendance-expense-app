@@ -56,7 +56,7 @@ def ensure_d1_in_wrangler():
         print("[OK] wrangler.toml đã cấu hình [[d1_databases]].")
         return
 
-    print(f"[1/4] Kiểm tra hoặc tạo Cloudflare D1 Database ({DB_NAME})...")
+    print(f"[1/5] Kiểm tra hoặc tạo Cloudflare D1 Database ({DB_NAME})...")
     code, out = run_cmd("npx wrangler d1 list --json", capture=True)
     db_id = None
 
@@ -107,7 +107,7 @@ def main():
 
     ensure_d1_in_wrangler()
 
-    print("\n[2/4] Đảm bảo schema SQLite chuẩn trên Cloudflare D1...")
+    print("\n[2/5] Đảm bảo schema SQLite chuẩn trên Cloudflare D1...")
     code, out = run_cmd(f"npx wrangler d1 execute {DB_NAME} --remote --file=./schema.sql --yes", capture=True)
     if code != 0:
         print(out)
@@ -115,17 +115,29 @@ def main():
         sys.exit(1)
     print("[OK] Schema SQLite đã đồng bộ lên Cloudflare D1.")
 
-    print("\n[3/4] Đang build static export Next.js (./out)...")
+    print("\n[3/5] Đang build static export Next.js (./out)...")
     code, _ = run_cmd("npm run build", extra_env={"CLOUDFLARE_EXPORT": "1"})
     if code != 0:
         print("[LỖI] Build static export thất bại.")
         sys.exit(1)
 
-    print("\n[4/4] Đang deploy Cloudflare Worker + Assets + D1...")
+    print("\n[4/5] Đang deploy Cloudflare Worker + Assets + D1...")
     code, _ = run_cmd("npx wrangler deploy")
     if code != 0:
         print("[LỖI] Deploy Cloudflare thất bại.")
         sys.exit(1)
+
+    print("\n[5/5] Khôi phục bản build Next.js local (.next có đủ /api/* routes)...")
+    restore_code, _ = run_cmd("npm run build", extra_env={"CLOUDFLARE_EXPORT": "0"})
+    if restore_code == 0:
+        try:
+            with open(os.path.join(ROOT_DIR, ".next", ".build_root"), "w", encoding="utf-8") as f:
+                f.write(os.path.realpath(ROOT_DIR))
+        except Exception:
+            pass
+        print("[OK] Đã khôi phục bản build local (.next).")
+    else:
+        print("[CẢNH BÁO] Không thể khôi phục .next ngay (có thể server local đang giữ file). start.py sẽ tự build lại khi khởi động.")
 
     print("\n[HOÀN TẤT] Đã triển khai thành công lên Cloudflare Workers + D1!")
 

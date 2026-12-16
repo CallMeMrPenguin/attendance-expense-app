@@ -70,7 +70,15 @@ def is_server_healthy(url=APP_URL) -> bool:
 
 
 def has_stale_or_broken_next_build(next_build_path: str, script_dir: str) -> bool:
-    """Phát hiện bản build .next bị hỏng junction/symlink sau khi di chuyển thư mục dự án."""
+    """Phát hiện bản build .next bị hỏng junction/symlink sau khi di chuyển thư mục dự án hoặc bị ghi đè bởi static export."""
+    if not os.path.isdir(next_build_path):
+        return False
+
+    # Phát hiện .next bị ghi đè bởi CLOUDFLARE_EXPORT=1 (static export không có /api/* routes)
+    api_version_route = os.path.join(next_build_path, "server", "app", "api", "version", "route.js")
+    if not os.path.exists(api_version_route):
+        return True
+
     expected_root = os.path.normcase(os.path.realpath(script_dir))
     marker_path = os.path.join(next_build_path, ".build_root")
     if os.path.exists(marker_path):
