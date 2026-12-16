@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Lock, Key, Loader2, Eye, EyeOff } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 
 interface ChangePasswordModalProps {
   isOpen: boolean;
@@ -38,7 +38,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
     setSuccess('');
 
     try {
-      const { error: updateError } = await supabase.auth.updateUser({
+      const { error: updateError } = await dbClient.auth.updateUser({
         password: newPassword,
       });
 

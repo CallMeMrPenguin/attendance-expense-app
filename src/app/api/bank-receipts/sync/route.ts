@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getSupabaseAdmin } from '@/lib/supabase-server';
+import { getSqliteServer } from '@/lib/sqlite-server';
 import { syncBankReceipts } from '@/lib/imap-service';
 
 export async function POST(req: Request) {
@@ -16,12 +16,12 @@ export async function POST(req: Request) {
       }
     } catch (e) {}
 
-    const supabaseAdmin = getSupabaseAdmin();
+    const sqliteServer = getSqliteServer();
 
     // Count existing receipts before sync
     let beforeCount = 0;
     try {
-      const { count } = await supabaseAdmin
+      const { count } = await sqliteServer
         .from('bank_receipts')
         .select('id', { count: 'exact', head: true });
       beforeCount = count || 0;
@@ -37,15 +37,15 @@ export async function POST(req: Request) {
     }
 
     const [receiptsRes, rulesRes, txsRes] = await Promise.all([
-      supabaseAdmin
+      sqliteServer
         .from('bank_receipts')
         .select('*')
         .order('trans_date', { ascending: false }),
-      supabaseAdmin
+      sqliteServer
         .from('receipt_rules')
         .select('*')
         .order('created_at', { ascending: false }),
-      supabaseAdmin
+      sqliteServer
         .from('manual_transactions')
         .select('*')
         .order('date', { ascending: false })

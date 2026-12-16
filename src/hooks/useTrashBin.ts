@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import { cleanString } from '@/lib/utils';
 import { useToast } from '@/context/ToastContext';
 
@@ -26,7 +26,7 @@ export function useTrashBin() {
   // Fetch trash items from DB
   const fetchTrashItems = useCallback(async () => {
     try {
-      const { data, error } = await supabase
+      const { data, error } = await dbClient
         .from('trash_items')
         .select('*')
         .order('deleted_at', { ascending: false });
@@ -69,7 +69,7 @@ export function useTrashBin() {
     setTrashItems(prev => [record, ...prev]);
 
     try {
-      await (supabase.from('trash_items') as any).upsert([record], { onConflict: 'id' });
+      await (dbClient.from('trash_items') as any).upsert([record], { onConflict: 'id' });
     } catch (err) {
       console.error('Error saving to trash_items:', err);
     }
@@ -97,7 +97,7 @@ export function useTrashBin() {
             ...s,
             updated_at: nowIso
           }));
-          await (supabase.from('sessions') as any).upsert(refreshedSessions, { onConflict: 'id' });
+          await (dbClient.from('sessions') as any).upsert(refreshedSessions, { onConflict: 'id' });
         }
 
         // 2. Remove from exclusions in BOTH table_settings and category_budgets if present
@@ -137,13 +137,13 @@ export function useTrashBin() {
           try {
             const nowStr = new Date().toISOString();
             const [{ data: tsData }, { data: cbData }] = await Promise.all([
-              supabase.from('table_settings').select('setting_value').eq('id', key).maybeSingle(),
-              supabase.from('category_budgets').select('note').eq('id', key).maybeSingle()
+              dbClient.from('table_settings').select('setting_value').eq('id', key).maybeSingle(),
+              dbClient.from('category_budgets').select('note').eq('id', key).maybeSingle()
             ]);
 
             const nextTsJson = removeExclusionFromJson(tsData?.setting_value);
             if (nextTsJson !== null) {
-              await (supabase.from('table_settings') as any).upsert({
+              await (dbClient.from('table_settings') as any).upsert({
                 id: key,
                 table_id: 'schedule_exclusions',
                 setting_key: key,
@@ -155,7 +155,7 @@ export function useTrashBin() {
             const nextCbJson = removeExclusionFromJson(cbData?.note);
             const fallbackSyncJson = nextCbJson ?? nextTsJson;
             if (fallbackSyncJson !== null) {
-              await (supabase.from('category_budgets') as any).upsert({
+              await (dbClient.from('category_budgets') as any).upsert({
                 id: key,
                 user_name: teacherName,
                 category: '__SCHEDULE_EXCLUSIONS__',
@@ -172,7 +172,7 @@ export function useTrashBin() {
       } else if (item.item_type === 'session') {
         const s = parsedData;
         const nowIso = new Date().toISOString();
-        await (supabase.from('sessions') as any).upsert([{ ...s, updated_at: nowIso }], { onConflict: 'id' });
+        await (dbClient.from('sessions') as any).upsert([{ ...s, updated_at: nowIso }], { onConflict: 'id' });
         showToast(`Đã khôi phục thành công ca dạy "${item.item_name}"!`, 'success');
       } else if (item.item_type === 'transaction') {
         const tx = parsedData;
@@ -187,12 +187,12 @@ export function useTrashBin() {
           date: tx.date || new Date().toISOString().substring(0, 10),
           created_at: tx.created_at || new Date().toISOString()
         };
-        await (supabase.from('manual_transactions') as any).upsert([rec], { onConflict: 'id' });
+        await (dbClient.from('manual_transactions') as any).upsert([rec], { onConflict: 'id' });
         showToast(`Đã khôi phục giao dịch "${item.item_name}"!`, 'success');
       }
 
       // Delete from trash_items
-      await supabase.from('trash_items').delete().eq('id', item.id);
+      await dbClient.from('trash_items').delete().eq('id', item.id);
       setTrashItems(prev => prev.filter(t => t.id !== item.id));
 
       if (onRestoredCallback) {
@@ -212,7 +212,7 @@ export function useTrashBin() {
   // Permanently delete single item from trash
   const permanentlyDeleteTrashItem = useCallback(async (id: string) => {
     try {
-      await supabase.from('trash_items').delete().eq('id', id);
+      await dbClient.from('trash_items').delete().eq('id', id);
       setTrashItems(prev => prev.filter(t => t.id !== id));
       showToast('Đã xóa vĩnh viễn khỏi Thùng rác!', 'info');
     } catch (err: any) {
@@ -225,7 +225,7 @@ export function useTrashBin() {
     try {
       if (trashItems.length === 0) return;
       const ids = trashItems.map(t => t.id);
-      await supabase.from('trash_items').delete().in('id', ids);
+      await dbClient.from('trash_items').delete().in('id', ids);
       setTrashItems([]);
       showToast('Đã dọn dẹp sạch Thùng rác!', 'info');
     } catch (err) {

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import { UserProfile } from '@/types/auth';
 import {
   DEFAULT_CATEGORY_ICONS,
@@ -46,7 +46,7 @@ export function useFinanceData({
 
   const [confirmDeleteTxId, setConfirmDeleteTxId] = useState<string | null>(null);
 
-  // Load financial data directly from Supabase DB (shared across all admins)
+  // Load financial data directly from SQLite DB (shared across all admins)
   useEffect(() => {
     if (!currentUser) return;
 
@@ -68,11 +68,11 @@ export function useFinanceData({
     const fetchFinanceCloud = async () => {
       try {
         const [txRes, fundRes, budgetRes, histRes, orderRes] = await Promise.all([
-          supabase.from('manual_transactions').select('*').order('date', { ascending: false }),
-          supabase.from('savings_funds').select('*').order('updated_at', { ascending: false }).limit(1).maybeSingle(),
-          supabase.from('category_budgets').select('*').order('updated_at', { ascending: true }),
-          supabase.from('savings_history').select('*').order('date', { ascending: false }),
-          supabase.from('table_settings').select('setting_value').eq('id', 'flow_category_order').maybeSingle()
+          dbClient.from('manual_transactions').select('*').order('date', { ascending: false }),
+          dbClient.from('savings_funds').select('*').order('updated_at', { ascending: false }).limit(1).maybeSingle(),
+          dbClient.from('category_budgets').select('*').order('updated_at', { ascending: true }),
+          dbClient.from('savings_history').select('*').order('date', { ascending: false }),
+          dbClient.from('table_settings').select('setting_value').eq('id', 'flow_category_order').maybeSingle()
         ]);
 
         if (orderRes?.data?.setting_value) {
@@ -200,8 +200,8 @@ export function useFinanceData({
             }
 
             if (missingSavingsTxs.length > 0) {
-              await (supabase.from('manual_transactions') as any).upsert(missingSavingsTxs, { onConflict: 'id' });
-              const { data: refreshedTxs } = await supabase.from('manual_transactions').select('*').order('date', { ascending: false });
+              await (dbClient.from('manual_transactions') as any).upsert(missingSavingsTxs, { onConflict: 'id' });
+              const { data: refreshedTxs } = await dbClient.from('manual_transactions').select('*').order('date', { ascending: false });
               if (refreshedTxs) {
                 const updatedList = refreshedTxs.map((t: any) => {
                   const rawDesc = t.desc_text || t.desc || '';
@@ -224,14 +224,14 @@ export function useFinanceData({
           }
         }
       } catch (err) {
-        console.error('Direct Supabase cloud fetch error:', err);
+        console.error('Direct SQLite cloud fetch error:', err);
       }
     };
 
     fetchFinanceCloud();
   }, [currentUser]);
 
-  // Direct Supabase Save Helpers
+  // Direct SQLite Save Helpers
   const saveTransactions = useCallback((userId: string, data: any[]) => {
     setManualTransactions(data);
 
@@ -277,11 +277,11 @@ export function useFinanceData({
               date: t.date
             };
           });
-          const { error } = await (supabase.from('manual_transactions') as any).upsert(records, { onConflict: 'id' });
+          const { error } = await (dbClient.from('manual_transactions') as any).upsert(records, { onConflict: 'id' });
           if (error) {
-            console.error('Supabase manual_transactions upsert error:', error.message);
+            console.error('SQLite manual_transactions upsert error:', error.message);
             const fallbackRecords = records.map(({ user_name, ...rest }: any) => ({ ...rest, teacher_name: user_name }));
-            await (supabase.from('manual_transactions') as any).upsert(fallbackRecords, { onConflict: 'id' });
+            await (dbClient.from('manual_transactions') as any).upsert(fallbackRecords, { onConflict: 'id' });
           }
 
           // Keep bank_receipts table in sync if receipt transactions were modified
@@ -289,7 +289,7 @@ export function useFinanceData({
           for (const rt of receiptRecords) {
             const rawId = String(rt.id).replace('tx-receipt-', '');
             const cleanId = rawId.replace(/^vcb-/, '');
-            await (supabase.from('bank_receipts') as any)
+            await (dbClient.from('bank_receipts') as any)
               .update({ type: rt.type, category: rt.category })
               .or(`id.eq.${rawId},id.eq.vcb-${cleanId},id.eq.${cleanId}`);
           }
@@ -313,12 +313,12 @@ export function useFinanceData({
           accumulation_target: acTar,
           updated_at: new Date().toISOString()
         };
-        const { error } = await (supabase.from('savings_funds') as any).upsert(payload, { onConflict: 'user_id' });
+        const { error } = await (dbClient.from('savings_funds') as any).upsert(payload, { onConflict: 'user_id' });
         if (error) {
-          console.error('Supabase savings_funds upsert error:', error.message);
+          console.error('SQLite savings_funds upsert error:', error.message);
           const { user_name, ...fallbackPayload } = payload as any;
           fallbackPayload.teacher_name = user_name;
-          await (supabase.from('savings_funds') as any).upsert(fallbackPayload, { onConflict: 'user_id' });
+          await (dbClient.from('savings_funds') as any).upsert(fallbackPayload, { onConflict: 'user_id' });
         }
       } catch (err) {
         console.error('Direct saveSavingsFunds error:', err);
@@ -362,11 +362,11 @@ export function useFinanceData({
             amount: Number(h.amount) || 0,
             date: h.date
           }));
-          const { error } = await (supabase.from('savings_history') as any).upsert(records, { onConflict: 'id' });
+          const { error } = await (dbClient.from('savings_history') as any).upsert(records, { onConflict: 'id' });
           if (error) {
-            console.error('Supabase savings_history upsert error:', error.message);
+            console.error('SQLite savings_history upsert error:', error.message);
             const fallbackRecords = records.map(({ user_name, ...rest }: any) => ({ ...rest, teacher_name: user_name }));
-            await (supabase.from('savings_history') as any).upsert(fallbackRecords, { onConflict: 'id' });
+            await (dbClient.from('savings_history') as any).upsert(fallbackRecords, { onConflict: 'id' });
           }
         }
       } catch (err) {
@@ -408,7 +408,7 @@ export function useFinanceData({
     runBackgroundSave(async () => {
       try {
         if (removedKeys.length > 0) {
-          await supabase.from('category_budgets').delete().in('id', removedKeys);
+          await dbClient.from('category_budgets').delete().in('id', removedKeys);
         }
 
         const records = Object.keys(budgets).map((cat, idx) => {
@@ -432,11 +432,11 @@ export function useFinanceData({
         });
 
         if (records.length > 0) {
-          const { error } = await (supabase.from('category_budgets') as any).upsert(records, { onConflict: 'id' });
+          const { error } = await (dbClient.from('category_budgets') as any).upsert(records, { onConflict: 'id' });
           if (error) {
-            console.error('Supabase category_budgets upsert error:', error.message);
+            console.error('SQLite category_budgets upsert error:', error.message);
             const fallbackRecords = records.map(({ user_name, ...rest }: any) => ({ ...rest, teacher_name: user_name }));
-            await (supabase.from('category_budgets') as any).upsert(fallbackRecords, { onConflict: 'id' });
+            await (dbClient.from('category_budgets') as any).upsert(fallbackRecords, { onConflict: 'id' });
           }
         }
       } catch (err) {
@@ -450,7 +450,7 @@ export function useFinanceData({
     if (!currentUser) return;
     runBackgroundSave(async () => {
       try {
-        await (supabase.from('table_settings') as any).upsert({
+        await (dbClient.from('table_settings') as any).upsert({
           id: 'flow_category_order',
           table_id: 'category_budgets',
           user_id: userId,
@@ -481,10 +481,10 @@ export function useFinanceData({
           note: JSON.stringify({ initial_balance: val }),
           updated_at: new Date().toISOString()
         };
-        const { error } = await (supabase.from('category_budgets') as any).upsert(payload, { onConflict: 'id' });
+        const { error } = await (dbClient.from('category_budgets') as any).upsert(payload, { onConflict: 'id' });
         if (error && error.code === 'PGRST204') {
           const { user_name, ...cleanPayload } = payload;
-          await (supabase.from('category_budgets') as any).upsert(cleanPayload, { onConflict: 'id' });
+          await (dbClient.from('category_budgets') as any).upsert(cleanPayload, { onConflict: 'id' });
         }
       } catch (e) {}
     });
@@ -514,7 +514,7 @@ export function useFinanceData({
         expires_at: expires.toISOString(),
         updated_at: now.toISOString()
       };
-      (supabase.from('trash_items') as any).upsert([trashRecord], { onConflict: 'id' }).catch(() => {});
+      (dbClient.from('trash_items') as any).upsert([trashRecord], { onConflict: 'id' }).catch(() => {});
     }
 
     // Optimistically remove deleted transaction from React state immediately
@@ -532,11 +532,11 @@ export function useFinanceData({
 
     runBackgroundSave(async () => {
       try {
-        await supabase.from('manual_transactions').delete().eq('id', idToDelete);
+        await dbClient.from('manual_transactions').delete().eq('id', idToDelete);
         if (idToDelete.startsWith('tx-receipt-')) {
           const receiptId = idToDelete.replace('tx-receipt-', '');
           const rawId = receiptId.replace(/^vcb-/, '');
-          await supabase
+          await dbClient
             .from('bank_receipts')
             .update({ status: 'unclassified', type: null, category: null })
             .or(`id.eq.${receiptId},id.eq.${rawId},id.eq.vcb-${rawId}`);

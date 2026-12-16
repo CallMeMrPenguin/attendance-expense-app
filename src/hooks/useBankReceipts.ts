@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { supabase, invalidateClientCache } from '@/lib/supabase';
+import { dbClient, invalidateClientCache } from '@/lib/sqlite-client';
 import { UserProfile } from '@/types/auth';
 import { DEFAULT_CATEGORY_KEYWORDS } from '@/lib/constants/categories';
 import { useToast } from '@/context/ToastContext';
@@ -186,7 +186,7 @@ export function useBankReceipts({
 
     showToast(isZeroPoint ? 'Đã thiết lập mốc 0đ và chuyển các giao dịch trước về Chưa phân loại!' : 'Đã phân loại biên lai!', 'success');
 
-    // 3. Non-blocking background save to API & Supabase
+    // 3. Non-blocking background save to API & SQLite
     runBackgroundSave(async () => {
       try {
         const res = await fetch('/api/bank-receipts', {
@@ -210,7 +210,7 @@ export function useBankReceipts({
           if (data.success && Array.isArray(data.receipts)) {
             updateReceiptsState(data.receipts);
             try {
-              const txRes = await supabase
+              const txRes = await dbClient
                 .from('manual_transactions')
                 .select('*')
                 .order('date', { ascending: false });
@@ -370,7 +370,7 @@ export function useBankReceipts({
     prevActiveTabRef.current = activeTab;
   }, [activeTab, currentUser?.id, handleSyncReceipts]);
 
-  // Initial background Gmail sync on startup + periodic 2-minute Gmail IMAP poll (works 100% locally even when Web VPS is down)
+  // Initial background Gmail sync on startup + periodic 2-minute Gmail IMAP poll (works standalone locally even when cloud is offline)
   const initialGmailSyncDoneRef = useRef(false);
   useEffect(() => {
     if (!currentUser?.id) return;

@@ -1,0 +1,14 @@
+name = "chamcong"
+main = "src/worker.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./out"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "chamcong-db"
+database_id = "5035f99e-a1cc-4799-be70-0af2044a866d"

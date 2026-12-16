@@ -15,7 +15,7 @@ import {
   Eye,
   EyeOff
 } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import CustomSelect from './CustomSelect';
 
 interface ManageTeachersModalProps {
@@ -76,7 +76,7 @@ export default function ManageTeachersModal({
     setLoading(true);
     setError('');
     try {
-      const { data, error: dbError } = await supabase
+      const { data, error: dbError } = await dbClient
         .from('profiles')
         .select('*');
         

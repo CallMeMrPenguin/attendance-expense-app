@@ -1,6 +1,6 @@
-// Universal Client-Safe Local Client (Safe for browser and SSR)
+// Standard SQLite Client (Browser / Client-side wrapper over /api/db)
+// Works identically against Local SQLite (better-sqlite3) and Cloudflare D1 SQLite.
 
-// Client-side in-flight deduplication & short-lived micro-cache
 const clientQueryCache = new Map<string, { data: any; count?: number; error: any; timestamp: number }>();
 const inFlightRequests = new Map<string, Promise<{ data: any; count?: number; error: any }>>();
 
@@ -36,7 +36,7 @@ interface QueryBuilderState {
   isMaybeSingle?: boolean;
 }
 
-class QueryBuilder {
+class SqliteQueryBuilder {
   private state: QueryBuilderState;
 
   constructor(table: string) {
@@ -152,17 +152,19 @@ class QueryBuilder {
     const cacheKey = `${this.state.table}:${JSON.stringify(opts)}`;
     const now = Date.now();
 
-    // 1. Check client-side micro cache (TTL: 2000ms)
     const cached = clientQueryCache.get(cacheKey);
-    if (cached && (now - cached.timestamp < 2000)) {
+    if (cached && now - cached.timestamp < 2000) {
       return {
-        data: Array.isArray(cached.data) ? [...cached.data] : (cached.data && typeof cached.data === 'object' ? { ...cached.data } : cached.data),
+        data: Array.isArray(cached.data)
+          ? [...cached.data]
+          : cached.data && typeof cached.data === 'object'
+          ? { ...cached.data }
+          : cached.data,
         count: cached.count,
         error: cached.error
       };
     }
 
-    // 2. Check in-flight request deduplication
     if (inFlightRequests.has(cacheKey)) {
       return inFlightRequests.get(cacheKey)!;
     }
@@ -207,7 +209,7 @@ class QueryBuilder {
   }
 }
 
-class UpdateBuilder {
+class SqliteUpdateBuilder {
   private table: string;
   private updates: Record<string, any>;
   private eqMap: Record<string, any> = {};
@@ -240,7 +242,7 @@ class UpdateBuilder {
     return this;
   }
 
-  select(columns: string = '*') {
+  select() {
     return this;
   }
 
@@ -273,7 +275,7 @@ class UpdateBuilder {
   }
 }
 
-class DeleteBuilder {
+class SqliteDeleteBuilder {
   private table: string;
   private eqMap: Record<string, any> = {};
   private inMap: Record<string, any[]> = {};
@@ -304,7 +306,7 @@ class DeleteBuilder {
     return this;
   }
 
-  select(columns: string = '*') {
+  select() {
     return this;
   }
 
@@ -337,14 +339,14 @@ class DeleteBuilder {
   }
 }
 
-class InsertBuilder {
+class SqliteWriteBuilder {
   private promise: Promise<{ data: any; error: any }>;
 
   constructor(execPromise: () => Promise<{ data: any; error: any }>) {
     this.promise = execPromise();
   }
 
-  select(columns: string = '*') {
+  select() {
     return this;
   }
 
@@ -356,34 +358,15 @@ class InsertBuilder {
   }
 }
 
-class UpsertBuilder {
-  private promise: Promise<{ data: any; error: any }>;
-
-  constructor(execPromise: () => Promise<{ data: any; error: any }>) {
-    this.promise = execPromise();
-  }
-
-  select(columns: string = '*') {
-    return this;
-  }
-
-  then<TResult1 = any, TResult2 = never>(
-    onfulfilled?: ((value: { data: any; error: any }) => TResult1 | PromiseLike<TResult1>) | null,
-    onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | null
-  ): Promise<TResult1 | TResult2> {
-    return this.promise.then(onfulfilled, onrejected);
-  }
-}
-
-function createLocalClient() {
+export function createSqliteClient() {
   return {
     from: (table: string) => ({
       select: (columns: string = '*', options?: { count?: 'exact'; head?: boolean }) => {
-        return new QueryBuilder(table).select(columns, options);
+        return new SqliteQueryBuilder(table).select(columns, options);
       },
       insert: (records: any | any[]) => {
         invalidateClientCache(table);
-        return new InsertBuilder(async () => {
+        return new SqliteWriteBuilder(async () => {
           try {
             const res = await fetch('/api/db', {
               method: 'POST',
@@ -398,7 +381,7 @@ function createLocalClient() {
       },
       upsert: (records: any | any[], options?: { onConflict?: string }) => {
         invalidateClientCache(table);
-        return new UpsertBuilder(async () => {
+        return new SqliteWriteBuilder(async () => {
           try {
             const res = await fetch('/api/db', {
               method: 'POST',
@@ -412,10 +395,10 @@ function createLocalClient() {
         });
       },
       update: (updates: Record<string, any>) => {
-        return new UpdateBuilder(table, updates);
+        return new SqliteUpdateBuilder(table, updates);
       },
       delete: () => {
-        return new DeleteBuilder(table);
+        return new SqliteDeleteBuilder(table);
       }
     }),
 
@@ -428,7 +411,7 @@ function createLocalClient() {
               const session = JSON.parse(saved);
               return { data: { session }, error: null };
             }
-          } catch (e) {}
+          } catch {}
         }
         return { data: { session: null }, error: null };
       },
@@ -443,7 +426,7 @@ function createLocalClient() {
                 return { data: { user: session.user }, error: null };
               }
             }
-          } catch (e) {}
+          } catch {}
         }
         return { data: { user: null }, error: null };
       },
@@ -484,7 +467,7 @@ function createLocalClient() {
             if (saved) {
               userId = JSON.parse(saved)?.user?.id || '';
             }
-          } catch (e) {}
+          } catch {}
         }
         if (!userId) return { data: null, error: { message: 'Chưa đăng nhập' } };
 
@@ -500,13 +483,6 @@ function createLocalClient() {
         } catch (err: any) {
           return { data: null, error: { message: err.message } };
         }
-      },
-
-      admin: {
-        createUser: async () => ({ data: null, error: null }),
-        updateUserById: async () => ({ data: null, error: null }),
-        deleteUser: async () => ({ data: { success: true }, error: null }),
-        getUser: async () => ({ data: { user: null }, error: null })
       }
     },
 
@@ -525,5 +501,5 @@ function createLocalClient() {
   };
 }
 
-export const supabase = createLocalClient();
-export const getSupabaseAdmin = () => createLocalClient();
+export const dbClient = createSqliteClient();
+export const sqliteClient = dbClient;

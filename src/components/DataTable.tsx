@@ -38,7 +38,7 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import { trunc1Dec } from '@/lib/utils';
 import { useTheme } from '@/context/ThemeContext';
 import {
@@ -579,21 +579,21 @@ export function DataTable<TData>({
     setPagination(prev => prev.pageSize !== pageSize ? { ...prev, pageSize } : prev);
   }, [pageSize]);
 
-  // Fetch table settings from SQLite/Supabase DB on mount if available
+  // Fetch table settings from SQLite/SQLite DB on mount if available
   useEffect(() => {
     if (!tableId) return;
     let isMounted = true;
     const fetchDbLayout = async () => {
       try {
         const settingId = `tbl_cfg_${tableId}`;
-        const { data: tData } = await (supabase.from('table_settings') as any)
+        const { data: tData } = await (dbClient.from('table_settings') as any)
           .select('layout')
           .eq('id', settingId)
           .maybeSingle();
 
         let rawLayout = tData?.layout;
         if (!rawLayout) {
-          const { data: cData } = await supabase
+          const { data: cData } = await dbClient
             .from('category_budgets')
             .select('note')
             .eq('id', settingId)
@@ -636,12 +636,12 @@ export function DataTable<TData>({
         let tName = teacherName || 'ADMIN';
 
         if (!uId) {
-          const { data: userRes } = await supabase.auth.getUser();
+          const { data: userRes } = await dbClient.auth.getUser();
           uId = userRes.user?.id;
         }
 
         if (uId) {
-          const { error: tsErr } = await (supabase.from('table_settings') as any).upsert({
+          const { error: tsErr } = await (dbClient.from('table_settings') as any).upsert({
             id: settingId,
             table_id: tableId,
             user_id: uId,
@@ -650,7 +650,7 @@ export function DataTable<TData>({
           }, { onConflict: 'id' });
 
           if (tsErr) {
-            await (supabase.from('category_budgets') as any).upsert({
+            await (dbClient.from('category_budgets') as any).upsert({
               id: settingId,
               user_id: uId,
               user_name: tName,
@@ -686,8 +686,8 @@ export function DataTable<TData>({
     setColumnAlignments({});
     if (tableId) {
       const settingId = `tbl_cfg_${tableId}`;
-      supabase.from('table_settings').delete().eq('id', settingId).then(() => {});
-      supabase.from('category_budgets').delete().eq('id', settingId).then(() => {});
+      dbClient.from('table_settings').delete().eq('id', settingId).then(() => {});
+      dbClient.from('category_budgets').delete().eq('id', settingId).then(() => {});
     }
   }, [initialColumnVisibility, tableId]);
 

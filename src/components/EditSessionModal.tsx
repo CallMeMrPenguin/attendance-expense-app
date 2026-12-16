@@ -17,7 +17,7 @@ import {
   UserCheck,
   UserX
 } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import {
   DAYS, 
   getDatesForWeekday,
@@ -757,14 +757,14 @@ export default function EditSessionModal({
     // Background sync to database
     try {
       if (deleteIds.length > 0) {
-        await supabase
+        await dbClient
           .from('sessions')
           .delete()
           .in('id', deleteIds);
       }
 
       if (sanitizedSessions.length > 0) {
-        await supabase
+        await dbClient
           .from('sessions')
           .upsert(sanitizedSessions);
       }
@@ -774,7 +774,7 @@ export default function EditSessionModal({
         onSaveSessionStudentConfigs(assignedTeacherName, meta.updatedStudentConfigs);
       }
 
-      // Persist permanent recurring template in Supabase (honored by all future months)
+      // Persist permanent recurring template in SQLite (honored by all future months)
       if (meta?.updatedTemplates && onSaveScheduleTemplates) {
         await onSaveScheduleTemplates(assignedTeacherName, meta.updatedTemplates, currentUser?.id);
       }
@@ -795,7 +795,7 @@ export default function EditSessionModal({
             if (cfg.checked) checkedDayConfigs.set(day, cfg);
           });
 
-          const { data: futureNew } = await supabase
+          const { data: futureNew } = await dbClient
             .from('sessions')
             .select('*')
             .ilike('job_name', cleanNewName)
@@ -803,7 +803,7 @@ export default function EditSessionModal({
 
           let combinedFutureRows: any[] = Array.isArray(futureNew) ? [...futureNew] : [];
           if (isRenamed && oldName) {
-            const { data: futureOld } = await supabase
+            const { data: futureOld } = await dbClient
               .from('sessions')
               .select('*')
               .ilike('job_name', oldName)
@@ -963,10 +963,10 @@ export default function EditSessionModal({
             }
 
             if (futureDeleteIds.length > 0) {
-              await supabase.from('sessions').delete().in('id', futureDeleteIds);
+              await dbClient.from('sessions').delete().in('id', futureDeleteIds);
             }
             if (futureUpserts.length > 0) {
-              await supabase.from('sessions').upsert(futureUpserts, { onConflict: 'id' });
+              await dbClient.from('sessions').upsert(futureUpserts, { onConflict: 'id' });
             }
           }
         } catch (fErr) {
@@ -1318,7 +1318,7 @@ export default function EditSessionModal({
         };
       }
 
-      // Prepare permanent recurring template (stored in Supabase table_settings)
+      // Prepare permanent recurring template (stored in SQLite table_settings)
       let updatedTemplates: Record<string, any> | null = null;
       if (onSaveScheduleTemplates && cleanNewName) {
         const tplCopy: Record<string, any> = { ...(scheduleTemplates || {}) };
@@ -1414,7 +1414,7 @@ export default function EditSessionModal({
         if (onDeleteSingleSession && session.id) {
           await onDeleteSingleSession(session.id);
         } else if (session.id) {
-          const { error: delErr } = await supabase
+          const { error: delErr } = await dbClient
             .from('sessions')
             .delete()
             .eq('id', session.id);
@@ -1429,7 +1429,7 @@ export default function EditSessionModal({
             .filter((s) => s.id)
             .map((s) => s.id as string);
           if (checkedIds.length === 0 && session.id) checkedIds = [session.id];
-          const { error: delErr } = await supabase
+          const { error: delErr } = await dbClient
             .from('sessions')
             .delete()
             .in('id', checkedIds);
@@ -1440,7 +1440,7 @@ export default function EditSessionModal({
         if (onDeleteSchedule && jobName) {
           await onDeleteSchedule(jobName, 'all');
         } else {
-          const { error: delErr } = await supabase
+          const { error: delErr } = await dbClient
             .from('sessions')
             .delete()
             .ilike('job_name', jobName);

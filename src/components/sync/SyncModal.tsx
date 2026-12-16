@@ -170,7 +170,7 @@ export function SyncModal({
             <ArrowLeftRight className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             <div>
               <h2 className="text-base font-semibold text-zinc-900 dark:text-white">Đồng bộ hai chiều</h2>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Local — Web Server (VPS)</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Local — Cloudflare (D1 SQLite)</p>
             </div>
           </div>
           <button
@@ -247,7 +247,7 @@ export function SyncModal({
             <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.15]">
               <div className="flex items-center gap-2 mb-3 text-zinc-800 dark:text-zinc-200 font-semibold text-xs">
                 <Server className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <span>Đám mây (VPS)</span>
+                <span>Đám mây (Cloudflare D1)</span>
               </div>
               <div className="space-y-1 text-xs text-zinc-600 dark:text-zinc-400">
                 <div className="flex justify-between py-1">
@@ -283,7 +283,7 @@ export function SyncModal({
                 type="text"
                 value={editingUrl}
                 onChange={(e) => setEditingUrl(e.target.value)}
-                placeholder="https://chamcong.upkidscentermanager.io.vn"
+                placeholder="https://chamcong.buiduchung2004.workers.dev"
                 className="flex-1 px-3 py-2 bg-white dark:bg-[#09090b] border border-zinc-200 dark:border-white/[0.22] rounded-xl text-zinc-900 dark:text-white text-xs font-mono focus:outline-none focus:border-indigo-500"
               />
               <button

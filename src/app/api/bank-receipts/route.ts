@@ -1,21 +1,21 @@
 import { NextResponse } from 'next/server';
-import { getSupabaseAdmin } from '@/lib/supabase-server';
+import { getSqliteServer } from '@/lib/sqlite-server';
 import { BankReceipt, ReceiptRule, isDefaultTransferDetails } from '@/lib/imap-service';
 
 export async function GET() {
   try {
-    const supabaseAdmin = getSupabaseAdmin();
+    const sqliteServer = getSqliteServer();
     
     let receipts: BankReceipt[] = [];
     let rules: ReceiptRule[] = [];
 
     try {
       const [receiptsRes, rulesRes] = await Promise.all([
-        supabaseAdmin
+        sqliteServer
           .from('bank_receipts')
           .select('*')
           .order('trans_date', { ascending: false }),
-        supabaseAdmin
+        sqliteServer
           .from('receipt_rules')
           .select('*')
           .order('created_at', { ascending: false })
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: 'Missing required parameters' }, { status: 400 });
     }
 
-    const supabaseAdmin = getSupabaseAdmin();
+    const sqliteServer = getSqliteServer();
 
     if (unclassify) {
       const rawId = String(receiptId).replace(/^tx-receipt-/, '').replace(/^(vcb-)+/, '');
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
       ];
 
       try {
-        await (supabaseAdmin
+        await (sqliteServer
           .from('bank_receipts') as any)
           .update({
             status: 'unclassified',
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
           })
           .in('id', possibleIds);
 
-        await supabaseAdmin
+        await sqliteServer
           .from('manual_transactions')
           .delete()
           .in('id', possibleIds);
@@ -80,7 +80,7 @@ export async function POST(req: Request) {
 
       let finalReceipts: BankReceipt[] = [];
       try {
-        const { data } = await supabaseAdmin
+        const { data } = await sqliteServer
           .from('bank_receipts')
           .select('*')
           .order('trans_date', { ascending: false });
@@ -102,7 +102,7 @@ export async function POST(req: Request) {
     // 1. Fetch targeted receipt from DB
     let receipt: BankReceipt | undefined;
     try {
-      const { data } = await supabaseAdmin
+      const { data } = await sqliteServer
         .from('bank_receipts')
         .select('*')
         .eq('id', receiptId)
@@ -129,7 +129,7 @@ export async function POST(req: Request) {
 
     try {
       const { trans_time, ...receiptPayload } = updatedReceipt;
-      await supabaseAdmin
+      await sqliteServer
         .from('bank_receipts')
         .upsert(receiptPayload as any, { onConflict: 'id' });
     } catch (e) {}
@@ -155,11 +155,11 @@ export async function POST(req: Request) {
     };
 
     try {
-      const { error } = await supabaseAdmin.from('manual_transactions').upsert(txRecord as any, { onConflict: 'id' });
+      const { error } = await sqliteServer.from('manual_transactions').upsert(txRecord as any, { onConflict: 'id' });
       if (error) {
         const { user_name, ...fallbackTx } = txRecord as any;
         fallbackTx.teacher_name = user_name;
-        await supabaseAdmin.from('manual_transactions').upsert(fallbackTx as any, { onConflict: 'id' });
+        await sqliteServer.from('manual_transactions').upsert(fallbackTx as any, { onConflict: 'id' });
       }
     } catch (e) {}
 
@@ -172,7 +172,7 @@ export async function POST(req: Request) {
         const dAcc = String(receipt.debit_account || '');
         const isTrang = sName.includes('PHAM THI THU TRANG') || sName.includes('THU TRANG') || dAcc.includes('9981397845');
 
-        const { data: candidates } = await supabaseAdmin
+        const { data: candidates } = await sqliteServer
           .from('bank_receipts')
           .select('id, trans_date, remitter_name, sender_name, debit_account, status')
           .gte('trans_date', monthStart)
@@ -188,7 +188,7 @@ export async function POST(req: Request) {
 
         const unclassIds = matchingPrior.map((r: any) => r.id);
         if (unclassIds.length > 0) {
-          await (supabaseAdmin.from('bank_receipts') as any)
+          await (sqliteServer.from('bank_receipts') as any)
             .update({
               status: 'unclassified',
               type: null,
@@ -203,7 +203,7 @@ export async function POST(req: Request) {
             allTxIdsToDelete.push(id, raw, `vcb-${raw}`, `tx-receipt-${id}`, `tx-receipt-vcb-${raw}`);
           });
 
-          await supabaseAdmin
+          await sqliteServer
             .from('manual_transactions')
             .delete()
             .in('id', allTxIdsToDelete);
@@ -227,13 +227,13 @@ export async function POST(req: Request) {
         target_category: category
       };
       try {
-        await supabaseAdmin.from('receipt_rules').upsert(ruleRecord as any, { onConflict: 'id' });
+        await sqliteServer.from('receipt_rules').upsert(ruleRecord as any, { onConflict: 'id' });
       } catch (e) {}
 
       // 5. Retroactively classify all unclassified receipts matching this rule!
       let dbUnclassified: BankReceipt[] = [];
       try {
-        const { data } = await supabaseAdmin
+        const { data } = await sqliteServer
           .from('bank_receipts')
           .select('*')
           .eq('status', 'unclassified');
@@ -261,7 +261,7 @@ export async function POST(req: Request) {
 
           try {
             const { trans_time, ...unRecPayload } = classifiedUnRec;
-            await supabaseAdmin
+            await sqliteServer
               .from('bank_receipts')
               .upsert(unRecPayload as any, { onConflict: 'id' });
 
@@ -276,7 +276,7 @@ export async function POST(req: Request) {
               category,
               date: unRec.trans_date || new Date().toISOString().split('T')[0]
             };
-            await supabaseAdmin.from('manual_transactions').upsert(retroTx as any, { onConflict: 'id' });
+            await sqliteServer.from('manual_transactions').upsert(retroTx as any, { onConflict: 'id' });
           } catch (e) {}
         }
       }
@@ -284,7 +284,7 @@ export async function POST(req: Request) {
 
     let finalReceipts: BankReceipt[] = [];
     try {
-      const { data } = await supabaseAdmin
+      const { data } = await sqliteServer
         .from('bank_receipts')
         .select('*')
         .order('trans_date', { ascending: false });

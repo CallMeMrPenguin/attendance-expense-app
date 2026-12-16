@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-cf/
 /out/
 
 # production
@@ -45,16 +46,15 @@ data/*.db-wal
 data/*.db-shm
 data/*.db-journal
 
+# cloudflare wrangler & local secrets
+.wrangler/
+.dev.vars
+
 # python cache
 __pycache__/
 *.py[cod]
 
-# sensitive vps credentials & local deployment notes
-vps_config.json
-THONG_TIN_TRIEN_KHAI_VPS.txt
-HUONG_DAN_TAI_SU_DUNG_VPS.md
-*vps*.json
-*vps*.txt
+# local runtime files & tokens
 *.bat
 !start.bat
 cloudflared_token.txt

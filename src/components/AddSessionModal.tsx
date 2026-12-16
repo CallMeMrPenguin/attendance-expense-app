@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Calendar, Plus, Clock, Loader2, AlertTriangle, Users, Sparkles, CheckCircle2, RotateCcw } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import {
   DAYS,
   getDatesForWeekday,
@@ -392,7 +392,7 @@ export default function AddSessionModal({
     setError('');
     try {
       const sanitized = candidatesToInsert.map(sanitizeSessionPayload);
-      const { error: insertError } = await supabase
+      const { error: insertError } = await dbClient
         .from('sessions')
         .insert(sanitized);
 
@@ -544,7 +544,7 @@ export default function AddSessionModal({
         });
       }
 
-      // Save class student configuration to Supabase
+      // Save class student configuration to SQLite
       if (onSaveSessionStudentConfigs && studentName.trim()) {
         const classKey = `class_${cleanString(studentName.trim())}`;
         const updatedConfigs = {

@@ -1,10 +1,12 @@
-import { 
-  queryTable, 
-  insertTable, 
-  upsertTable, 
-  updateTable, 
-  deleteTable, 
-  getDb 
+// Server-side SQLite Query Builder (wraps local better-sqlite3 in src/lib/db.ts)
+import {
+  queryTable,
+  insertTable,
+  upsertTable,
+  updateTable,
+  deleteTable,
+  getDb,
+  hashPassword
 } from '@/lib/db';
 
 interface QueryBuilderState {
@@ -187,7 +189,7 @@ class ServerUpdateBuilder {
     return this;
   }
 
-  select(columns: string = '*') {
+  select() {
     return this;
   }
 
@@ -245,7 +247,7 @@ class ServerDeleteBuilder {
     return this;
   }
 
-  select(columns: string = '*') {
+  select() {
     return this;
   }
 
@@ -272,14 +274,14 @@ class ServerDeleteBuilder {
   }
 }
 
-class ServerInsertBuilder {
+class ServerWriteBuilder {
   private promise: Promise<{ data: any; error: { message: string; code?: string } | null }>;
 
   constructor(execPromise: () => Promise<{ data: any; error: { message: string; code?: string } | null }>) {
     this.promise = execPromise();
   }
 
-  select(columns: string = '*') {
+  select() {
     return this;
   }
 
@@ -291,33 +293,14 @@ class ServerInsertBuilder {
   }
 }
 
-class ServerUpsertBuilder {
-  private promise: Promise<{ data: any; error: { message: string; code?: string } | null }>;
-
-  constructor(execPromise: () => Promise<{ data: any; error: { message: string; code?: string } | null }>) {
-    this.promise = execPromise();
-  }
-
-  select(columns: string = '*') {
-    return this;
-  }
-
-  then<TResult1 = any, TResult2 = never>(
-    onfulfilled?: ((value: { data: any; error: { message: string; code?: string } | null }) => TResult1 | PromiseLike<TResult1>) | null,
-    onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | null
-  ): Promise<TResult1 | TResult2> {
-    return this.promise.then(onfulfilled, onrejected);
-  }
-}
-
-export function createServerLocalClient() {
+export function createSqliteServerClient() {
   return {
     from: (table: string) => ({
       select: (columns: string = '*', options?: { count?: 'exact'; head?: boolean }) => {
         return new ServerQueryBuilder(table).select(columns, options);
       },
       insert: (records: any | any[]) => {
-        return new ServerInsertBuilder(async () => {
+        return new ServerWriteBuilder(async () => {
           try {
             return insertTable(table, records);
           } catch (err: any) {
@@ -326,7 +309,7 @@ export function createServerLocalClient() {
         });
       },
       upsert: (records: any | any[], options?: { onConflict?: string }) => {
-        return new ServerUpsertBuilder(async () => {
+        return new ServerWriteBuilder(async () => {
           try {
             return upsertTable(table, records, options?.onConflict);
           } catch (err: any) {
@@ -353,7 +336,7 @@ export function createServerLocalClient() {
             candidateId = cleanToken.replace(/^local_token_/, '').split('_')[0];
           }
           const profile = db.prepare(`
-            SELECT * FROM profiles 
+            SELECT * FROM profiles
             WHERE id = ? OR id = ? OR username = ? OR email = ?
             LIMIT 1
           `).get(cleanToken, candidateId, cleanToken, cleanToken) as any;
@@ -370,7 +353,7 @@ export function createServerLocalClient() {
             };
             return { data: { user }, error: null };
           }
-        } catch (e) {}
+        } catch {}
         return { data: { user: null }, error: null };
       },
 
@@ -382,11 +365,12 @@ export function createServerLocalClient() {
             const username = user_metadata?.username || email.split('@')[0];
             const teacher_name = user_metadata?.teacher_name || user_metadata?.user_name || username;
             const role = user_metadata?.role || 'user';
+            const hashed = hashPassword(password || '123456');
 
             db.prepare(`
               INSERT OR REPLACE INTO profiles (id, username, user_name, teacher_name, role, email, password)
               VALUES (?, ?, ?, ?, ?, ?, ?)
-            `).run(id, username, teacher_name, teacher_name, role, email, password || '123456');
+            `).run(id, username, teacher_name, teacher_name, role, email, hashed);
 
             db.prepare(`INSERT OR IGNORE INTO teachers (name) VALUES (?)`).run(teacher_name);
 
@@ -394,47 +378,11 @@ export function createServerLocalClient() {
           } catch (err: any) {
             return { data: null, error: { message: err.message, code: 'SQLITE_ERROR' } };
           }
-        },
-
-        updateUserById: async (userId: string, updates: any) => {
-          try {
-            const db = getDb();
-            if (updates.password) {
-              db.prepare(`UPDATE profiles SET password = ? WHERE id = ?`).run(updates.password, userId);
-            }
-            if (updates.user_metadata) {
-              const meta = updates.user_metadata;
-              const teacher_name = meta.teacher_name || meta.user_name;
-              if (teacher_name) {
-                db.prepare(`UPDATE profiles SET teacher_name = ?, user_name = ? WHERE id = ?`).run(teacher_name, teacher_name, userId);
-              }
-              if (meta.role) {
-                db.prepare(`UPDATE profiles SET role = ? WHERE id = ?`).run(meta.role, userId);
-              }
-            }
-            return { data: { user: { id: userId } }, error: null };
-          } catch (err: any) {
-            return { data: null, error: { message: err.message, code: 'SQLITE_ERROR' } };
-          }
-        },
-
-        deleteUser: async (userId: string) => {
-          try {
-            const db = getDb();
-            db.prepare(`DELETE FROM profiles WHERE id = ?`).run(userId);
-            return { data: { success: true }, error: null };
-          } catch (err: any) {
-            return { data: null, error: { message: err.message, code: 'SQLITE_ERROR' } };
-          }
-        },
-
-        getUser: async (token: string) => {
-          return createServerLocalClient().auth.getUser(token);
         }
       }
     }
   };
 }
 
-export const getSupabaseAdmin = () => createServerLocalClient();
-export const supabaseAdmin = createServerLocalClient();
+export const getSqliteServer = () => createSqliteServerClient();
+export const sqliteServer = createSqliteServerClient();

@@ -13,7 +13,7 @@ import {
   Sun,
   Moon
 } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import { useTheme } from '@/context/ThemeContext';
 
 export default function LoginPage() {
@@ -70,7 +70,7 @@ export default function LoginPage() {
 
       if (syncedEmail) {
         // Auth is synced on server, now sign in client-side using the resolved email
-        const result = await supabase.auth.signInWithPassword({
+        const result = await dbClient.auth.signInWithPassword({
           email: syncedEmail,
           password: password,
         });
@@ -81,7 +81,7 @@ export default function LoginPage() {
         if (!cleanInput.includes('@')) {
           let resolvedEmail = null;
           try {
-            const { data, error: rpcError } = await supabase.rpc('resolve_username_email', { p_username: cleanInput });
+            const { data, error: rpcError } = await dbClient.rpc('resolve_username_email', { p_username: cleanInput });
             if (!rpcError && data) {
               resolvedEmail = data;
             }
@@ -91,7 +91,7 @@ export default function LoginPage() {
 
           if (!resolvedEmail) {
             try {
-              const { data: matchedProfile } = await supabase
+              const { data: matchedProfile } = await dbClient
                 .from('profiles')
                 .select('email')
                 .eq('username', cleanInput)
@@ -111,7 +111,7 @@ export default function LoginPage() {
           }
         }
 
-        const result = await supabase.auth.signInWithPassword({
+        const result = await dbClient.auth.signInWithPassword({
           email: loginEmail,
           password: password,
         });
@@ -121,7 +121,7 @@ export default function LoginPage() {
         } else {
           authError = result.error;
           if (!cleanInput.includes('@') && loginEmail.endsWith('@giasupro.com')) {
-            const secondResult = await supabase.auth.signInWithPassword({
+            const secondResult = await dbClient.auth.signInWithPassword({
               email: `${cleanInput}@gmail.com`,
               password: password,
             });
@@ -146,7 +146,7 @@ export default function LoginPage() {
       }
 
       // 3. Auth succeeded - read the profile (session is active, RLS passes)
-      const { data: userProfile } = await supabase
+      const { data: userProfile } = await dbClient
         .from('profiles')
         .select('*')
         .eq('id', authData.user.id)

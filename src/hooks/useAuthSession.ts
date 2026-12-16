@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import { UserProfile } from '@/types/auth';
 import { useToast } from '@/context/ToastContext';
 
@@ -74,9 +74,9 @@ export function useAuthSession() {
         let profile: any = null;
         let userToken = '';
 
-        const { data: { session } } = await supabase.auth.getSession();
+        const { data: { session } } = await dbClient.auth.getSession();
         if (session) {
-          const { data: p } = await supabase
+          const { data: p } = await dbClient
             .from('profiles')
             .select('*')
             .eq('id', session.user.id)
@@ -88,7 +88,7 @@ export function useAuthSession() {
         }
 
         if (!profile) {
-          const { data: adminProf } = await supabase
+          const { data: adminProf } = await dbClient
             .from('profiles')
             .select('*')
             .eq('username', 'buiduchung2004')
@@ -98,7 +98,7 @@ export function useAuthSession() {
             profile = adminProf;
             userToken = `local_token_${adminProf.id}_auto`;
           } else {
-            const { data: anyProf } = await supabase
+            const { data: anyProf } = await dbClient
               .from('profiles')
               .select('*')
               .order('role', { ascending: true })

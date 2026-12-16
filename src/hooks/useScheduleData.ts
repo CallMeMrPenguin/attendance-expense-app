@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { supabase } from '@/lib/supabase';
+import { dbClient } from '@/lib/sqlite-client';
 import { Session, formatCleanTimeString, getDatesForWeekday, getPrevMonthStr } from '@/lib/utils';
 import { cleanString } from '@/lib/constants/categories';
 import { UserProfile } from '@/types/auth';
@@ -54,7 +54,7 @@ export function useScheduleData({
       return;
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await dbClient
       .from('teachers')
       .select('name')
       .neq('name', 'Giáo Viên 1')
@@ -66,7 +66,7 @@ export function useScheduleData({
     }
 
     if (list.length === 0) {
-      const { data: profileData } = await supabase
+      const { data: profileData } = await dbClient
         .from('profiles')
         .select('*');
       if (profileData) {
@@ -125,7 +125,7 @@ export function useScheduleData({
 
     if (idsToUpdate.length > 0) {
       try {
-        await supabase
+        await dbClient
           .from('sessions')
           .update({ status: 'Đã làm' })
           .in('id', idsToUpdate);
@@ -198,7 +198,7 @@ export function useScheduleData({
     try {
       const key = getSessionStudentConfigsKey(teacherName);
       // Check table_settings first
-      const { data: tsData } = await supabase
+      const { data: tsData } = await dbClient
         .from('table_settings')
         .select('setting_value')
         .eq('id', key)
@@ -209,7 +209,7 @@ export function useScheduleData({
       }
 
       // Fallback to category_budgets
-      const { data } = await supabase
+      const { data } = await dbClient
         .from('category_budgets')
         .select('note')
         .eq('id', key)
@@ -235,7 +235,7 @@ export function useScheduleData({
       const nowStr = new Date().toISOString();
 
       // Save to table_settings
-      await (supabase.from('table_settings') as any).upsert({
+      await (dbClient.from('table_settings') as any).upsert({
         id: key,
         table_id: 'sessions',
         user_id: uId,
@@ -256,7 +256,7 @@ export function useScheduleData({
         note: jsonStr,
         updated_at: nowStr
       };
-      await (supabase.from('category_budgets') as any).upsert(record, { onConflict: 'id' });
+      await (dbClient.from('category_budgets') as any).upsert(record, { onConflict: 'id' });
     } catch (err) {
       console.error('Error saving session student configs:', err);
     }
@@ -269,7 +269,7 @@ export function useScheduleData({
     try {
       const key = getScheduleExclusionsKey(teacherName);
       // Check table_settings first
-      const { data: tsData } = await supabase
+      const { data: tsData } = await dbClient
         .from('table_settings')
         .select('setting_value')
         .eq('id', key)
@@ -280,7 +280,7 @@ export function useScheduleData({
       }
 
       // Fallback to category_budgets
-      const { data } = await supabase
+      const { data } = await dbClient
         .from('category_budgets')
         .select('note')
         .eq('id', key)
@@ -304,7 +304,7 @@ export function useScheduleData({
       const nowStr = new Date().toISOString();
 
       // Save to table_settings
-      await (supabase.from('table_settings') as any).upsert({
+      await (dbClient.from('table_settings') as any).upsert({
         id: key,
         table_id: 'schedule_exclusions',
         user_id: uId,
@@ -325,7 +325,7 @@ export function useScheduleData({
         note: jsonStr,
         updated_at: nowStr
       };
-      await (supabase.from('category_budgets') as any).upsert(record, { onConflict: 'id' });
+      await (dbClient.from('category_budgets') as any).upsert(record, { onConflict: 'id' });
     } catch (err) {
       console.error('Error saving schedule exclusions:', err);
     }
@@ -337,7 +337,7 @@ export function useScheduleData({
     if (!teacherName) return {};
     try {
       const key = getScheduleTemplatesKey(teacherName);
-      const { data: tsData } = await supabase
+      const { data: tsData } = await dbClient
         .from('table_settings')
         .select('setting_value')
         .eq('id', key)
@@ -347,7 +347,7 @@ export function useScheduleData({
         if (parsed && typeof parsed === 'object') return parsed;
       }
 
-      const { data } = await supabase
+      const { data } = await dbClient
         .from('category_budgets')
         .select('note')
         .eq('id', key)
@@ -372,7 +372,7 @@ export function useScheduleData({
       const jsonStr = JSON.stringify(templates);
       const nowStr = new Date().toISOString();
 
-      await (supabase.from('table_settings') as any).upsert({
+      await (dbClient.from('table_settings') as any).upsert({
         id: key,
         table_id: 'schedule_templates',
         user_id: uId,
@@ -381,7 +381,7 @@ export function useScheduleData({
         updated_at: nowStr
       }, { onConflict: 'id' });
 
-      await (supabase.from('category_budgets') as any).upsert({
+      await (dbClient.from('category_budgets') as any).upsert({
         id: key,
         user_id: uId,
         user_name: teacherName,
@@ -428,7 +428,7 @@ export function useScheduleData({
         }
       });
 
-      const { data: priorSessions, error: priorErr } = await supabase
+      const { data: priorSessions, error: priorErr } = await dbClient
         .from('sessions')
         .select('*')
         .ilike('user_name', teacherName)
@@ -632,7 +632,7 @@ export function useScheduleData({
       if (staleAutoIdsToDelete.length > 0) {
         cleanedCurrentMonthData = currentMonthData.filter((s: any) => !staleAutoIdsToDelete.includes(String(s.id || '')));
         try {
-          await supabase.from('sessions').delete().in('id', staleAutoIdsToDelete);
+          await dbClient.from('sessions').delete().in('id', staleAutoIdsToDelete);
         } catch (e) { }
       }
 
@@ -724,12 +724,12 @@ export function useScheduleData({
 
       if (newCandidates.length === 0) return cleanedCurrentMonthData;
 
-      let { data: insertedData, error: insertErr } = await (supabase.from('sessions') as any)
+      let { data: insertedData, error: insertErr } = await (dbClient.from('sessions') as any)
         .upsert(newCandidates, { onConflict: 'id' });
 
       if (insertErr) {
         const cleanCandidates = newCandidates.map(({ student_name, teacher_name, category, ...rest }: any) => rest);
-        const retryRes = await (supabase.from('sessions') as any).upsert(cleanCandidates, { onConflict: 'id' });
+        const retryRes = await (dbClient.from('sessions') as any).upsert(cleanCandidates, { onConflict: 'id' });
         insertedData = retryRes.data;
         insertErr = retryRes.error;
       }
@@ -785,7 +785,7 @@ export function useScheduleData({
         // Parallel fetch configs, current month sessions, and exclusions concurrently
         const [fetchedConfigs, monthRes, exclusions] = await Promise.all([
           fetchSessionStudentConfigs(activeTeacherName),
-          supabase
+          dbClient
             .from('sessions')
             .select('*')
             .eq('user_name', activeTeacherName)
@@ -801,7 +801,7 @@ export function useScheduleData({
 
         let data = monthRes.data;
         if (!data || data.length === 0) {
-          const res2 = await supabase
+          const res2 = await dbClient
             .from('sessions')
             .select('*')
             .eq('teacher_name', activeTeacherName)
@@ -824,7 +824,7 @@ export function useScheduleData({
         const selectedList = chartSelectedMonths.length > 0 ? chartSelectedMonths : [selectedMonth];
         const priorList = selectedList.map(m => getPrevMonthStr(m));
         const monthsToFetch = Array.from(new Set([...selectedList, ...priorList]));
-        const { data, error } = await supabase
+        const { data, error } = await dbClient
           .from('sessions')
           .select('*')
           .in('month_year', monthsToFetch);
@@ -929,10 +929,10 @@ export function useScheduleData({
 
     // Run trash save and database deletion in the background
     try {
-      await (supabase.from('trash_items') as any).upsert([trashRecord], { onConflict: 'id' });
+      await (dbClient.from('trash_items') as any).upsert([trashRecord], { onConflict: 'id' });
 
       if (scope === 'month') {
-        await supabase
+        await dbClient
           .from('sessions')
           .delete()
           .or(`user_name.eq.${activeTeacherName},teacher_name.eq.${activeTeacherName}`)
@@ -948,7 +948,7 @@ export function useScheduleData({
 
         showToast(`Đã chuyển lịch "${cleanName}" (${selectedMonth}) vào Thùng rác (lưu trữ 30 ngày)!`, 'success');
       } else {
-        await supabase
+        await dbClient
           .from('sessions')
           .delete()
           .or(`user_name.eq.${activeTeacherName},teacher_name.eq.${activeTeacherName}`)
@@ -1001,11 +1001,11 @@ export function useScheduleData({
         expires_at: expires.toISOString(),
         updated_at: now.toISOString()
       };
-      (supabase.from('trash_items') as any).upsert([trashRecord], { onConflict: 'id' }).catch(() => { });
+      (dbClient.from('trash_items') as any).upsert([trashRecord], { onConflict: 'id' }).catch(() => { });
     }
 
     try {
-      await supabase.from('sessions').delete().eq('id', sessionId);
+      await dbClient.from('sessions').delete().eq('id', sessionId);
       showToast('Đã chuyển ca dạy vào Thùng rác (lưu trữ 30 ngày)!', 'success');
       fetchSessions(true);
     } catch (err: any) {
@@ -1118,7 +1118,7 @@ export function useScheduleData({
 
     try {
       // 2. Update database sessions for this teacher
-      await supabase
+      await dbClient
         .from('sessions')
         .update({ job_name: cleanNew, student_name: cleanNew })
         .or(`user_name.eq.${activeTeacherName},teacher_name.eq.${activeTeacherName}`)

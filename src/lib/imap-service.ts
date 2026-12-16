@@ -1,6 +1,6 @@
 import { ImapFlow } from 'imapflow';
 import { simpleParser } from 'mailparser';
-import { getSupabaseAdmin } from '@/lib/supabase-server';
+import { getSqliteServer } from '@/lib/sqlite-server';
 import { getDb } from '@/lib/db';
 
 export interface BankReceipt {
@@ -301,7 +301,7 @@ async function executeSyncBankReceipts(clientKeywords?: Record<string, string>, 
     logger: false
   });
 
-  const clientAdmin = getSupabaseAdmin();
+  const clientAdmin = getSqliteServer();
   let existingMap = new Map<string, BankReceipt>();
   let ruleList: ReceiptRule[] = [];
   let categoryBudgetsList: any[] = [];
@@ -318,7 +318,7 @@ async function executeSyncBankReceipts(clientKeywords?: Record<string, string>, 
     } catch (e) { }
   }
 
-  // 1. Fetch existing receipts, rules, and category budgets from Supabase DB FIRST
+  // 1. Fetch existing receipts, rules, and category budgets from SQLite DB FIRST
   try {
     const [receiptsRes, rulesRes, budgetsRes] = await Promise.all([
       clientAdmin.from('bank_receipts').select('*').order('trans_date', { ascending: false }),
@@ -404,7 +404,7 @@ async function executeSyncBankReceipts(clientKeywords?: Record<string, string>, 
 
     // Keep existing unclassified receipts unclassified so user unclassify action is preserved
   } catch (e) {
-    console.error('[IMAP Sync] Error loading metadata from Supabase DB:', e);
+    console.error('[IMAP Sync] Error loading metadata from SQLite DB:', e);
   }
 
   // 2. Fetch new emails from Gmail IMAP for current month (with 45s timeout safeguard)
@@ -600,7 +600,7 @@ async function executeSyncBankReceipts(clientKeywords?: Record<string, string>, 
           try {
             const receiptPayload = targetUserId ? { ...newReceipt, user_id: targetUserId } : newReceipt;
             const { error: dbErr } = await clientAdmin.from('bank_receipts').upsert(receiptPayload as any, { onConflict: 'id' });
-            if (dbErr) console.error('[Supabase bank_receipts upsert error]', dbErr.message);
+            if (dbErr) console.error('[SQLite bank_receipts upsert error]', dbErr.message);
 
             if (status === 'classified' && matchedType && matchedCategory && targetUserId) {
               const txRecord = {

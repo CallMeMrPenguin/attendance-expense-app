@@ -251,7 +251,7 @@ export default function DashboardTab({
     }
   }, [viewMode, selectedYears, chartSelectedMonths, chartYear, manualTransactions, sessions, getMonthlyIncome, getMonthlyExpense, getWeeklyIncome, getWeeklyExpense]);
 
-  // Donut Chart Expense Categories list (synced with Supabase & transactions)
+  // Donut Chart Expense Categories list (synced with SQLite & transactions)
   const expenseCatsList = useMemo(() => {
     const cats = new Set<string>();
     if (categoryTypes) {
@@ -295,7 +295,7 @@ export default function DashboardTab({
       };
     });
 
-  // Donut Chart Income Categories list (synced with Supabase & transactions)
+  // Donut Chart Income Categories list (synced with SQLite & transactions)
   const incomeCatsList = useMemo(() => {
     const cats = new Set<string>();
     if (categoryTypes) {

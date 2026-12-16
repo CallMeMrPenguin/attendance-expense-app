@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSupabaseAdmin } from '@/lib/supabase-server';
+import { getSqliteServer } from '@/lib/sqlite-server';
 import { getDb, getCachedStatement, hashPassword, deleteTable, invalidateTableCache } from '@/lib/db';
 
 // Helper to normalize username from teacher name
@@ -45,7 +45,7 @@ async function verifyAdmin(request: NextRequest) {
     return { error: 'Access denied: Admin role required', status: 403 };
   }
 
-  const adminClient = getSupabaseAdmin();
+  const adminClient = getSqliteServer();
   return { user: profile, adminClient, userClient: adminClient };
 }
 
