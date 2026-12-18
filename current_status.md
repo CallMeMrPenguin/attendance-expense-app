@@ -1,6 +1,6 @@
 # Current Status - CHẤM CÔNG (`attendance-expense-app`)
 
-- **Last Updated**: 2026-12-16
+- **Last Updated**: 2026-12-18
 - **Status**: Active (runs daily locally at Windows Startup on port `9000` and live on Cloudflare Workers + D1)
 - **Primary Stack**: Next.js `16.2.10`, React `19.2.4`, TypeScript `5`, Tailwind CSS `4`, `framer-motion`, `better-sqlite3` (WAL mode, `data/local.db`), Cloudflare Worker (`src/worker.ts`) + D1 SQLite (`chamcong-db`), `imapflow` + `mailparser` (Gmail IMAP), `@tanstack/react-table` v8, `@dnd-kit`, `lucide-react`, Material Symbols, `exceljs`, `xlsx`, `jspdf`
 - **Launch / Port**: `py start.py` (supports `--background` for Windows Startup) -> `http://localhost:9000`
@@ -90,6 +90,7 @@ Personal tutoring attendance, recurring weekly/monthly schedule management, tuit
 - Optional: remove remaining non-VPS stale files (`new_session_default_rules.md`, `RULE.md`, empty `CLAUDE.md`) once approved.
 
 ## 7. Recent Change Log
+- 2026-12-18: Enabled shared `info-extraction` skill in `.agents/skills.json` and `AGENTS.md` (paired with universal `.agents/rules/file-size-limits.md`).
 - 2026-12-16: Replaced floating-card sidebar with Center Manager-style docked flex sidebar (`w-56` <-> `w-16`), hover-reveal floating edge chevron toggle, and `framer-motion` macOS vertical `Dock` magnification (`src/components/ui/dock.tsx`, `src/components/Sidebar.tsx`, `src/app/page.tsx`, `src/components/layout/AppModals.tsx`); hardened `start.py` and `deploy_cloudflare.py` so `CLOUDFLARE_EXPORT=1` static exports never break local `.next` `/api/*` routes; redeployed live to Cloudflare and restarted local server on port `9000`.
 - 2026-12-16 (`da1a6e6`): Fixed real login/logout flow (`useAuthSession.ts`, `src/app/login/page.tsx`, `src/app/page.tsx`): localhost auto-signs in unless user explicitly clicks `Đăng xuất`, clicking `Đăng xuất` cleanly signs out to `/login` for account switching, public Cloudflare requires one-time sign-in per browser, removed leftover forced-dark theme override, and normalized Sidebar admin display name to `Hùng`.
 - 2026-12-16 (`9913f74`): Updated Schedule Excel export to omit the `Học sinh` column by default (with split-button opt-in checkbox in `ScheduleTab.tsx`), highlight entire cancelled (`Hủy`) rows in red with full-row strikethrough, fixed `next.config.ts` static export `distDir: "out"` so fresh assets upload cleanly to Cloudflare without touching local `.next/`, and re-deployed to `https://chamcong.buiduchung2004.workers.dev`.

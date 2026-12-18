@@ -33,7 +33,7 @@ Personal tutoring attendance, recurring schedule, tuition/cash-flow, savings fun
 - Root ops & schema — `start.py`, `start.bat`, `deploy_cloudflare.py`, `wrangler.toml`, `schema.sql` (standard SQLite DDL compatible with both local SQLite and Cloudflare D1).
 
 ## 3. Skill & Rule Governance
-- **Allowed (General)**: `project-architect`, `folder-organizer`, `code-review`, `simplify-code`, `perf-opt`, `security-audit`, `diff-review`
+- **Allowed (General)**: `project-architect`, `folder-organizer`, `info-extraction`, `code-review`, `simplify-code`, `perf-opt`, `security-audit`, `diff-review`
 - **Allowed (Stack / Domain)**: `ui-standards`, `cf-worker-d1`, `react-patterns`, `react-perf`, `react-transitions`, `web-ui-audit`
 - **Disallowed**: `postgres-sql` (app uses standard SQLite locally and Cloudflare D1 SQLite in production), `vercel-deploy` (deploys to Cloudflare Workers + D1), `playwright-tool`, `scroll-landing`, `humanize-prose`, `docx-pywin32-only`, and domain exam/quiz skills.
 - **Shared Rule Overrides**:
